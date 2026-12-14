@@ -56,6 +56,9 @@ export function createConfig(overrides = {}) {
       overrides.autoSyncSupabase ?? process.env.AUTO_SYNC_SUPABASE,
       true
     ),
+    supabaseSyncTtlMs: Number(
+      overrides.supabaseSyncTtlMs ?? process.env.SUPABASE_SYNC_TTL_MS ?? 15000
+    ),
     cpanelUploadUrl: overrides.cpanelUploadUrl ?? process.env.CPANEL_UPLOAD_URL ?? 'https://samaversum.com',
     cpanelAuthToken: overrides.cpanelAuthToken ?? process.env.CPANEL_AUTH_TOKEN ?? '',
     cpanelDir: overrides.cpanelDir ?? process.env.CPANEL_DIR ?? '/public_html/uploads',

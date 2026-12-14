@@ -491,7 +491,7 @@ $('#btnLoadSupabase').addEventListener('click', async () => {
   toast(
     res.report.error
       ? `Supabase: ${res.report.error} (showing local cache)`
-      : `Loaded ${res.report.pulledContents} items from Supabase ✓`
+      : `Loaded ${res.report.pulledDomains ?? 0} domains & ${res.report.pulledContents ?? 0} items from Supabase ✓`
   );
 });
 

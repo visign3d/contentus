@@ -46,13 +46,40 @@ export async function createContentusVisualizerApp(overrides = {}) {
   const auth = overrides.authClient || new SupabaseAuthClient(sbCreds);
   const sessions = new Map(); // sid -> { accessToken, refreshToken, expiresAt, userId, email }
 
-  // Pull latest domains, users, and contents from Supabase on startup when configured
+  // Pull latest domains, users, and contents from Supabase on startup & on stale /api/state reads
+  let lastSupabaseSyncAt = 0;
+  let inFlightSupabaseSync = null;
+
+  async function syncFromSupabase({ force = false } = {}) {
+    if (!orchestrator.supabase.isConfigured()) return null;
+    if (!force && !config.autoSyncSupabase) return null;
+    const ttl = Math.max(0, Number(config.supabaseSyncTtlMs ?? 15000));
+    if (!force && lastSupabaseSyncAt && Date.now() - lastSupabaseSyncAt < ttl) {
+      return null;
+    }
+    if (!inFlightSupabaseSync) {
+      inFlightSupabaseSync = orchestrator
+        .syncWithSupabase({ pushLocal: false })
+        .then((report) => {
+          if (report && !report.error) {
+            lastSupabaseSyncAt = Date.now();
+          }
+          return report;
+        })
+        .catch((err) => ({
+          configured: true,
+          error: err.message || 'supabase_sync_failed',
+        }))
+        .finally(() => {
+          inFlightSupabaseSync = null;
+        });
+    }
+    return inFlightSupabaseSync;
+  }
+
   let startupSync = null;
   if (config.autoSyncSupabase && orchestrator.supabase.isConfigured()) {
-    startupSync = await orchestrator.syncWithSupabase({ pushLocal: false }).catch((err) => ({
-      configured: true,
-      error: err.message || 'startup_sync_failed',
-    }));
+    startupSync = await syncFromSupabase({ force: true });
   }
 
   async function resolveSession(req) {
@@ -240,6 +267,7 @@ export async function createContentusVisualizerApp(overrides = {}) {
       // --- VISUALIZER STATE & DATA ENDPOINTS ---
       if (req.method === 'GET' && p === '/api/state') {
         await store.reload();
+        await syncFromSupabase({ force: url.searchParams.get('refresh') === '1' });
         const session = await resolveSession(req);
         return json(res, 200, buildAuthState(session));
       }
@@ -247,7 +275,10 @@ export async function createContentusVisualizerApp(overrides = {}) {
       if (req.method === 'POST' && p === '/api/supabase/load') {
         await store.reload();
         const session = await resolveSession(req);
-        const report = await orchestrator.syncWithSupabase({ pushLocal: false });
+        const report = (await syncFromSupabase({ force: true })) || {
+          configured: false,
+          error: 'Supabase credentials not configured',
+        };
         return json(res, 200, { report, state: buildAuthState(session) });
       }
 

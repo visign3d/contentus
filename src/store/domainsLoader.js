@@ -147,6 +147,40 @@ const KNOWN_PROFILES = {
     keywords: ['quantum gardening', 'photobiology', 'microclimate', 'living soil', 'botanical systems', 'bio-design'],
     constraints: ['Anchor every concept in an observable plant or micro-climate phenomenon', 'Keep tone empirical yet poetic'],
   },
+  'model-theory': {
+    id: 'dom_model_theory',
+    name: 'Model Theory',
+    tagline: 'The architecture of mathematical structures, first-order theories, definability, and the duality between syntax and semantics',
+    audience: 'Mathematical logicians, algebraic geometers, theoretical computer scientists, formal methods engineers, and mathematically curious builders',
+    voice: 'Exact, luminous, structural, diagram-first, illuminating how formal axioms carve out entire universes of models',
+    pillars: [
+      { id: 'pil_compactness', name: 'Compactness & Löwenheim-Skolem', focus: 'Finite satisfiability implying global models, upward and downward cardinality jumps, Skolem paradox, and the boundaries of first-order expressiveness' },
+      { id: 'pil_definability', name: 'Definability & Quantifier Elimination', focus: 'Elementary equivalence, Tarski-Vaught tests, definable sets, ACF/RCF quantifier elimination, and collapsing logical formulas into geometric invariants' },
+      { id: 'pil_ultraproducts', name: 'Ultraproducts & Nonstandard Models', focus: 'Łoś theorem, ultrafilters, nonstandard arithmetic and hyperreal analysis, transfer principles, and logical limits of finite structures' },
+      { id: 'pil_classification', name: 'Stability, NIP & Classification Theory', focus: 'Complete types and Stone spaces, Morley categoricity, Shelah dividing lines, stability, NIP tame theories, and classifying universes by structural complexity' },
+      { id: 'pil_ominimal', name: 'O-Minimality & Geometric Model Theory', focus: 'Tame topology, cell decomposition, Ax-Grothendieck, Hrushovski-Zilber geometry, and model-theoretic bridges to algebraic and Diophantine geometry' },
+    ],
+    platforms: ['x_thread', 'carousel', 'newsletter', 'youtube_short', 'instagram_reel'],
+    keywords: ['model theory', 'compactness theorem', 'quantifier elimination', 'ultraproducts', 'o-minimality', 'stability theory', 'definable sets', 'nonstandard models'],
+    constraints: ['Distinguish syntax (theories, formulas, proofs) from semantics (structures, satisfaction, models) with crisp precision', 'Anchor abstract theorems like Compactness, Łoś, or Categoricity in a concrete structure or visual schematic', 'Keep openings sharp under 14 words without sacrificing mathematical accuracy'],
+  },
+  'food': {
+    id: 'dom_food',
+    name: 'Food',
+    tagline: 'Culinary craft, flavor science, fermentation, ingredient origins, and the sensory architecture of great dishes',
+    audience: 'Curious home cooks, culinary craftspeople, flavor-science nerds, chefs, and food culture enthusiasts',
+    voice: 'Sensory, crisp, technique-first, appetizing without fluff, bridging kitchen chemistry with real-world flavor',
+    pillars: [
+      { id: 'pil_flavor_science', name: 'Flavor Science & Kitchen Chemistry', focus: 'Maillard browning, emulsions, acid-fat-salt-heat balance, starch gelatinization, and why tiny thermal shifts transform taste' },
+      { id: 'pil_technique', name: 'Core Technique & Knife-to-Pan Craft', focus: 'Repeatable culinary fundamentals, pan control, stock building, dough hydration, and high-leverage habits that beat complex recipes' },
+      { id: 'pil_fermentation', name: 'Fermentation, Aging & Umami', focus: 'Koji, lacto-fermentation, sourdough ecosystems, miso, dry-aging, and harnessing microbes and time to build deep savory complexity' },
+      { id: 'pil_ingredients', name: 'Ingredients, Terroir & Regional Traditions', focus: 'Heirloom produce, spice aromatics, heritage grains, artisanal pantry staples, and the geography and history encoded in regional dishes' },
+      { id: 'pil_plating_sensory', name: 'Texture, Contrast & Dish Architecture', focus: 'Temperature play, crunch-to-cream ratios, aromatic finishes, visual plating geometry, and designing bites with a clear sensory arc' },
+    ],
+    platforms: ['instagram_reel', 'tiktok', 'carousel', 'youtube_short', 'newsletter'],
+    keywords: ['food', 'culinary craft', 'flavor science', 'fermentation', 'cooking technique', 'umami', 'kitchen chemistry', 'ingredients'],
+    constraints: ['Anchor every culinary claim in a concrete sensory cue (temperature, texture, aroma, or timing)', 'Avoid generic food-blog filler or long recipe backstories before the core insight', 'Keep openings punchy under 14 words with an immediate visual or flavor tension'],
+  },
 };
 
 function slugify(str) {

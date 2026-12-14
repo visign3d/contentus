@@ -63,6 +63,20 @@ test('Project is 100% self-contained with zero parent-directory imports and comp
 });
 
 test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo assets, and returns proper 404s', async () => {
+  const remoteDomains = [
+    {
+      id: 'dom_linear_type_theory',
+      name: 'Linear Type Theory',
+      tagline: 'Exact-once resource logic',
+      audience: 'PL researchers',
+      voice: 'Rigorous',
+      pillars: [],
+      platforms: ['x_thread'],
+      keywords: ['linear-type-theory'],
+      constraints: [],
+    },
+  ];
+
   const mockSupabase = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
     if (req.headers.apikey !== 'sb_publishable_mock') {
@@ -72,19 +86,7 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     }
     if (url.pathname === '/rest/v1/domains') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify([
-        {
-          id: 'dom_linear_type_theory',
-          name: 'Linear Type Theory',
-          tagline: 'Exact-once resource logic',
-          audience: 'PL researchers',
-          voice: 'Rigorous',
-          pillars: [],
-          platforms: ['x_thread'],
-          keywords: ['linear-type-theory'],
-          constraints: [],
-        },
-      ]));
+      res.end(JSON.stringify(remoteDomains));
       return;
     }
     if (url.pathname === '/rest/v1/users') {
@@ -131,6 +133,7 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     uploadsDir: path.join(tmpDir, 'uploads'),
     llmProvider: 'local',
     autoSyncSupabase: true,
+    supabaseSyncTtlMs: 0,
     supabaseCredentials: {
       url: `http://127.0.0.1:${sbPort}`,
       apiKey: 'sb_publishable_mock',
@@ -153,6 +156,24 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     const state = await fetch(`${base}/api/state`).then((r) => r.json());
     assert.ok(state.domains.some((d) => d.id === 'dom_linear_type_theory'));
     assert.ok(state.contents.some((c) => c.id === 'cnt_linear_remote_test'));
+
+    // New domain pushed to Supabase after startup should appear automatically on /api/state
+    remoteDomains.push({
+      id: 'dom_remote_added_later',
+      name: 'Remote Added Later',
+      tagline: 'Pushed after contentus_app booted',
+      audience: 'Explorers',
+      voice: 'Direct',
+      pillars: [],
+      platforms: ['instagram_reel'],
+      keywords: ['remote'],
+      constraints: [],
+    });
+    const refreshedState = await fetch(`${base}/api/state`).then((r) => r.json());
+    assert.ok(
+      refreshedState.domains.some((d) => d.id === 'dom_remote_added_later'),
+      'GET /api/state should automatically pull newly added Supabase domains'
+    );
 
     for (const [route, expectedMime] of [
       ['/', 'text/html'],
