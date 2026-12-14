@@ -356,7 +356,7 @@ export class MemoryStore {
     }
     if (!Array.isArray(this.state.contents)) {
       this.state.contents = createSeedContents();
-    } else if (!this.state.contents.some((c) => c.type === 'infographic')) {
+    } else if (!this.state.meta?.contentsSyncedFromSupabase && !this.state.contents.some((c) => c.type === 'infographic')) {
       const seedInfo = createSeedContents().find((c) => c.type === 'infographic');
       if (seedInfo) this.state.contents.unshift(seedInfo);
     }
@@ -367,7 +367,7 @@ export class MemoryStore {
   }
 
   async syncDomainsFromFile() {
-    if (!this.domainsPath) return [];
+    if (!this.domainsPath || this.state?.meta?.domainsSyncedFromSupabase) return [];
     const fromFile = await loadDomainsFromFile(this.domainsPath);
     if (!fromFile.length) return [];
 

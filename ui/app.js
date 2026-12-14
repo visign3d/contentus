@@ -76,6 +76,9 @@ function userById(id) {
 
 function render() {
   if (!state) return;
+  if (filterDomain !== 'all' && !state.domains.some((d) => d.id === filterDomain)) {
+    filterDomain = 'all';
+  }
   const user = activeUser();
   renderAuthBar();
 

@@ -151,11 +151,15 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     const health = await fetch(`${base}/api/health`).then((r) => r.json());
     assert.equal(health.ok, true);
     assert.equal(health.app, 'contentus_app');
-    assert.ok(health.domains >= 10, `Expected >= 10 domains (including Linear Type Theory), got ${health.domains}`);
+    assert.equal(health.domains, 1, `Expected exact Supabase domains count (1), got ${health.domains}`);
 
     const state = await fetch(`${base}/api/state`).then((r) => r.json());
-    assert.ok(state.domains.some((d) => d.id === 'dom_linear_type_theory'));
-    assert.ok(state.contents.some((c) => c.id === 'cnt_linear_remote_test'));
+    assert.deepEqual(
+      state.domains.map((d) => d.id),
+      ['dom_linear_type_theory'],
+      'Supabase domains should replace local seed/file domains without showing nonexistent rows'
+    );
+    assert.deepEqual(state.contents.map((c) => c.id), ['cnt_linear_remote_test']);
 
     // New domain pushed to Supabase after startup should appear automatically on /api/state
     remoteDomains.push({
@@ -170,9 +174,19 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
       constraints: [],
     });
     const refreshedState = await fetch(`${base}/api/state`).then((r) => r.json());
-    assert.ok(
-      refreshedState.domains.some((d) => d.id === 'dom_remote_added_later'),
+    assert.deepEqual(
+      refreshedState.domains.map((d) => d.id),
+      ['dom_linear_type_theory', 'dom_remote_added_later'],
       'GET /api/state should automatically pull newly added Supabase domains'
+    );
+
+    // Deleting a domain in Supabase should remove it from /api/state (no stale ghost domains)
+    remoteDomains.pop();
+    const prunedState = await fetch(`${base}/api/state`).then((r) => r.json());
+    assert.deepEqual(
+      prunedState.domains.map((d) => d.id),
+      ['dom_linear_type_theory'],
+      'GET /api/state should prune domains deleted from Supabase'
     );
 
     for (const [route, expectedMime] of [

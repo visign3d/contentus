@@ -312,11 +312,15 @@ export class ContentusOrchestrator extends EventEmitter {
       this.supabase.fetchContents(150),
     ]);
 
-    if (domRes.ok && domRes.data.length) {
-      const byId = new Map(state.domains.map((d) => [d.id, d]));
-      for (const d of domRes.data) byId.set(d.id, d);
-      state.domains = [...byId.values()];
+    if (domRes.ok && Array.isArray(domRes.data)) {
+      state.domains = [...domRes.data];
+      state.meta.domainsSyncedFromSupabase = true;
+      if (!state.domains.some((d) => d.id === state.meta.activeDomainId)) {
+        state.meta.activeDomainId = state.domains[0]?.id || '';
+      }
       report.pulledDomains = domRes.data.length;
+    } else if (!domRes.ok && !report.error) {
+      report.error = domRes.error;
     }
     if (usrRes.ok && usrRes.data.length) {
       const byId = new Map(state.users.map((u) => [u.id, u]));
@@ -324,14 +328,13 @@ export class ContentusOrchestrator extends EventEmitter {
       state.users = [...byId.values()];
       report.pulledUsers = usrRes.data.length;
     }
-    if (cntRes.ok && cntRes.data.length) {
-      const byId = new Map(state.contents.map((c) => [c.id, c]));
-      for (const c of cntRes.data) byId.set(c.id, c);
-      state.contents = [...byId.values()].sort(
+    if (cntRes.ok && Array.isArray(cntRes.data)) {
+      state.contents = [...cntRes.data].sort(
         (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
       );
+      state.meta.contentsSyncedFromSupabase = true;
       report.pulledContents = cntRes.data.length;
-    } else if (!cntRes.ok) {
+    } else if (!cntRes.ok && !report.error) {
       report.error = cntRes.error;
     }
 
