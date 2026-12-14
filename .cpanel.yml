@@ -1,8 +1,7 @@
 ---
 deployment:
   tasks:
-    # Replace YOUR_CPANEL_USERNAME (and target folder if different from contentus_app)
-    - export DEPLOYPATH=/home/YOUR_CPANEL_USERNAME/contentus_app
+    - export DEPLOYPATH=/home/samaycpr/contentus_app
     - /bin/mkdir -p $DEPLOYPATH $DEPLOYPATH/src $DEPLOYPATH/ui $DEPLOYPATH/data $DEPLOYPATH/uploads $DEPLOYPATH/tmp
     - /bin/cp -f package.json index.js app.cjs supabaseAuth.js seed-supabase.js domains.md $DEPLOYPATH/
     - /bin/cp -Rf src/* $DEPLOYPATH/src/
