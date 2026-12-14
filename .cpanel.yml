@@ -1,0 +1,11 @@
+---
+deployment:
+  tasks:
+    # Replace YOUR_CPANEL_USERNAME (and target folder if different from contentus_app)
+    - export DEPLOYPATH=/home/YOUR_CPANEL_USERNAME/contentus_app
+    - /bin/mkdir -p $DEPLOYPATH $DEPLOYPATH/src $DEPLOYPATH/ui $DEPLOYPATH/data $DEPLOYPATH/uploads $DEPLOYPATH/tmp
+    - /bin/cp -f package.json index.js app.cjs supabaseAuth.js seed-supabase.js domains.md $DEPLOYPATH/
+    - /bin/cp -Rf src/* $DEPLOYPATH/src/
+    - /bin/cp -Rf ui/* $DEPLOYPATH/ui/
+    # Trigger Phusion Passenger / cPanel Node.js App restart without needing SSH
+    - /bin/touch $DEPLOYPATH/tmp/restart.txt

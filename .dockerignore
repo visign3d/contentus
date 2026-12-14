@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+supabase.txt
+data/
+uploads/
+node_modules/
+.git/
+.gitignore
+test/
+supabase/
+launch.cmd
+*.log

@@ -1,0 +1,19 @@
+{
+  "name": "contentus_app",
+  "version": "1.0.0",
+  "description": "contentus_app — Standalone deployable Content Visualizer App with Supabase Auth & Data API",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/deploy.test.js",
+    "sb:login": "npx --yes supabase login",
+    "sb:link": "npx --yes supabase link --project-ref gumdaltwtnuujukqkeqb",
+    "sb:push": "npx --yes supabase db push --remote",
+    "sb:status": "npx --yes supabase status",
+    "sb:seed": "node seed-supabase.js"
+  }
+}

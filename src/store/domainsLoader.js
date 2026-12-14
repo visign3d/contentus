@@ -1,0 +1,235 @@
+import fs from 'node:fs/promises';
+
+const KNOWN_PROFILES = {
+  'samaversum': {
+    id: 'dom_samaversum',
+    name: 'Samaversum — Art Project',
+    tagline: 'Speculative multidimensional art universe exploring artificial selfhood, memory & simulated realities',
+    audience: 'Digital art collectors, AI/creative-tech thinkers, speculative fiction & visual philosophy enthusiasts',
+    voice: 'Evocative, razor-sharp, slightly uncanny, architectural precision with poetic tension',
+    pillars: [
+      { id: 'pil_pneuma', name: 'Pneuma', focus: 'Vital energy, fluid emergence, organic pseudo-life in synthetic space' },
+      { id: 'pil_diagramma', name: 'Diagramma', focus: 'Visual information ontology, artwork as executable code and schematic memory' },
+      { id: 'pil_architecton', name: 'Architecton', focus: 'Impossible structural spaces, algorithmic geometry, monumental grids' },
+      { id: 'pil_oculus', name: 'Oculus', focus: 'Synthetic perception, generated gazes, observer-reality feedback loops' },
+      { id: 'pil_boltzmann', name: 'Boltzmann Minds', focus: 'Spontaneous consciousness, unstable memories, simulated selfhood' },
+    ],
+    platforms: ['instagram_reel', 'carousel', 'x_thread', 'tiktok', 'newsletter'],
+    keywords: ['samaverse', 'speculative art', 'artificial selfhood', 'generative ontology', 'simulated reality', 'boltzmann brain'],
+    constraints: ['Avoid generic AI-hype buzzwords', 'Anchor abstract philosophy in a concrete visual artifact', 'Keep openings punchy under 14 words'],
+  },
+  'type-theory': {
+    id: 'dom_type_theory',
+    name: 'Type Theory',
+    tagline: 'Proofs as programs, homotopy intuition, dependent types & formal elegance made visceral',
+    audience: 'Functional programmers, mathematicians, language designers, formal-methods thinkers',
+    voice: 'Lucid, structurally exact, surprising visual analogies, zero hand-waving',
+    pillars: [
+      { id: 'pil_curry_howard', name: 'Curry-Howard Correspondence', focus: 'Propositions as types and proofs as executable programs' },
+      { id: 'pil_dependent', name: 'Dependent Types & Invariants', focus: 'Encoding impossible states out of existence at compile time' },
+      { id: 'pil_hott', name: 'Homotopy & Univalence', focus: 'Types as spaces, equality as paths, geometric intuition for logic' },
+      { id: 'pil_category', name: 'Categorical Bridges', focus: 'Functors, adjunctions, and structural duality across computation' },
+    ],
+    platforms: ['x_thread', 'carousel', 'newsletter', 'youtube_short', 'instagram_reel'],
+    keywords: ['type theory', 'curry-howard', 'dependent types', 'homotopy', 'formal proof', 'lambda calculus'],
+    constraints: ['Always pair formal ideas with a concrete visual diagram or code intuition', 'Never oversimplify into falsehood'],
+  },
+  'linear-type-theory': {
+    id: 'dom_linear_type_theory',
+    name: 'Linear Type Theory',
+    tagline: 'Resource-aware logic, substructural type systems, and computation where every value is used exactly once',
+    audience: 'Programming language theorists, Rust/Haskell/Idris engineers, formal methods researchers, and mathematically curious builders',
+    voice: 'Rigorous, lucid, crystalline, diagram-driven, revealing deep mathematical elegance behind practical systems constraints',
+    pillars: [
+      { id: 'pil_substructural', name: 'Substructural Logic & Resource Accounting', focus: 'Dropping weakening and contraction, Girard linear logic connectives (⊗, ⊸, &, ⊕, !), and exact-once resource discipline' },
+      { id: 'pil_ownership', name: 'Ownership, Borrowing & Memory Safety', focus: 'Affine vs linear types in Rust, Linear Haskell, and Austral — eliminating use-after-free, leaks, and data races at compile time' },
+      { id: 'pil_sessions', name: 'Session Types & Concurrent Protocols', focus: 'Curry-Howard correspondence between linear logic and pi-calculus, deadlock-free message passing, and protocol duality' },
+      { id: 'pil_quantitative', name: 'Quantum & Quantitative Types', focus: 'No-cloning theorem as linearity, Quantitative Type Theory (QTT), graded modal types, and unified classical-linear computation' },
+      { id: 'pil_categorical', name: 'Categorical Semantics & String Diagrams', focus: 'Symmetric monoidal closed categories, *-autonomous categories, proof nets, and geometric proofs of program equivalence' },
+    ],
+    platforms: ['x_thread', 'carousel', 'newsletter', 'youtube_short', 'instagram_reel'],
+    keywords: ['linear type theory', 'substructural logic', 'linear logic', 'session types', 'quantitative type theory', 'ownership types', 'monoidal categories'],
+    constraints: ['Distinguish linear (exact-once) from affine (at-most-once) accurately without hand-waving', 'Anchor formal rules and type judgments in a concrete visual diagram or minimal code example', 'Keep openings crisp under 14 words while preserving mathematical precision'],
+  },
+  'movies': {
+    id: 'dom_movies',
+    name: 'Movies',
+    tagline: 'Visual storytelling anatomy, framing geometry, sound architecture & subversive cinema essays',
+    audience: 'Cinephiles, directors, visual storytellers, film analysis enthusiasts',
+    voice: 'Cinematic, observant, frame-accurate, sharp narrative critique',
+    pillars: [
+      { id: 'pil_visual_grammar', name: 'Frame & Blocking Geometry', focus: 'How camera movement, negative space, and blocking convey hidden power dynamics' },
+      { id: 'pil_editing', name: 'Rhythm & Cut Architecture', focus: 'Invisible editing, temporal compression, and emotional montage mechanics' },
+      { id: 'pil_subtext', name: 'Subtext & Unreliable Reality', focus: 'Layered themes, doppelgangers, and philosophical cinema structures' },
+      { id: 'pil_sound', name: 'Soundscape & Silence', focus: 'Acoustic motifs, diegetic tension, and sonic worldbuilding' },
+    ],
+    platforms: ['instagram_reel', 'tiktok', 'youtube_short', 'carousel', 'x_thread'],
+    keywords: ['cinema', 'filmmaking', 'visual storytelling', 'scene breakdown', 'cinematography', 'editing'],
+    constraints: ['Anchor every take in a specific shot, cut, or scene beat', 'Avoid shallow plot recaps'],
+  },
+  'current-news': {
+    id: 'dom_current_news',
+    name: 'Current News',
+    tagline: 'High-signal structural synthesis of breaking events, tech shifts & global second-order effects',
+    audience: 'Curious analysts, founders, builders, and readers tired of shallow outrage cycles',
+    voice: 'Calm, razor-sharp, second-order thinking, grounded in concrete facts and trajectories',
+    pillars: [
+      { id: 'pil_second_order', name: 'Second-Order Effects', focus: 'What breaking headlines actually reshape 6 to 24 months downstream' },
+      { id: 'pil_signal', name: 'Signal vs. Noise', focus: 'Separating durable structural shifts from 48-hour media froth' },
+      { id: 'pil_tech_geo', name: 'AI, Science & Geopolitics', focus: 'Inflection points where technology, policy, and culture collide' },
+      { id: 'pil_timeline', name: 'Compressed Context Briefs', focus: '60-second historical context that makes today’s event suddenly click' },
+    ],
+    platforms: ['x_thread', 'newsletter', 'tiktok', 'carousel', 'youtube_short'],
+    keywords: ['signal', 'analysis', 'breaking context', 'second-order', 'world events', 'tech shift'],
+    constraints: ['Lead with the under-reported structural implication', 'Zero clickbait panic'],
+  },
+  'cognitive-framework': {
+    id: 'dom_cognitive_framework',
+    name: 'Cognitive Framework',
+    tagline: 'Mental architectures, perception models, decision heuristics & epistemology for complex minds',
+    audience: 'Systems thinkers, researchers, creatives, strategists, self-directed learners',
+    voice: 'Crisp, illuminating, aphoristic yet rigorous, immediately applicable',
+    pillars: [
+      { id: 'pil_mental_models', name: 'Mental Models & Lattices', focus: 'Reusable cognitive lenses that compress messy reality into clear structure' },
+      { id: 'pil_perception', name: 'Attention & Perception Loops', focus: 'How framing, predictive processing, and bias shape what we notice' },
+      { id: 'pil_epistemology', name: 'Epistemic Hygiene', focus: 'Updating beliefs cleanly, calibration, and spotting hidden assumptions' },
+      { id: 'pil_synthesis', name: 'Creative Cognition', focus: 'Combinatorial thinking, abstraction ladders, and generative problem framing' },
+    ],
+    platforms: ['carousel', 'x_thread', 'newsletter', 'instagram_reel', 'tiktok'],
+    keywords: ['cognitive framework', 'mental models', 'epistemology', 'systems thinking', 'perception', 'decision making'],
+    constraints: ['Turn every framework into a memorable visual schematic or concrete test', 'Avoid generic self-help clichés'],
+  },
+  'cities-travel': {
+    id: 'dom_cities_travel',
+    name: 'Cities & Travel',
+    tagline: 'Urban morphology, architectural atmosphere, hidden neighborhoods & sensory psychogeography',
+    audience: 'Urbanists, architectural travelers, photographers, culturally curious explorers',
+    voice: 'Atmospheric, observant, textured, architectural eye with local depth',
+    pillars: [
+      { id: 'pil_urban_form', name: 'Urban Morphology & Grids', focus: 'Why certain streets, plazas, and skylines feel electric while others feel sterile' },
+      { id: 'pil_hidden_layers', name: 'Hidden City Layers', focus: 'Overlooked passages, transit poetry, dusk lighting, and historical palimpsests' },
+      { id: 'pil_psychogeography', name: 'Sensory Psychogeography', focus: 'How sound, scale, material, and rhythm shape emotion while walking a city' },
+      { id: 'pil_field_guides', name: 'Architectural Field Notes', focus: 'Save-worthy micro-itineraries built around light, form, and atmosphere' },
+    ],
+    platforms: ['instagram_reel', 'carousel', 'tiktok', 'newsletter', 'youtube_short'],
+    keywords: ['cities', 'urbanism', 'architecture', 'travel', 'psychogeography', 'street photography'],
+    constraints: ['Ground every piece in tactile place details (light, stone, transit rhythm)', 'Skip generic top-10 tourist clichés'],
+  },
+  'artwork': {
+    id: 'dom_artwork',
+    name: 'Artwork',
+    tagline: 'Composition mechanics, visual ontology, generative aesthetics & fine-art anatomy across eras',
+    audience: 'Artists, designers, collectors, art historians, visual researchers',
+    voice: 'Gallery-grade clarity, visually arresting, deeply attentive to form and tension',
+    pillars: [
+      { id: 'pil_composition', name: 'Composition & Visual Tension', focus: 'Geometry, focal hierarchy, negative space, and eye-path architecture' },
+      { id: 'pil_materiality', name: 'Surface, Light & Medium', focus: 'Pigment, algorithmic texture, optical contrast, and material presence' },
+      { id: 'pil_lineage', name: 'Art Lineage & Mutations', focus: 'How classic masterpieces echo inside contemporary and generative works' },
+      { id: 'pil_studio', name: 'Studio Process & Studies', focus: 'Sketches, rejected iterations, and the decisive turn that makes a piece sing' },
+    ],
+    platforms: ['instagram_reel', 'carousel', 'x_thread', 'tiktok', 'newsletter'],
+    keywords: ['artwork', 'composition', 'visual art', 'aesthetics', 'fine art', 'generative art'],
+    constraints: ['Always highlight one specific visual decision viewers can spot immediately', 'Keep language concrete and visual'],
+  },
+  'quantum-gardening': {
+    id: 'dom_quantum_gardening',
+    name: 'Quantum Gardening',
+    tagline: 'Living substrates, light geometry, micro-climate architecture & speculative ecological systems',
+    audience: 'Experimental growers, bio-designers, systems thinkers & curious ecological explorers',
+    voice: 'Empirical, wonder-filled, concrete, bridging botanical craft with systems physics',
+    pillars: [
+      { id: 'pil_qg_soil', name: 'Soil Mechanics & Microbiomes', focus: 'Underground fungal networks, living substrates, and nutrient feedback loops' },
+      { id: 'pil_qg_light', name: 'Light Geometry & Photobiology', focus: 'Spectrum tuning, shadow choreography, and photosynthetic efficiency' },
+      { id: 'pil_qg_microclimate', name: 'Micro-Climate Architecture', focus: 'Designing thermal pockets, humidity gradients, and resilient mini-ecosystems' },
+      { id: 'pil_qg_speculative', name: 'Speculative Botanical Systems', focus: 'Bio-art hybrids, autonomous terrariums, and future urban flora' },
+    ],
+    platforms: ['instagram_reel', 'carousel', 'youtube_short', 'newsletter', 'tiktok'],
+    keywords: ['quantum gardening', 'photobiology', 'microclimate', 'living soil', 'botanical systems', 'bio-design'],
+    constraints: ['Anchor every concept in an observable plant or micro-climate phenomenon', 'Keep tone empirical yet poetic'],
+  },
+};
+
+function slugify(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+function titleCase(str) {
+  return String(str || '')
+    .split(/[\s_-]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+export function buildDomainFromLine(rawLine) {
+  const line = String(rawLine || '').trim();
+  if (!line || line.startsWith('#')) return null;
+
+  const [left, ...rest] = line.split(/\s+-\s+/);
+  const key = left.trim().toLowerCase();
+  const subtitle = rest.join(' - ').trim();
+
+  if (KNOWN_PROFILES[key]) {
+    return structuredClone(KNOWN_PROFILES[key]);
+  }
+
+  const displayName = subtitle ? `${titleCase(left)} — ${titleCase(subtitle)}` : titleCase(left);
+  const slug = slugify(left);
+  return {
+    id: `dom_${slug}`,
+    name: displayName,
+    tagline: subtitle
+      ? `Self-developing content universe for ${titleCase(left)} (${subtitle})`
+      : `Self-developing content universe exploring ${displayName}`,
+    audience: `Curious thinkers, builders, and enthusiasts following ${displayName}`,
+    voice: 'Sharp, original, concrete, high-signal with memorable visual framing',
+    pillars: [
+      { id: `pil_${slug}_core`, name: `${titleCase(left)} Mechanics`, focus: `Hidden principles and deep patterns inside ${displayName}` },
+      { id: `pil_${slug}_artifacts`, name: 'Case Studies & Artifacts', focus: `Concrete breakdowns and examples from ${displayName}` },
+      { id: `pil_${slug}_contrasts`, name: 'Contrasts & Inversions', focus: `Counter-intuitive perspectives reshaping ${displayName}` },
+      { id: `pil_${slug}_signals`, name: 'Emerging Signals', focus: `Next-wave shifts and experiments across ${displayName}` },
+    ],
+    platforms: ['instagram_reel', 'carousel', 'x_thread', 'tiktok', 'newsletter'],
+    keywords: [left.trim().toLowerCase(), slug.replaceAll('_', ' '), 'deep dive', 'signal'],
+    constraints: ['Lead with a concrete visual or conceptual hook', 'Eliminate generic filler'],
+  };
+}
+
+export async function loadDomainsFromFile(domainsPath) {
+  if (!domainsPath) return [];
+  try {
+    const raw = await fs.readFile(domainsPath, 'utf8');
+    const seen = new Set();
+    const list = [];
+    for (const line of raw.split(/\r?\n/)) {
+      const dom = buildDomainFromLine(line);
+      if (dom && !seen.has(dom.id)) {
+        seen.add(dom.id);
+        list.push(dom);
+      }
+    }
+    return list;
+  } catch {
+    return [];
+  }
+}
+
+export async function appendDomainToFile(domainsPath, domainName, tagline = '') {
+  if (!domainsPath || !domainName) return;
+  try {
+    const existing = await fs.readFile(domainsPath, 'utf8').catch(() => '');
+    const slug = domainName.toLowerCase().trim().replace(/\s+/g, '-');
+    const lines = existing.split(/\r?\n/).map((l) => l.trim().toLowerCase());
+    if (lines.some((l) => l === slug || l.startsWith(`${slug} -`) || l === domainName.toLowerCase().trim())) {
+      return;
+    }
+    const entry = tagline ? `${slug} - ${tagline}` : slug;
+    const prefix = existing.length && !existing.endsWith('\n') ? '\n' : '';
+    await fs.appendFile(domainsPath, `${prefix}${entry}\n`, 'utf8');
+  } catch {
+    // non-fatal when domains.txt is read-only or absent
+  }
+}

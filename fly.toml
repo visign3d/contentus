@@ -1,0 +1,37 @@
+app = "contentus-app"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  HOST = "0.0.0.0"
+  PORT = "4174"
+  MEMORY_PATH = "/app/data/memory.json"
+  UPLOADS_DIR = "/app/uploads"
+  AUTO_SYNC_SUPABASE = "true"
+  LLM_PROVIDER = "auto"
+
+[http_service]
+  internal_port = 4174
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/api/health"
+
+[[mounts]]
+  source = "contentus_app_data"
+  destination = "/app/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

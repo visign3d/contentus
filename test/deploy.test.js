@@ -1,0 +1,178 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createContentusVisualizerApp } from '../index.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const APP_DIR = path.resolve(__dirname, '..');
+
+async function walkJsFiles(dir) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const e of entries) {
+    if (e.name === 'node_modules' || e.name === 'test' || e.name === 'supabase') continue;
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) {
+      files.push(...(await walkJsFiles(full)));
+    } else if (e.isFile() && e.name.endsWith('.js')) {
+      files.push(full);
+    }
+  }
+  return files;
+}
+
+test('Project is 100% self-contained with zero parent-directory imports and complete deploy manifests', async () => {
+  const jsFiles = await walkJsFiles(APP_DIR);
+  assert.ok(jsFiles.length >= 12, `Expected bundled JS modules, found ${jsFiles.length}`);
+
+  for (const file of jsFiles) {
+    const content = await fs.readFile(file, 'utf8');
+    assert.doesNotMatch(
+      content,
+      /from\s+['"]\.\.\/web-app\//,
+      `Found external web-app import in ${path.relative(APP_DIR, file)}`
+    );
+  }
+
+  for (const required of [
+    'Dockerfile',
+    '.dockerignore',
+    '.gitignore',
+    '.env.example',
+    '.cpanel.yml',
+    'app.cjs',
+    'render.yaml',
+    'fly.toml',
+    'railway.json',
+    'domains.md',
+    'README.md',
+    'ui/logo.png',
+    'ui/logo-mark.png',
+    'ui/favicon.svg',
+  ]) {
+    await assert.doesNotReject(
+      () => fs.access(path.join(APP_DIR, required)),
+      `Missing required deployment file: ${required}`
+    );
+  }
+});
+
+test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo assets, and returns proper 404s', async () => {
+  const mockSupabase = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://127.0.0.1');
+    if (req.headers.apikey !== 'sb_publishable_mock') {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ message: 'Unauthorized' }));
+      return;
+    }
+    if (url.pathname === '/rest/v1/domains') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify([
+        {
+          id: 'dom_linear_type_theory',
+          name: 'Linear Type Theory',
+          tagline: 'Exact-once resource logic',
+          audience: 'PL researchers',
+          voice: 'Rigorous',
+          pillars: [],
+          platforms: ['x_thread'],
+          keywords: ['linear-type-theory'],
+          constraints: [],
+        },
+      ]));
+      return;
+    }
+    if (url.pathname === '/rest/v1/users') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify([]));
+      return;
+    }
+    if (url.pathname === '/rest/v1/contents') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify([
+        {
+          id: 'cnt_linear_remote_test',
+          type: 'text',
+          domain_id: 'dom_linear_type_theory',
+          user_id: 'usr_curator',
+          title: 'Remote Synced Linear Types',
+          summary: 'Pulled automatically on startup.',
+          source_url: '',
+          payload: { hook: 'Exact-once discipline.', body: 'Linear body.', sections: [] },
+          tags: ['linear-type-theory'],
+          status: 'published',
+          origin: 'creation_engine',
+          quality_score: 95,
+          metrics: { views: 1, likes: 2, saves: 3, shares: 0, rating: null },
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        },
+      ]));
+      return;
+    }
+    res.writeHead(404, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ message: 'Not found' }));
+  });
+
+  await new Promise((resolve) => mockSupabase.listen(0, '127.0.0.1', resolve));
+  const sbPort = mockSupabase.address().port;
+
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'contentus-app-deploy-'));
+  const memoryPath = path.join(tmpDir, 'memory.json');
+
+  const { server, startupSync } = await createContentusVisualizerApp({
+    port: 0,
+    memoryPath,
+    uploadsDir: path.join(tmpDir, 'uploads'),
+    llmProvider: 'local',
+    autoSyncSupabase: true,
+    supabaseCredentials: {
+      url: `http://127.0.0.1:${sbPort}`,
+      apiKey: 'sb_publishable_mock',
+    },
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  const base = `http://127.0.0.1:${port}`;
+
+  try {
+    assert.equal(startupSync.pulledDomains, 1);
+    assert.equal(startupSync.pulledContents, 1);
+
+    const health = await fetch(`${base}/api/health`).then((r) => r.json());
+    assert.equal(health.ok, true);
+    assert.equal(health.app, 'contentus_app');
+    assert.ok(health.domains >= 10, `Expected >= 10 domains (including Linear Type Theory), got ${health.domains}`);
+
+    const state = await fetch(`${base}/api/state`).then((r) => r.json());
+    assert.ok(state.domains.some((d) => d.id === 'dom_linear_type_theory'));
+    assert.ok(state.contents.some((c) => c.id === 'cnt_linear_remote_test'));
+
+    for (const [route, expectedMime] of [
+      ['/', 'text/html'],
+      ['/logo.png', 'image/png'],
+      ['/logo-mark.png', 'image/png'],
+      ['/favicon.svg', 'image/svg+xml'],
+    ]) {
+      const res = await fetch(`${base}${route}`);
+      assert.equal(res.status, 200, `Expected 200 for ${route}`);
+      assert.ok(res.headers.get('content-type').includes(expectedMime));
+    }
+
+    const missingFile = await fetch(`${base}/does-not-exist.png`);
+    assert.equal(missingFile.status, 404);
+
+    const missingApi = await fetch(`${base}/api/does-not-exist`);
+    assert.equal(missingApi.status, 404);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    await new Promise((resolve) => mockSupabase.close(resolve));
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});

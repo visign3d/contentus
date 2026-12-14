@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>contentus_app — Content Visualizer</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="mode-simple">
+  <header class="topbar">
+    <div class="brand">
+      <span class="sigil"><img src="/logo-mark.png" alt="contentus_app logo" class="logo-img" /></span>
+      <div>
+        <div class="brand-name">contentus<span class="accent">_app</span></div>
+        <div class="brand-sub">Content Visualizer · <span id="modeLabel">Simple Mode</span></div>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="Visualization Mode">
+      <button id="btnModeSimple" class="mode-btn active" data-mode="simple">Simple</button>
+      <button id="btnModeAdvanced" class="mode-btn" data-mode="advanced">Advanced</button>
+    </div>
+
+    <div class="top-right" id="authBar">
+      <button id="btnOpenLogin" class="btn btn-ghost">Sign In</button>
+      <button id="btnOpenRegister" class="btn btn-primary">Register</button>
+    </div>
+  </header>
+
+  <!-- CLEAN FILTER BAR (VISIBLE IN BOTH MODES) -->
+  <section class="filter-bar">
+    <div id="domainPills" class="pill-strip"></div>
+    <div class="filter-row-2">
+      <div id="typePills" class="pill-strip"></div>
+      <div class="search-wrap">
+        <select id="sortSelect" title="Sort & personalized ranking">
+          <option value="recommended">★ For You (Suggested)</option>
+          <option value="newest">Newest First</option>
+          <option value="quality">Highest Quality</option>
+          <option value="popular">Most Popular</option>
+        </select>
+        <input id="searchInput" type="search" placeholder="Search content, tags, destinations..." />
+        <button id="btnSaveFilters" class="btn btn-ghost" title="Save current filter settings to active User profile">💾 Save Filters</button>
+        <button id="btnLoadSupabase" class="btn btn-ghost" title="Load latest content from Supabase">☁ Load Supabase</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANCED-ONLY ALGORITHMIC & TELEMETRY DRAWER -->
+  <section id="advancedPanel" class="advanced-panel">
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-head">
+          <span>USER TASTE VECTOR</span>
+          <span id="advUserRole" class="tag">CREATOR</span>
+        </div>
+        <div id="tasteVectorBox" class="bars"></div>
+      </div>
+
+      <div class="adv-card">
+        <div class="adv-head">
+          <span>SUGGESTION ENGINE POLICY</span>
+          <span id="advGenTag" class="tag cyan">GEN 1</span>
+        </div>
+        <div id="policyWeightsBox" class="bars"></div>
+      </div>
+
+      <div class="adv-card">
+        <div class="adv-head">
+          <span>SELF-DEVELOPING CONTROLS</span>
+          <button id="btnAdvEvolve" class="btn btn-evo btn-sm">🧬 Evolve</button>
+        </div>
+        <div class="adv-actions">
+          <button id="btnAdvSuggest" class="btn btn-primary btn-sm">Generate Suggestions</button>
+          <button id="btnSavedOnly" class="btn btn-ghost btn-sm">★ Saved Only: OFF</button>
+        </div>
+        <div id="advRulesBox" class="adv-rules"></div>
+      </div>
+    </div>
+
+    <div id="advSuggestionsStrip" class="adv-suggestions"></div>
+  </section>
+
+  <!-- MAIN CONTENT VISUALIZER STREAM -->
+  <main class="stage">
+    <div id="contentGrid" class="content-grid"></div>
+  </main>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div id="lightbox" class="modal hidden">
+    <div class="lightbox-inner">
+      <button id="btnCloseLightbox" class="close-btn">✕</button>
+      <img id="lightboxImg" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- REAL USER AUTH MODAL (REGISTER / SIGN IN VIA SUPABASE AUTH) -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card auth-modal-card">
+      <div class="adv-head">
+        <div class="auth-tabs">
+          <button type="button" id="tabLogin" class="auth-tab active">Sign In</button>
+          <button type="button" id="tabRegister" class="auth-tab">Register</button>
+        </div>
+        <button id="btnCloseAuthModal" class="icon-btn">✕</button>
+      </div>
+
+      <div id="authBanner" class="auth-banner hidden"></div>
+
+      <form id="loginForm" class="stack-form">
+        <label>Email *
+          <input name="email" type="email" required autocomplete="email" placeholder="you@domain.com" />
+        </label>
+        <label>Password *
+          <input name="password" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+        </label>
+        <div class="auth-actions">
+          <button type="button" class="btn btn-ghost" data-close-auth>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitLogin">Sign In</button>
+        </div>
+      </form>
+
+      <form id="registerForm" class="stack-form hidden">
+        <label>Display Name *
+          <input name="displayName" required autocomplete="name" placeholder="e.g. Alex Rivera" />
+        </label>
+        <label>Username *
+          <input name="username" required autocomplete="username" placeholder="e.g. alex" />
+        </label>
+        <label>Email *
+          <input name="email" type="email" required autocomplete="email" placeholder="you@domain.com" />
+        </label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <label>Password (min 8) *
+            <input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••" />
+          </label>
+          <label>Confirm Password *
+            <input name="confirmPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••" />
+          </label>
+        </div>
+        <label>Bio (optional)
+          <input name="bio" placeholder="Your domains of interest..." />
+        </label>
+        <div class="auth-actions">
+          <button type="button" class="btn btn-ghost" data-close-auth>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitRegister">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

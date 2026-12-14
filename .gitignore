@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+supabase.txt
+data/
+uploads/
+node_modules/
+*.log
+supabase/.temp/
