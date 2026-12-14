@@ -648,11 +648,64 @@ export function createGridModeController({
     return '';
   }
 
-  function renderItemCard(item, { preview = false } = {}) {
+  function computeRenderPlacements(items, cols) {
+    if (cols >= 12) {
+      return {
+        placements: new Map(
+          items.map((it) => {
+            const span = Math.min(it.colSpan, cols);
+            const col = Math.min(it.col, Math.max(1, cols - span + 1));
+            return [it.id, { col, row: it.row, colSpan: span, rowSpan: it.rowSpan }];
+          })
+        ),
+        minRows: layout.rows,
+      };
+    }
+
+    // Reflow cleanly without overlap on Tablet (8 cols) and Mobile (4 cols)
+    const sorted = [...items].sort((a, b) => a.row - b.row || a.col - b.col);
+    const occupied = new Set();
+    const placements = new Map();
+    let maxRowUsed = layout.rows;
+
+    for (const it of sorted) {
+      const span =
+        it.colSpan >= 10
+          ? cols
+          : Math.max(1, Math.min(cols, Math.round((it.colSpan / 12) * cols) || 1));
+      const rowSpan = it.rowSpan;
+      let placed = null;
+      for (let r = 1; r <= 60 && !placed; r++) {
+        for (let c = 1; c <= cols - span + 1 && !placed; c++) {
+          let free = true;
+          for (let dc = 0; dc < span && free; dc++) {
+            for (let dr = 0; dr < rowSpan && free; dr++) {
+              if (occupied.has(`${c + dc},${r + dr}`)) free = false;
+            }
+          }
+          if (free) {
+            placed = { col: c, row: r, colSpan: span, rowSpan };
+            for (let dc = 0; dc < span; dc++) {
+              for (let dr = 0; dr < rowSpan; dr++) {
+                occupied.add(`${c + dc},${r + dr}`);
+              }
+            }
+            if (r + rowSpan - 1 > maxRowUsed) maxRowUsed = r + rowSpan - 1;
+          }
+        }
+      }
+      placements.set(it.id, placed || { col: 1, row: 1, colSpan: span, rowSpan });
+    }
+    return { placements, minRows: maxRowUsed };
+  }
+
+  function renderItemCard(item, { preview = false, placement = null } = {}) {
     const sw = swatchById(item.props?.color || 'white');
     const cols = activeResponsiveCols();
-    const clampedSpan = Math.min(item.colSpan, cols);
-    const clampedCol = Math.min(item.col, Math.max(1, cols - clampedSpan + 1));
+    const clampedSpan = placement ? placement.colSpan : Math.min(item.colSpan, cols);
+    const clampedCol = placement ? placement.col : Math.min(item.col, Math.max(1, cols - clampedSpan + 1));
+    const renderRow = placement ? placement.row : item.row;
+    const renderRowSpan = placement ? placement.rowSpan : item.rowSpan;
     const classes = [
       'grid-item',
       item.props?.stroke !== false ? 'has-stroke' : '',
@@ -663,7 +716,7 @@ export function createGridModeController({
 
     const style = preview
       ? `--item-bg:${sw.bg}; --item-fg:${sw.fg}; --item-accent:${sw.accent};`
-      : `grid-column:${clampedCol} / span ${clampedSpan}; grid-row:${item.row} / span ${item.rowSpan}; --item-bg:${sw.bg}; --item-fg:${sw.fg}; --item-accent:${sw.accent};`;
+      : `grid-column:${clampedCol} / span ${clampedSpan}; grid-row:${renderRow} / span ${renderRowSpan}; --item-bg:${sw.bg}; --item-fg:${sw.fg}; --item-accent:${sw.accent};`;
 
     return `
       <div class="${classes}" ${preview ? '' : `data-item-id="${esc(item.id)}"`} style="${style}">
@@ -676,7 +729,7 @@ export function createGridModeController({
             <button type="button" class="gi-ctrl-btn" data-edit-item="${esc(item.id)}" title="Edit element">✎</button>
             <button type="button" class="gi-ctrl-btn del" data-erase-item="${esc(item.id)}" title="Erase element">✕</button>
           </div>
-          <span class="gi-span-badge">${clampedSpan}×${item.rowSpan}</span>
+          <span class="gi-span-badge">${clampedSpan}×${renderRowSpan}</span>
           <div class="gi-resize-handle" data-resize-item="${esc(item.id)}" title="Drag to resize">↘</div>`
         }
       </div>`;
@@ -687,11 +740,14 @@ export function createGridModeController({
     hydrateForUser(user);
 
     const cols = activeResponsiveCols();
+    const { placements, minRows } = computeRenderPlacements(layout.items, cols);
+    const displayRows = Math.max(layout.rows, minRows);
+
     stage.dataset.gridTheme = layout.theme;
     stage.classList.toggle('guides-on', layout.showCrosshairs);
     boardWrap.classList.toggle('show-guides', layout.showCrosshairs);
     boardWrap.dataset.spacing = layout.spacing;
-    stage.style.setProperty('--g-rows', String(layout.rows));
+    stage.style.setProperty('--g-rows', String(displayRows));
 
     btnTheme.textContent = layout.theme === 'dark' ? '☾ Dark' : '☀ Editorial';
     btnGuides.classList.toggle('active', layout.showCrosshairs);
@@ -699,12 +755,12 @@ export function createGridModeController({
     spacingSelect.value = layout.spacing;
     responsiveBadge.textContent = responsiveLabel(cols);
     countBadge.textContent = `${layout.items.length} Element${layout.items.length === 1 ? '' : 's'}`;
-    rowsLabel.textContent = `${layout.rows} Rows`;
+    rowsLabel.textContent = `${displayRows} Rows`;
     colsRulerLabel.textContent = `${cols} Columns`;
-    rowsRulerLabel.textContent = `${layout.rows} Rows`;
+    rowsRulerLabel.textContent = `${displayRows} Rows`;
 
     // Render underlying clickable cells
-    const totalCells = cols * layout.rows;
+    const totalCells = cols * displayRows;
     let cellsHtml = '';
     for (let i = 0; i < totalCells; i++) {
       const c = (i % cols) + 1;
@@ -714,7 +770,7 @@ export function createGridModeController({
     cellsLayer.innerHTML = cellsHtml;
 
     // Render placed items
-    itemsLayer.innerHTML = layout.items.map((it) => renderItemCard(it)).join('');
+    itemsLayer.innerHTML = layout.items.map((it) => renderItemCard(it, { placement: placements.get(it.id) })).join('');
   }
 
   function tickClocks() {

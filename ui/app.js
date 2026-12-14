@@ -1,4 +1,4 @@
-import { createGridModeController } from './gridMode.js';
+import { createGridModeController } from './gridMode.js?v=20261214-grid2';
 
 let state = null;
 let mode = 'simple'; // ALWAYS starts in simple mode on start

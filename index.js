@@ -396,7 +396,11 @@ async function serveFile(res, fullPath) {
   try {
     const data = await fs.readFile(fullPath);
     const ext = path.extname(fullPath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME_MAP[ext] || 'application/octet-stream' });
+    const headers = { 'Content-Type': MIME_MAP[ext] || 'application/octet-stream' };
+    if (ext === '.html' || ext === '.js' || ext === '.css') {
+      headers['Cache-Control'] = 'no-cache, must-revalidate';
+    }
+    res.writeHead(200, headers);
     res.end(data);
   } catch (err) {
     if (err?.code === 'ENOENT' || err?.code === 'EISDIR') {

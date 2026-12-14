@@ -189,18 +189,21 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
       'GET /api/state should prune domains deleted from Supabase'
     );
 
-    for (const [route, expectedMime] of [
-      ['/', 'text/html'],
-      ['/app.js', 'application/javascript'],
-      ['/gridMode.js', 'application/javascript'],
-      ['/styles.css', 'text/css'],
-      ['/logo.png', 'image/png'],
-      ['/logo-mark.png', 'image/png'],
-      ['/favicon.svg', 'image/svg+xml'],
+    for (const [route, expectedMime, checkNoCache] of [
+      ['/', 'text/html', true],
+      ['/app.js?v=20261214-grid2', 'application/javascript', true],
+      ['/gridMode.js?v=20261214-grid2', 'application/javascript', true],
+      ['/styles.css?v=20261214-grid2', 'text/css', true],
+      ['/logo.png', 'image/png', false],
+      ['/logo-mark.png', 'image/png', false],
+      ['/favicon.svg', 'image/svg+xml', false],
     ]) {
       const res = await fetch(`${base}${route}`);
       assert.equal(res.status, 200, `Expected 200 for ${route}`);
       assert.ok(res.headers.get('content-type').includes(expectedMime));
+      if (checkNoCache) {
+        assert.equal(res.headers.get('cache-control'), 'no-cache, must-revalidate');
+      }
     }
 
     const html = await fetch(`${base}/`).then((r) => r.text());
