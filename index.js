@@ -312,6 +312,18 @@ export async function createContentusVisualizerApp(overrides = {}) {
         return json(res, 200, { user, state: buildAuthState(session) });
       }
 
+      if (req.method === 'POST' && p === '/api/users/grid') {
+        await store.reload();
+        const session = await resolveSession(req);
+        const body = await readBody(req);
+        const targetUserId = session?.userId || body.userId;
+        const user = await orchestrator.saveUserGridLayout(targetUserId, body.gridLayout || body);
+        if (session && user?.authUid) {
+          await auth.upsertUserProfile(user, session.accessToken).catch(() => {});
+        }
+        return json(res, 200, { user, state: buildAuthState(session) });
+      }
+
       if (req.method === 'POST' && p === '/api/contents/interact') {
         await store.reload();
         const session = await resolveSession(req);

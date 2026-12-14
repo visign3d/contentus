@@ -162,17 +162,21 @@ function toDbDomain(d) {
 }
 
 function toDbUser(u) {
+  const mode = u.preferredMode === 'grid' ? 'grid' : 'simple';
   return {
     id: u.id,
     username: u.username,
     display_name: u.displayName,
     role: u.role || 'creator',
     bio: u.bio || '',
-    preferred_mode: u.preferredMode || 'simple',
+    preferred_mode: mode === 'grid' ? 'advanced' : 'simple',
     favorite_domain_ids: u.favoriteDomainIds || [],
     saved_content_ids: u.savedContentIds || [],
     liked_content_ids: u.likedContentIds || [],
-    filter_settings: u.filterSettings || {},
+    filter_settings: {
+      ...(u.filterSettings || {}),
+      visualizerMode: mode,
+    },
     taste_vector: u.tasteVector || { domains: {}, types: {} },
     created_at: u.createdAt || new Date().toISOString(),
     updated_at: new Date().toISOString(),
@@ -180,23 +184,27 @@ function toDbUser(u) {
 }
 
 function fromDbUser(row) {
+  const fs = row.filter_settings || {};
+  const rawMode = fs.visualizerMode || row.preferred_mode || 'simple';
+  const preferredMode = rawMode === 'grid' || rawMode === 'advanced' ? 'grid' : 'simple';
   return {
     id: row.id,
     username: row.username,
     displayName: row.display_name || row.username,
     role: row.role || 'creator',
     bio: row.bio || '',
-    preferredMode: row.preferred_mode || 'simple',
+    preferredMode,
     favoriteDomainIds: row.favorite_domain_ids || [],
     savedContentIds: row.saved_content_ids || [],
     likedContentIds: row.liked_content_ids || [],
-    filterSettings: row.filter_settings || {
+    filterSettings: {
       domainId: 'all',
       type: 'all',
       savedOnly: false,
       minQuality: 0,
       sortBy: 'recommended',
       search: '',
+      ...fs,
     },
     tasteVector: row.taste_vector || { domains: {}, types: {} },
     createdAt: row.created_at,

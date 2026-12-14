@@ -20,7 +20,7 @@
 
     <div class="mode-switch" role="group" aria-label="Visualization Mode">
       <button id="btnModeSimple" class="mode-btn active" data-mode="simple">Simple</button>
-      <button id="btnModeAdvanced" class="mode-btn" data-mode="advanced">Advanced</button>
+      <button id="btnModeGrid" class="mode-btn" data-mode="grid">Grid-based</button>
     </div>
 
     <div class="top-right" id="authBar">
@@ -48,45 +48,214 @@
     </div>
   </section>
 
-  <!-- ADVANCED-ONLY ALGORITHMIC & TELEMETRY DRAWER -->
-  <section id="advancedPanel" class="advanced-panel">
-    <div class="adv-grid">
-      <div class="adv-card">
-        <div class="adv-head">
-          <span>USER TASTE VECTOR</span>
-          <span id="advUserRole" class="tag">CREATOR</span>
-        </div>
-        <div id="tasteVectorBox" class="bars"></div>
+  <!-- SIMPLE MODE: MAIN CONTENT VISUALIZER STREAM -->
+  <main id="simpleStage" class="stage simple-only">
+    <div id="contentGrid" class="content-grid"></div>
+  </main>
+
+  <!-- GRID-BASED MODE: INTERACTIVE 12x12 MODULAR GRID STUDIO -->
+  <section id="gridStage" class="grid-stage grid-only" data-grid-theme="editorial">
+    <div class="grid-toolbar">
+      <div class="grid-tool-group">
+        <button id="btnGridAdd" class="g-btn g-btn-add" title="Add element to grid (opens Add Element Editor)">
+          <span class="g-plus" aria-hidden="true">+</span>
+          <span>Add Element</span>
+        </button>
+
+        <button id="btnGridEraser" class="g-btn g-btn-eraser" aria-pressed="false" title="Toggle Element Eraser Mode — click any element on the grid to erase it">
+          <svg class="eraser-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+            <path d="M22 21H7" />
+            <path d="m5 11 9 9" />
+          </svg>
+          <span>Eraser</span>
+        </button>
+
+        <span id="gridToolStatus" class="grid-status-pill">SELECT · DRAG · RESIZE</span>
       </div>
 
-      <div class="adv-card">
-        <div class="adv-head">
-          <span>SUGGESTION ENGINE POLICY</span>
-          <span id="advGenTag" class="tag cyan">GEN 1</span>
-        </div>
-        <div id="policyWeightsBox" class="bars"></div>
-      </div>
-
-      <div class="adv-card">
-        <div class="adv-head">
-          <span>SELF-DEVELOPING CONTROLS</span>
-          <button id="btnAdvEvolve" class="btn btn-evo btn-sm">🧬 Evolve</button>
-        </div>
-        <div class="adv-actions">
-          <button id="btnAdvSuggest" class="btn btn-primary btn-sm">Generate Suggestions</button>
-          <button id="btnSavedOnly" class="btn btn-ghost btn-sm">★ Saved Only: OFF</button>
-        </div>
-        <div id="advRulesBox" class="adv-rules"></div>
+      <div class="grid-tool-group grid-tool-right">
+        <button id="btnGridTheme" class="g-btn" title="Switch Grid Canvas between Editorial Light and Dark Blueprint">☀ Editorial</button>
+        <button id="btnGridGuides" class="g-btn active" aria-pressed="true" title="Toggle crosshair grid guides">+ Guides</button>
+        <select id="gridSpacingSelect" class="g-select" title="Spacing Scale">
+          <option value="xs">Gap XS · 4px</option>
+          <option value="s" selected>Gap S · 8px</option>
+          <option value="m">Gap M · 12px</option>
+          <option value="l">Gap L · 16px</option>
+        </select>
+        <button id="btnGridAutoCompose" class="g-btn" title="Auto-compose filtered Contentus items & graphic blocks onto the grid">✦ Auto-Compose</button>
+        <button id="btnGridUndo" class="g-btn" title="Undo last grid change (Ctrl+Z)" disabled>↶ Undo</button>
+        <button id="btnGridClear" class="g-btn" title="Clear all elements from the grid">Clear</button>
+        <button id="btnGridSave" class="g-btn g-btn-save" title="Save grid layout to profile">💾 Save Grid</button>
       </div>
     </div>
 
-    <div id="advSuggestionsStrip" class="adv-suggestions"></div>
+    <div class="grid-workspace">
+      <div class="grid-sheet-header">
+        <div>
+          <h2 class="grid-sheet-title">UI Grid System</h2>
+          <div class="grid-sheet-sub">Modular · Flexible · Consistent — Click any cell or <strong>+</strong> to add, drag to move, drag corner to resize</div>
+        </div>
+        <div class="grid-sheet-badges">
+          <span id="gridResponsiveBadge" class="grid-meta-chip">12 Columns · Desktop</span>
+          <span id="gridCountBadge" class="grid-meta-chip">0 Elements</span>
+          <div class="grid-row-stepper" title="Adjust number of grid rows">
+            <button id="btnRowsDec" type="button" class="g-step-btn">−</button>
+            <span id="gridRowsLabel">12 Rows</span>
+            <button id="btnRowsInc" type="button" class="g-step-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-ruler-frame">
+        <div class="grid-ruler-top" aria-hidden="true">
+          <span class="ruler-arrow">←</span>
+          <span class="ruler-line"></span>
+          <span id="gridColsRulerLabel" class="ruler-text">12 Columns</span>
+          <span class="ruler-line"></span>
+          <span class="ruler-arrow">→</span>
+        </div>
+
+        <div class="grid-ruler-body">
+          <div class="grid-ruler-left" aria-hidden="true">
+            <span class="ruler-arrow">↑</span>
+            <span class="ruler-line-v"></span>
+            <span id="gridRowsRulerLabel" class="ruler-text-v">12 Rows</span>
+            <span class="ruler-line-v"></span>
+            <span class="ruler-arrow">↓</span>
+          </div>
+
+          <div id="gridBoardWrap" class="grid-board-wrap show-guides" data-spacing="s">
+            <div id="gridCellsLayer" class="grid-cells-layer"></div>
+            <div id="gridGhostLayer" class="grid-ghost-layer hidden"></div>
+            <div id="gridItemsLayer" class="grid-items-layer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- MAIN CONTENT VISUALIZER STREAM -->
-  <main class="stage">
-    <div id="contentGrid" class="content-grid"></div>
-  </main>
+  <!-- ADD / EDIT GRID ELEMENT EDITOR MODAL -->
+  <div id="gridEditorModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gridEditorTitle">
+    <div class="modal-card grid-editor-card">
+      <div class="ge-header">
+        <div>
+          <h3 id="gridEditorTitle" class="ge-title">Add Element Editor</h3>
+          <div id="gridEditorCellHint" class="ge-sub">Placing at Col 1, Row 1</div>
+        </div>
+        <button type="button" id="btnCloseGridEditor" class="icon-btn" aria-label="Close editor">✕</button>
+      </div>
+
+      <div class="ge-tabs" role="tablist">
+        <button type="button" id="geTabContent" class="ge-tab active" data-ge-tab="content" role="tab">◈ Contentus Item</button>
+        <button type="button" id="geTabGraphic" class="ge-tab" data-ge-tab="graphic" role="tab">✦ Graphic / Custom Block</button>
+      </div>
+
+      <form id="gridEditorForm" class="ge-body">
+        <div class="ge-controls">
+          <!-- TAB 1: EXISTING CONTENTUS ITEM PICKER -->
+          <div id="gePanelContent" class="ge-panel">
+            <label class="ge-field">
+              <span>Search Contentus Library</span>
+              <input id="geContentSearch" type="search" placeholder="Filter by title, domain, or type..." />
+            </label>
+
+            <div id="geContentList" class="ge-content-list"></div>
+
+            <label class="ge-field">
+              <span>Tile Frame Style</span>
+              <select id="geContentStyle">
+                <option value="editorial">Editorial Card (Clean + Accent Header)</option>
+                <option value="poster">Bold Poster Block (Color Fill)</option>
+                <option value="bleed">Media Bleed (Image-First)</option>
+                <option value="minimal">Minimal Blueprint</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- TAB 2: GRAPHIC / CUSTOM BLOCK EDITOR -->
+          <div id="gePanelGraphic" class="ge-panel hidden">
+            <div class="ge-field">
+              <span>Element Kind</span>
+              <div id="geGraphicKinds" class="ge-kind-grid">
+                <button type="button" class="ge-kind-btn active" data-kind="typography">Aa Typography</button>
+                <button type="button" class="ge-kind-btn" data-kind="shape">◐ Shape / Motif</button>
+                <button type="button" class="ge-kind-btn" data-kind="ticker">✳ Ticker Strip</button>
+                <button type="button" class="ge-kind-btn" data-kind="clock">◷ Graphic Clock</button>
+                <button type="button" class="ge-kind-btn" data-kind="pills">▤ Pill Stack</button>
+                <button type="button" class="ge-kind-btn" data-kind="pattern">▦ Pattern Tile</button>
+                <button type="button" class="ge-kind-btn" data-kind="image">◩ Image URL</button>
+              </div>
+            </div>
+
+            <div id="geKindFields" class="ge-kind-fields"></div>
+          </div>
+
+          <!-- SHARED APPEARANCE & GRID PLACEMENT CONTROLS -->
+          <div class="ge-divider"></div>
+
+          <div class="ge-field">
+            <span>Color Palette</span>
+            <div id="geColorSwatches" class="ge-swatches"></div>
+          </div>
+
+          <div class="ge-toggles-row">
+            <label class="ge-check">
+              <input id="geOptStroke" type="checkbox" checked />
+              <span>Crisp Ink Stroke</span>
+            </label>
+            <label class="ge-check">
+              <input id="geOptSpeckle" type="checkbox" />
+              <span>Speckle Texture</span>
+            </label>
+          </div>
+
+          <div class="ge-field">
+            <span>Quick Size Presets (Cols × Rows)</span>
+            <div id="geSizePresets" class="ge-size-presets">
+              <button type="button" class="ge-size-chip" data-w="2" data-h="2">2×2</button>
+              <button type="button" class="ge-size-chip" data-w="3" data-h="2">3×2</button>
+              <button type="button" class="ge-size-chip" data-w="4" data-h="3">4×3</button>
+              <button type="button" class="ge-size-chip" data-w="4" data-h="4">4×4</button>
+              <button type="button" class="ge-size-chip" data-w="6" data-h="3">6×3</button>
+              <button type="button" class="ge-size-chip" data-w="6" data-h="4">6×4</button>
+              <button type="button" class="ge-size-chip" data-w="12" data-h="1">12×1 Strip</button>
+            </div>
+          </div>
+
+          <div class="ge-coords-grid">
+            <label class="ge-field">
+              <span>Column</span>
+              <input id="geCol" type="number" min="1" max="12" value="1" />
+            </label>
+            <label class="ge-field">
+              <span>Row</span>
+              <input id="geRow" type="number" min="1" max="24" value="1" />
+            </label>
+            <label class="ge-field">
+              <span>Width (Cols)</span>
+              <input id="geColSpan" type="number" min="1" max="12" value="4" />
+            </label>
+            <label class="ge-field">
+              <span>Height (Rows)</span>
+              <input id="geRowSpan" type="number" min="1" max="12" value="3" />
+            </label>
+          </div>
+        </div>
+
+        <div class="ge-preview-col">
+          <div class="ge-preview-label">LIVE ELEMENT PREVIEW</div>
+          <div id="gePreviewStage" class="ge-preview-stage"></div>
+          <div class="ge-actions">
+            <button type="button" id="btnGeDelete" class="btn btn-danger hidden">Erase Element</button>
+            <div style="flex:1;"></div>
+            <button type="button" id="btnGeCancel" class="btn btn-ghost">Cancel</button>
+            <button type="submit" id="btnGeSubmit" class="btn btn-primary">+ Add to Grid</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- IMAGE LIGHTBOX -->
   <div id="lightbox" class="modal hidden">

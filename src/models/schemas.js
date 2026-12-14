@@ -22,7 +22,12 @@ export const CONTENT_TYPE_META = {
   infographic: { label: 'Infographic', icon: '▦', color: '#22d3ee', description: 'Structured visual infographic with stats, steps & exportable SVG' },
 };
 
-export const VISUALIZATION_MODES = ['simple', 'advanced'];
+export const VISUALIZATION_MODES = ['simple', 'grid'];
+
+export function normalizeVisualizationMode(mode) {
+  if (mode === 'grid' || mode === 'grid-based' || mode === 'advanced') return 'grid';
+  return 'simple';
+}
 
 export function modelUid(prefix = 'id') {
   return `${prefix}_${crypto.randomBytes(4).toString('hex')}`;
@@ -233,7 +238,7 @@ export function createUserModel(input = {}) {
     displayName: String(input.displayName || username),
     role: ['creator', 'curator', 'explorer'].includes(input.role) ? input.role : 'creator',
     bio: String(input.bio || ''),
-    preferredMode: VISUALIZATION_MODES.includes(input.preferredMode) ? input.preferredMode : 'simple',
+    preferredMode: normalizeVisualizationMode(input.preferredMode),
     favoriteDomainIds: Array.isArray(input.favoriteDomainIds) ? input.favoriteDomainIds : [],
     savedContentIds: Array.isArray(input.savedContentIds) ? input.savedContentIds : [],
     likedContentIds: Array.isArray(input.likedContentIds) ? input.likedContentIds : [],
@@ -244,6 +249,8 @@ export function createUserModel(input = {}) {
       minQuality: Number(input.filterSettings?.minQuality ?? 0),
       sortBy: input.filterSettings?.sortBy || 'recommended',
       search: String(input.filterSettings?.search || ''),
+      ...(input.filterSettings?.visualizerMode ? { visualizerMode: normalizeVisualizationMode(input.filterSettings.visualizerMode) } : {}),
+      ...(input.filterSettings?.gridLayout ? { gridLayout: input.filterSettings.gridLayout } : {}),
     },
     tasteVector: {
       domains: input.tasteVector?.domains || {},

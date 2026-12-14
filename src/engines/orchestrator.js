@@ -7,6 +7,7 @@ import {
   CONTENT_TYPES,
   CONTENT_TYPE_META,
   VISUALIZATION_MODES,
+  normalizeVisualizationMode,
   createContentModel,
   createUserModel,
   renderInfographicSvg,
@@ -215,11 +216,18 @@ export class ContentusOrchestrator extends EventEmitter {
   }
 
   async setUserVisualizationMode(userId, mode) {
-    if (!VISUALIZATION_MODES.includes(mode)) throw new Error(`Invalid mode: ${mode}`);
+    if (!['simple', 'grid', 'grid-based', 'advanced'].includes(mode)) {
+      throw new Error(`Invalid mode: ${mode}`);
+    }
+    const normalized = normalizeVisualizationMode(mode);
     const state = this.store.getState();
     const user = state.users.find((u) => u.id === (userId || state.meta.activeUserId));
     if (!user) throw new Error('User not found');
-    user.preferredMode = mode;
+    user.preferredMode = normalized;
+    user.filterSettings = {
+      ...(user.filterSettings || {}),
+      visualizerMode: normalized,
+    };
     user.updatedAt = new Date().toISOString();
     await this.store.save();
     await this.supabase.upsertUser(user).catch(() => {});
@@ -231,12 +239,46 @@ export class ContentusOrchestrator extends EventEmitter {
     const user = state.users.find((u) => u.id === (userId || state.meta.activeUserId));
     if (!user) throw new Error('User not found');
     user.filterSettings = {
+      ...(user.filterSettings || {}),
       domainId: filterSettings.domainId ?? user.filterSettings?.domainId ?? 'all',
       type: filterSettings.type ?? user.filterSettings?.type ?? 'all',
       savedOnly: Boolean(filterSettings.savedOnly ?? user.filterSettings?.savedOnly ?? false),
       minQuality: Number(filterSettings.minQuality ?? user.filterSettings?.minQuality ?? 0),
       sortBy: filterSettings.sortBy ?? user.filterSettings?.sortBy ?? 'recommended',
       search: String(filterSettings.search ?? user.filterSettings?.search ?? ''),
+    };
+    user.updatedAt = new Date().toISOString();
+    await this.store.save();
+    await this.supabase.upsertUser(user).catch(() => {});
+    return user;
+  }
+
+  async saveUserGridLayout(userId, gridLayout = {}) {
+    const state = this.store.getState();
+    const user = state.users.find((u) => u.id === (userId || state.meta.activeUserId));
+    if (!user) throw new Error('User not found');
+    const rawItems = Array.isArray(gridLayout.items) ? gridLayout.items.slice(0, 100) : [];
+    const items = rawItems.map((it, idx) => ({
+      id: String(it.id || `el_${idx}_${Date.now()}`),
+      kind: String(it.kind || 'shape'),
+      col: Math.max(1, Math.min(12, Math.round(Number(it.col) || 1))),
+      row: Math.max(1, Math.min(24, Math.round(Number(it.row) || 1))),
+      colSpan: Math.max(1, Math.min(12, Math.round(Number(it.colSpan) || 2))),
+      rowSpan: Math.max(1, Math.min(12, Math.round(Number(it.rowSpan) || 2))),
+      contentId: it.contentId ? String(it.contentId) : null,
+      props: it.props && typeof it.props === 'object' ? it.props : {},
+    }));
+    const cleanLayout = {
+      theme: gridLayout.theme === 'dark' ? 'dark' : 'editorial',
+      showCrosshairs: gridLayout.showCrosshairs !== false,
+      rows: Math.max(8, Math.min(24, Math.round(Number(gridLayout.rows) || 12))),
+      spacing: ['xs', 's', 'm', 'l'].includes(gridLayout.spacing) ? gridLayout.spacing : 's',
+      items,
+      updatedAt: new Date().toISOString(),
+    };
+    user.filterSettings = {
+      ...(user.filterSettings || {}),
+      gridLayout: cleanLayout,
     };
     user.updatedAt = new Date().toISOString();
     await this.store.save();

@@ -191,6 +191,9 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
 
     for (const [route, expectedMime] of [
       ['/', 'text/html'],
+      ['/app.js', 'application/javascript'],
+      ['/gridMode.js', 'application/javascript'],
+      ['/styles.css', 'text/css'],
       ['/logo.png', 'image/png'],
       ['/logo-mark.png', 'image/png'],
       ['/favicon.svg', 'image/svg+xml'],
@@ -199,6 +202,46 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
       assert.equal(res.status, 200, `Expected 200 for ${route}`);
       assert.ok(res.headers.get('content-type').includes(expectedMime));
     }
+
+    const html = await fetch(`${base}/`).then((r) => r.text());
+    assert.match(html, /id="btnModeGrid"/);
+    assert.match(html, /id="btnGridAdd"/);
+    assert.match(html, /id="btnGridEraser"/);
+    assert.match(html, /id="gridEditorModal"/);
+
+    // Save Grid-based mode layout and verify persistence across filter updates
+    const modeRes = await fetch(`${base}/api/users/mode`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'grid' }),
+    }).then((r) => r.json());
+    assert.equal(modeRes.user.preferredMode, 'grid');
+
+    const gridRes = await fetch(`${base}/api/users/grid`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        gridLayout: {
+          theme: 'editorial',
+          showCrosshairs: true,
+          rows: 12,
+          spacing: 'm',
+          items: [
+            { id: 'ge_1', kind: 'content', col: 1, row: 1, colSpan: 4, rowSpan: 3, contentId: 'cnt_linear_remote_test', props: { color: 'white', stroke: true } },
+            { id: 'ge_2', kind: 'clock', col: 10, row: 1, colSpan: 3, rowSpan: 3, contentId: null, props: { color: 'blush', labelTop: 'YOU ARE', labelBottom: 'ON TIME' } },
+          ],
+        },
+      }),
+    }).then((r) => r.json());
+    assert.equal(gridRes.user.filterSettings.gridLayout.items.length, 2);
+    assert.equal(gridRes.user.filterSettings.gridLayout.spacing, 'm');
+
+    const filterRes = await fetch(`${base}/api/users/filters`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filterSettings: { domainId: 'dom_linear_type_theory', sortBy: 'newest' } }),
+    }).then((r) => r.json());
+    assert.equal(filterRes.user.filterSettings.gridLayout.items.length, 2, 'Saving filters must preserve saved gridLayout');
 
     const missingFile = await fetch(`${base}/does-not-exist.png`);
     assert.equal(missingFile.status, 404);

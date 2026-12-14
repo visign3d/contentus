@@ -265,6 +265,7 @@ export class SupabaseAuthClient {
   }
 
   async upsertUserProfile(profile, accessToken) {
+    const mode = profile.preferredMode === 'grid' ? 'grid' : 'simple';
     const row = {
       id: profile.id,
       auth_uid: profile.authUid,
@@ -273,11 +274,14 @@ export class SupabaseAuthClient {
       display_name: profile.displayName,
       role: profile.role || 'explorer',
       bio: profile.bio || '',
-      preferred_mode: profile.preferredMode || 'simple',
+      preferred_mode: mode === 'grid' ? 'advanced' : 'simple',
       favorite_domain_ids: profile.favoriteDomainIds || [],
       saved_content_ids: profile.savedContentIds || [],
       liked_content_ids: profile.likedContentIds || [],
-      filter_settings: profile.filterSettings || {},
+      filter_settings: {
+        ...(profile.filterSettings || {}),
+        visualizerMode: mode,
+      },
       taste_vector: profile.tasteVector || { domains: {}, types: {} },
       updated_at: new Date().toISOString(),
     };
@@ -329,6 +333,9 @@ function buildProfileObject({ authUid, email, username, displayName, role, bio }
 }
 
 function mapDbRowToProfile(row) {
+  const fs = row.filter_settings || {};
+  const rawMode = fs.visualizerMode || row.preferred_mode || 'simple';
+  const preferredMode = rawMode === 'grid' || rawMode === 'advanced' ? 'grid' : 'simple';
   return {
     id: row.id,
     authUid: row.auth_uid,
@@ -337,17 +344,18 @@ function mapDbRowToProfile(row) {
     displayName: row.display_name || row.username,
     role: row.role || 'explorer',
     bio: row.bio || '',
-    preferredMode: row.preferred_mode || 'simple',
+    preferredMode,
     favoriteDomainIds: row.favorite_domain_ids || [],
     savedContentIds: row.saved_content_ids || [],
     likedContentIds: row.liked_content_ids || [],
-    filterSettings: row.filter_settings || {
+    filterSettings: {
       domainId: 'all',
       type: 'all',
       savedOnly: false,
       minQuality: 0,
       sortBy: 'recommended',
       search: '',
+      ...fs,
     },
     tasteVector: row.taste_vector || { domains: {}, types: {} },
     createdAt: row.created_at,

@@ -1,3 +1,5 @@
+import { createGridModeController } from './gridMode.js';
+
 let state = null;
 let mode = 'simple'; // ALWAYS starts in simple mode on start
 let filterDomain = 'all';
@@ -29,20 +31,79 @@ function toast(msg) {
   window._t = setTimeout(() => el.classList.add('hidden'), 3400);
 }
 
-function setMode(nextMode) {
-  mode = nextMode === 'advanced' ? 'advanced' : 'simple';
-  document.body.classList.toggle('mode-simple', mode === 'simple');
-  document.body.classList.toggle('mode-advanced', mode === 'advanced');
-  $('#btnModeSimple').classList.toggle('active', mode === 'simple');
-  $('#btnModeAdvanced').classList.toggle('active', mode === 'advanced');
-  $('#modeLabel').textContent = mode === 'advanced' ? 'Advanced Mode' : 'Simple Mode';
+function openLightbox(src, caption = '') {
+  $('#lightboxImg').src = src;
+  $('#lightboxCaption').textContent = caption;
+  $('#lightbox').classList.remove('hidden');
 }
 
 function activeUser() {
   if (state?.auth?.authenticated && state.auth.user) {
     return state.auth.user;
   }
-  return state.users.find((u) => u.id === state.meta.activeUserId) || state.users[0];
+  return state?.users?.find((u) => u.id === state.meta.activeUserId) || state?.users?.[0] || null;
+}
+
+function domainById(id) {
+  return state?.domains?.find((d) => d.id === id);
+}
+
+function userById(id) {
+  return state?.users?.find((u) => u.id === id);
+}
+
+function getFilteredContents() {
+  if (!state) return [];
+  const user = activeUser();
+  const q = searchText.trim().toLowerCase();
+  const recMap = new Map((state.personalizedRecommendations || []).map((r) => [r.contentId, r]));
+
+  const filtered = state.contents.filter((c) => {
+    if (filterDomain !== 'all' && c.domainId !== filterDomain) return false;
+    if (filterType !== 'all' && c.type !== filterType) return false;
+    if (savedOnly && user && !user.savedContentIds.includes(c.id)) return false;
+    if (q) {
+      const hay = `${c.title} ${c.summary} ${(c.tags || []).join(' ')} ${JSON.stringify(c.payload || {})}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sortBy === 'recommended') {
+    filtered.sort((a, b) => (recMap.get(b.id)?.matchScore ?? 0) - (recMap.get(a.id)?.matchScore ?? 0));
+  } else if (sortBy === 'quality') {
+    filtered.sort((a, b) => (b.qualityScore ?? 0) - (a.qualityScore ?? 0));
+  } else if (sortBy === 'popular') {
+    filtered.sort((a, b) => (b.metrics.likes + b.metrics.saves * 2) - (a.metrics.likes + a.metrics.saves * 2));
+  } else {
+    filtered.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+  }
+  return filtered;
+}
+
+const gridController = createGridModeController({
+  getState: () => state,
+  getActiveUser: activeUser,
+  getFilteredContents,
+  domainById,
+  api,
+  toast,
+  onStateUpdated: (nextState) => {
+    if (nextState) state = nextState;
+  },
+  onOpenLightbox: openLightbox,
+});
+
+function setMode(nextMode) {
+  mode = nextMode === 'grid' ? 'grid' : 'simple';
+  document.body.classList.toggle('mode-simple', mode === 'simple');
+  document.body.classList.toggle('mode-grid', mode === 'grid');
+  $('#btnModeSimple').classList.toggle('active', mode === 'simple');
+  $('#btnModeGrid').classList.toggle('active', mode === 'grid');
+  $('#modeLabel').textContent = mode === 'grid' ? 'Grid-based Mode' : 'Simple Mode';
+  if (mode === 'grid' && state) {
+    gridController.render();
+  }
 }
 
 function renderAuthBar() {
@@ -64,14 +125,6 @@ function renderAuthBar() {
       <button id="btnOpenRegister" class="btn btn-primary">Register</button>
     `;
   }
-}
-
-function domainById(id) {
-  return state.domains.find((d) => d.id === id);
-}
-
-function userById(id) {
-  return state.users.find((u) => u.id === id);
 }
 
 function render() {
@@ -102,77 +155,15 @@ function render() {
       })
       .join('');
 
-  renderAdvancedPanel(user);
   renderContentGrid(user);
-}
-
-function renderAdvancedPanel(user) {
-  $('#advUserRole').textContent = (user.role || 'creator').toUpperCase();
-  $('#advGenTag').textContent = `GEN ${state.meta.generation}`;
-
-  const domainEntries = Object.entries(user.tasteVector?.domains || {});
-  const typeEntries = Object.entries(user.tasteVector?.types || {});
-  const tasteRows = [
-    ...domainEntries.map(([id, v]) => [domainById(id)?.name || id, v]),
-    ...typeEntries.map(([t, v]) => [state.contentTypeMeta[t]?.label || t, v]),
-  ].sort((a, b) => b[1] - a[1]).slice(0, 6);
-
-  $('#tasteVectorBox').innerHTML = tasteRows.length
-    ? tasteRows.map(([label, v]) => `
-        <div class="bar-row">
-          <span>${esc(String(label).slice(0, 15))}</span>
-          <div class="bar-track"><i style="width:${Math.round(v * 100)}%"></i></div>
-          <span>${Math.round(v * 100)}%</span>
-        </div>`).join('')
-    : `<div style="font-size:12px; color:var(--muted);">Like or save content cards to build this user's live taste vector.</div>`;
-
-  $('#policyWeightsBox').innerHTML = Object.entries(state.suggestionEngine.policyWeights)
-    .map(([k, v]) => `
-      <div class="bar-row">
-        <span>${esc(k.slice(0, 14))}</span>
-        <div class="bar-track"><i style="width:${Math.min(100, Math.round(v * 260))}%"></i></div>
-        <span>${Math.round(v * 100)}%</span>
-      </div>`).join('');
-
-  $('#advRulesBox').innerHTML = state.suggestionEngine.learnedRules
-    .slice(0, 2)
-    .map((r) => `<div>• Gen ${r.generation}: ${esc(r.text)}</div>`)
-    .join('');
-
-  $('#advSuggestionsStrip').innerHTML = state.suggestions.slice(0, 5).map((s) => `
-    <div class="adv-sug-chip">
-      <div style="display:flex; justify-content:space-between; font-family:var(--mono); font-size:10px; color:var(--cyan);">
-        <span>${esc(s.mode)} · ${esc(s.platform)}</span>
-        <span>Pred ${Math.round(s.predictedScore * 100)}%</span>
-      </div>
-      <div style="font-weight:600; margin-top:4px;">${esc(s.title)}</div>
-    </div>`).join('');
+  if (mode === 'grid') {
+    gridController.render();
+  }
 }
 
 function renderContentGrid(user) {
-  const q = searchText.trim().toLowerCase();
   const recMap = new Map((state.personalizedRecommendations || []).map((r) => [r.contentId, r]));
-
-  const filtered = state.contents.filter((c) => {
-    if (filterDomain !== 'all' && c.domainId !== filterDomain) return false;
-    if (filterType !== 'all' && c.type !== filterType) return false;
-    if (savedOnly && !user.savedContentIds.includes(c.id)) return false;
-    if (q) {
-      const hay = `${c.title} ${c.summary} ${(c.tags || []).join(' ')} ${JSON.stringify(c.payload || {})}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  if (sortBy === 'recommended') {
-    filtered.sort((a, b) => (recMap.get(b.id)?.matchScore ?? 0) - (recMap.get(a.id)?.matchScore ?? 0));
-  } else if (sortBy === 'quality') {
-    filtered.sort((a, b) => (b.qualityScore ?? 0) - (a.qualityScore ?? 0));
-  } else if (sortBy === 'popular') {
-    filtered.sort((a, b) => (b.metrics.likes + b.metrics.saves * 2) - (a.metrics.likes + a.metrics.saves * 2));
-  } else {
-    filtered.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-  }
+  const filtered = getFilteredContents();
 
   if (!filtered.length) {
     $('#contentGrid').innerHTML = `
@@ -186,12 +177,11 @@ function renderContentGrid(user) {
   $('#contentGrid').innerHTML = filtered.map((c) => renderCard(c, user, recMap.get(c.id))).join('');
 }
 
-function renderCard(c, user, rec = null) {
+function renderCard(c, user) {
   const meta = state.contentTypeMeta[c.type] || { label: c.type, icon: '•', color: '#4de2ff' };
   const dom = domainById(c.domainId);
-  const author = userById(c.userId);
-  const liked = user.likedContentIds.includes(c.id);
-  const saved = user.savedContentIds.includes(c.id);
+  const liked = user?.likedContentIds?.includes(c.id);
+  const saved = user?.savedContentIds?.includes(c.id);
 
   let topMedia = '';
   let typeBody = '';
@@ -206,10 +196,7 @@ function renderCard(c, user, rec = null) {
           <img src="${esc(img)}" alt="${esc(c.payload?.altText || c.title)}" loading="lazy" />
         </div>`;
     }
-    typeBody = `
-      ${c.payload?.caption ? `<p class="c-summary">${esc(c.payload.caption)}</p>` : ''}
-      ${c.payload?.imagePrompt ? `<div class="adv-only" style="font-size:11.5px; color:var(--violet);">Prompt: ${esc(c.payload.imagePrompt)}</div>` : ''}
-    `;
+    typeBody = c.payload?.caption ? `<p class="c-summary">${esc(c.payload.caption)}</p>` : '';
   } else if (c.type === 'youtube_video_url') {
     const vid = c.payload?.videoId;
     const thumb = c.payload?.thumbnailUrl;
@@ -305,7 +292,6 @@ function renderCard(c, user, rec = null) {
       ${(c.payload?.steps || []).length ? `<div class="vis-sections">${c.payload.steps.map((st) => `<div>• ${esc(st)}</div>`).join('')}</div>` : ''}
     `;
   } else {
-    // text
     typeBody = `
       ${c.payload?.hook ? `<div class="vis-text-hook">${esc(c.payload.hook)}</div>` : ''}
       <p class="c-summary">${esc(c.payload?.body || c.summary)}</p>
@@ -323,19 +309,6 @@ function renderCard(c, user, rec = null) {
         </div>
         <h3 class="c-title">${esc(c.title)}</h3>
         ${typeBody}
-
-        <div class="adv-only adv-card-meta">
-          ${rec ? `<div style="color:var(--cyan);">For You Match: ${Math.round(rec.matchScore * 100)}% — ${esc(rec.reason)}</div>` : ''}
-          <div>Author: ${esc(author?.displayName || c.userId)} · Origin: ${esc(c.origin)} · Quality: ${c.qualityScore}/100</div>
-          <div>Metrics: ${c.metrics.views} views · ${c.metrics.likes} likes · ${c.metrics.saves} saves · ${c.metrics.shares} shares</div>
-          ${c.evolutionMeta ? `<div>Blueprint: ${esc(c.evolutionMeta.blueprintName || '')} ${esc(c.evolutionMeta.blueprintVersion || '')} (Gen ${c.evolutionMeta.generation || 1})</div>` : ''}
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:3px;">
-            <div>
-              ${[1, 2, 3, 4, 5].map((r) => `<button class="act-btn" data-rate-cnt="${esc(c.id)}" data-rating="${r}">${r}★</button>`).join(' ')}
-            </div>
-            <button class="act-btn" style="color:var(--rose);" data-del-cnt="${esc(c.id)}">Delete</button>
-          </div>
-        </div>
       </div>
 
       <div class="c-footer">
@@ -360,7 +333,6 @@ function applySavedUserFilters(user) {
   searchText = fs.search || '';
   $('#sortSelect').value = sortBy;
   $('#searchInput').value = searchText;
-  $('#btnSavedOnly').textContent = `★ Saved Only: ${savedOnly ? 'ON' : 'OFF'}`;
 }
 
 async function load() {
@@ -371,7 +343,7 @@ async function load() {
 
 // Mode buttons
 $('#btnModeSimple').addEventListener('click', () => setMode('simple'));
-$('#btnModeAdvanced').addEventListener('click', () => setMode('advanced'));
+$('#btnModeGrid').addEventListener('click', () => setMode('grid'));
 
 function openAuthModal(tab = 'login') {
   $('#authBanner').classList.add('hidden');
@@ -406,6 +378,7 @@ $('#authBar').addEventListener('click', async (e) => {
   else if (e.target.id === 'btnLogout') {
     const res = await api('/api/auth/logout', {});
     state = res.state;
+    gridController.resetForUser();
     render();
     toast('Signed out');
   }
@@ -423,6 +396,7 @@ $('#loginForm').addEventListener('submit', async (e) => {
     e.target.reset();
     $('#authModal').classList.add('hidden');
     applySavedUserFilters(res.user);
+    gridController.resetForUser();
     render();
     toast(`Welcome back, ${res.user.displayName}!`);
   } catch (err) {
@@ -460,6 +434,7 @@ $('#registerForm').addEventListener('submit', async (e) => {
     e.target.reset();
     $('#authModal').classList.add('hidden');
     applySavedUserFilters(res.user);
+    gridController.resetForUser();
     render();
     toast(`Account registered! Signed in as ${res.user.displayName}`);
   } catch (err) {
@@ -498,29 +473,6 @@ $('#btnLoadSupabase').addEventListener('click', async () => {
   );
 });
 
-$('#btnAdvSuggest').addEventListener('click', async () => {
-  const res = await api('/api/suggest', {
-    domainId: filterDomain === 'all' ? undefined : filterDomain,
-    count: 3,
-  });
-  state = res.state;
-  render();
-  toast(`Generated ${res.suggestions.length} new suggestions`);
-});
-
-$('#btnAdvEvolve').addEventListener('click', async () => {
-  const res = await api('/api/evolve', {});
-  state = res.state;
-  render();
-  toast(`Evolved engines → Gen ${res.evolution.generation}`);
-});
-
-$('#btnSavedOnly').addEventListener('click', (e) => {
-  savedOnly = !savedOnly;
-  e.currentTarget.textContent = `★ Saved Only: ${savedOnly ? 'ON' : 'OFF'}`;
-  renderContentGrid(activeUser());
-});
-
 // Delegated interactions
 document.addEventListener('click', async (e) => {
   const domBtn = e.target.closest('[data-dom]');
@@ -546,9 +498,7 @@ document.addEventListener('click', async (e) => {
   }
   const lb = e.target.closest('[data-lightbox]');
   if (lb) {
-    $('#lightboxImg').src = lb.dataset.lightbox;
-    $('#lightboxCaption').textContent = lb.dataset.caption || '';
-    $('#lightbox').classList.remove('hidden');
+    openLightbox(lb.dataset.lightbox, lb.dataset.caption || '');
     return;
   }
   const actBtn = e.target.closest('[data-act]');
@@ -560,25 +510,6 @@ document.addEventListener('click', async (e) => {
     state = res.state;
     render();
     return;
-  }
-  const rateBtn = e.target.closest('[data-rate-cnt]');
-  if (rateBtn) {
-    const res = await api('/api/contents/interact', {
-      contentId: rateBtn.dataset.rateCnt,
-      action: 'rate',
-      rating: Number(rateBtn.dataset.rating),
-    });
-    state = res.state;
-    render();
-    toast(`Rated ${rateBtn.dataset.rating}★ — updated user taste & engines`);
-    return;
-  }
-  const delBtn = e.target.closest('[data-del-cnt]');
-  if (delBtn) {
-    const res = await api('/api/contents/delete', { contentId: delBtn.dataset.delCnt });
-    state = res.state;
-    render();
-    toast('Deleted content item');
   }
 });
 
