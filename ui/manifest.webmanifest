@@ -1,0 +1,22 @@
+{
+  "name": "CONTENTUS.samaversum.com",
+  "short_name": "CONTENTUS",
+  "description": "Content Visualizer & Playable 20x20 Signal Grid inside the Samaversum universe.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07090f",
+  "theme_color": "#07090f",
+  "icons": [
+    {
+      "src": "/logo-mark.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

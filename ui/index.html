@@ -3,67 +3,201 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>contentus_app — Content Visualizer</title>
+  <title>CONTENTUS.samaversum.com — Full-Screen 12×12 Grid System</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/logo.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261214-grid2" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <link rel="stylesheet" href="/styles.css?v=20261216-grid3" />
 </head>
-<body class="mode-simple">
-  <header class="topbar">
-    <div class="brand">
-      <span class="sigil"><img src="/logo-mark.png" alt="contentus_app logo" class="logo-img" /></span>
-      <div>
-        <div class="brand-name">contentus<span class="accent">_app</span></div>
-        <div class="brand-sub">Content Visualizer · <span id="modeLabel">Simple Mode</span></div>
+<body class="mode-grid grid-home">
+  <!-- SLIM TOP APP BAR (AppLogo | CONTENTUS.samaversum.com | help (?) | refresh | user avatar) -->
+  <header class="topbar app-bar" id="appBar">
+    <a href="/" class="brand brand-link">
+      <span class="sigil"><img src="/logo-mark.png" alt="CONTENTUS AppLogo" class="logo-img" /></span>
+      <span class="brand-name">CONTENTUS<span class="accent">.</span>samaversum<span class="tld">.com</span></span>
+    </a>
+
+    <div class="app-bar-actions" id="authBar">
+      <span class="offline-pill hidden" id="offlineStatusPill" title="Viewing cached content offline">OFFLINE · CACHED</span>
+
+      <a href="/help" class="appbar-icon-btn" id="btnHelpAppBar" title="Help &amp; Architecture" aria-label="Help">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </a>
+
+      <button type="button" class="appbar-icon-btn" id="btnRefreshAppBar" title="Refresh from Supabase" aria-label="Refresh">
+        <svg class="refresh-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <polyline points="21 3 21 9 15 9"></polyline>
+        </svg>
+      </button>
+
+      <div class="avatar-menu-anchor">
+        <button
+          type="button"
+          class="avatar-btn"
+          id="btnUserAvatar"
+          title="Sign in"
+          aria-label="User account"
+          aria-expanded="false"
+          aria-haspopup="dialog"
+        >
+          <span class="avatar-visual" id="avatarVisual">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21a8 8 0 0 0-16 0"></path>
+              <circle cx="12" cy="8" r="4"></circle>
+            </svg>
+          </span>
+          <span class="avatar-status-dot hidden" id="avatarStatusDot" aria-hidden="true"></span>
+        </button>
+
+        <div class="user-profile-popover hidden" id="userProfilePopover" role="dialog" aria-label="User Profile">
+          <div class="up-row">
+            <div class="up-avatar" id="upAvatar"></div>
+            <div class="up-meta">
+              <strong id="upName">User</strong>
+              <span class="up-sub" id="upEmail"></span>
+            </div>
+          </div>
+          <form id="userAvatarForm" class="stack-form">
+            <label>Saved Avatar Image URL
+              <input id="upAvatarUrl" type="url" placeholder="https://..." />
+            </label>
+            <label>Or Upload Avatar Image
+              <input id="upAvatarFile" type="file" accept="image/*" />
+            </label>
+            <div class="up-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Save Avatar</button>
+              <button type="button" id="btnLogout" class="btn btn-ghost btn-sm">Sign Out</button>
+            </div>
+          </form>
+        </div>
       </div>
-    </div>
-
-    <div class="mode-switch" role="group" aria-label="Visualization Mode">
-      <button id="btnModeSimple" class="mode-btn active" data-mode="simple">Simple</button>
-      <button id="btnModeGrid" class="mode-btn" data-mode="grid">Grid-based</button>
-    </div>
-
-    <div class="top-right" id="authBar">
-      <button id="btnOpenLogin" class="btn btn-ghost">Sign In</button>
-      <button id="btnOpenRegister" class="btn btn-primary">Register</button>
     </div>
   </header>
 
-  <!-- CLEAN FILTER BAR (VISIBLE IN BOTH MODES) -->
-  <section class="filter-bar">
-    <div id="domainPills" class="pill-strip"></div>
-    <div class="filter-row-2">
-      <div id="typePills" class="pill-strip"></div>
-      <div class="search-wrap">
-        <select id="sortSelect" title="Sort & personalized ranking">
-          <option value="recommended">★ For You (Suggested)</option>
-          <option value="newest">Newest First</option>
-          <option value="quality">Highest Quality</option>
-          <option value="popular">Most Popular</option>
-        </select>
-        <input id="searchInput" type="search" placeholder="Search content, tags, destinations..." />
-        <button id="btnSaveFilters" class="btn btn-ghost" title="Save current filter settings to active User profile">💾 Save Filters</button>
-        <button id="btnLoadSupabase" class="btn btn-ghost" title="Load latest content from Supabase">☁ Load Supabase</button>
-      </div>
-    </div>
-  </section>
+  <!-- FULL-SCREEN 12x12 SWISS EDITORIAL GRID SYSTEM WIDGET (HOMESCREEN) -->
+  <main id="gridStage" class="grid-stage swiss-grid-shell guides-on" data-grid-theme="editorial" data-scale-mode="fit" data-widget-mode="view" data-can-edit="false">
+    <div class="grid-toolbar swiss-toolbar" role="toolbar" aria-label="Grid System Controls">
+      <div class="grid-tool-group swiss-tool-left">
+        <div class="mode-seg" role="group" aria-label="Widget Mode">
+          <button type="button" id="btnWidgetView" class="mode-seg-btn active" data-widget-mode-btn="view" aria-pressed="true" title="View mode — clean presentation canvas (V)">
+            View
+          </button>
+          <button type="button" id="btnWidgetEdit" class="mode-seg-btn" data-widget-mode-btn="edit" aria-pressed="false" title="Edit mode — add, move, resize &amp; erase grid tiles (E)">
+            Edit
+          </button>
+        </div>
 
-  <!-- SIMPLE MODE: MAIN CONTENT VISUALIZER STREAM -->
-  <main id="simpleStage" class="stage simple-only">
-    <div id="contentGrid" class="content-grid"></div>
-  </main>
+        <div class="cf-anchor">
+          <button
+            type="button"
+            id="btnContentFilters"
+            class="g-pill g-pill-icon-only"
+            title="Content Filters (F)"
+            aria-label="Content Filters"
+            aria-expanded="false"
+            aria-haspopup="dialog"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            <span id="cfBadge" class="cf-badge hidden" aria-hidden="true">0</span>
+          </button>
 
-  <!-- GRID-BASED MODE: INTERACTIVE 12x12 MODULAR GRID STUDIO -->
-  <section id="gridStage" class="grid-stage grid-only" data-grid-theme="editorial">
-    <div class="grid-toolbar">
-      <div class="grid-tool-group">
-        <button id="btnGridAdd" class="g-btn g-btn-add" title="Add element to grid (opens Add Element Editor)">
+          <div id="contentFiltersPopover" class="cf-popover hidden" role="dialog" aria-label="Content Filters">
+            <div class="cf-head">
+              <div>
+                <strong>Content Filters</strong>
+                <div id="cfMatchCount" class="cf-sub">All content items</div>
+              </div>
+              <div class="cf-head-right">
+                <button type="button" id="btnCfKeepToggle" class="cf-keep-btn active" aria-pressed="true" title="Keep filter combinations active on canvas (toggle OFF to pause without losing your selection)">
+                  <span class="cf-keep-dot" aria-hidden="true"></span>
+                  <span id="cfKeepLabel">Filters: ON</span>
+                </button>
+                <button type="button" id="btnCfClose" class="cf-close" aria-label="Close filters">✕</button>
+              </div>
+            </div>
+
+            <div id="cfActiveChips" class="cf-active-chips hidden" aria-label="Active filter combination"></div>
+
+            <div class="cf-row-2">
+              <input id="cfSearchInput" type="search" placeholder="Search titles, tags, notes..." aria-label="Search content" />
+              <select id="cfSortSelect" aria-label="Sort content">
+                <option value="recommended">★ For You</option>
+                <option value="newest">Newest</option>
+                <option value="quality">Top Quality</option>
+                <option value="popular">Most Popular</option>
+              </select>
+            </div>
+
+            <div class="cf-section">
+              <div class="cf-label">Domains <span class="cf-hint">(multi-select)</span></div>
+              <div id="cfDomainPills" class="cf-pills"></div>
+            </div>
+
+            <div class="cf-section" id="cfCategorySection">
+              <div class="cf-label">Item Categories <span class="cf-hint">(multi-select)</span></div>
+              <div id="cfCategoryPills" class="cf-pills"></div>
+            </div>
+
+            <div class="cf-section">
+              <div class="cf-label">Content Types <span class="cf-hint">(multi-select)</span></div>
+              <div id="cfTypePills" class="cf-pills"></div>
+            </div>
+
+            <label class="cf-check">
+              <input type="checkbox" id="cfSavedOnly" />
+              <span>Saved items only</span>
+            </label>
+
+            <div class="cf-foot">
+              <button type="button" id="btnCfReset" class="g-pill">Reset All</button>
+              <button type="button" id="btnCfSave" class="g-pill g-pill-primary">Save Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiss-dims-anchor edit-only">
+          <button type="button" id="btnGridDims" class="g-pill g-pill-dims" title="Configure Grid Rows &amp; Columns" aria-expanded="false">
+            <span id="gridDimsLabel">Grid 12×12</span>
+          </button>
+          <div id="gridDimsPopover" class="swiss-dims-popover hidden" role="dialog" aria-label="Grid Dimensions">
+            <div class="sd-row">
+              <span>Columns</span>
+              <div class="grid-row-stepper">
+                <button id="btnColsDec" type="button" class="g-step-btn" aria-label="Decrease columns">−</button>
+                <span id="gridColsLabel">12</span>
+                <button id="btnColsInc" type="button" class="g-step-btn" aria-label="Increase columns">+</button>
+              </div>
+            </div>
+            <div class="sd-row">
+              <span>Rows</span>
+              <div class="grid-row-stepper">
+                <button id="btnRowsDec" type="button" class="g-step-btn" aria-label="Decrease rows">−</button>
+                <span id="gridRowsLabel">12</span>
+                <button id="btnRowsInc" type="button" class="g-step-btn" aria-label="Increase rows">+</button>
+              </div>
+            </div>
+            <div class="sd-meta">
+              <span id="gridResponsiveBadge">12 Cols · Desktop</span>
+              <span id="gridCountBadge">4 Elements</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btnGridAdd" class="g-pill g-pill-add edit-only" title="Add element to grid (opens Add Element Editor)">
           <span class="g-plus" aria-hidden="true">+</span>
-          <span>Add Element</span>
+          <span>Add</span>
         </button>
 
-        <button id="btnGridEraser" class="g-btn g-btn-eraser" aria-pressed="false" title="Toggle Element Eraser Mode — click any element on the grid to erase it">
-          <svg class="eraser-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" id="btnGridEraser" class="g-pill g-pill-eraser edit-only" aria-pressed="false" title="Toggle Element Eraser Mode — click any tile on the grid to erase it">
+          <svg class="eraser-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
             <path d="M22 21H7" />
             <path d="m5 11 9 9" />
@@ -71,69 +205,94 @@
           <span>Eraser</span>
         </button>
 
-        <span id="gridToolStatus" class="grid-status-pill">SELECT · DRAG · RESIZE</span>
+        <button type="button" id="btnGridFullscreen" class="g-pill" aria-pressed="false" title="Expand grid canvas to 100vw × 100vh Fullscreen View">
+          <span id="btnGridFullscreenLabel">Fullscreen View</span>
+        </button>
+
+        <button type="button" id="btnGridAutoCompose" class="g-pill edit-only" title="Auto-compose elements across the 12×12 grid">
+          Auto-Compose
+        </button>
+
+        <button type="button" id="btnGridClear" class="g-pill edit-only" title="Clear all elements from the canvas">
+          Clear Canvas
+        </button>
+
+        <button type="button" id="btnGridUndo" class="g-pill g-pill-icon edit-only" title="Undo last grid change (Ctrl+Z)" disabled>
+          ↶ Undo
+        </button>
+
+        <span id="gridToolStatus" class="grid-status-pill hidden edit-only" aria-live="polite">SELECT · DRAG · RESIZE</span>
       </div>
 
-      <div class="grid-tool-group grid-tool-right">
-        <button id="btnGridTheme" class="g-btn" title="Switch Grid Canvas between Editorial Light and Dark Blueprint">☀ Editorial</button>
-        <button id="btnGridGuides" class="g-btn active" aria-pressed="true" title="Toggle crosshair grid guides">+ Guides</button>
-        <select id="gridSpacingSelect" class="g-select" title="Spacing Scale">
-          <option value="xs">Gap XS · 4px</option>
-          <option value="s" selected>Gap S · 8px</option>
-          <option value="m">Gap M · 12px</option>
-          <option value="l">Gap L · 16px</option>
-        </select>
-        <button id="btnGridAutoCompose" class="g-btn" title="Auto-compose filtered Contentus items & graphic blocks onto the grid">✦ Auto-Compose</button>
-        <button id="btnGridUndo" class="g-btn" title="Undo last grid change (Ctrl+Z)" disabled>↶ Undo</button>
-        <button id="btnGridClear" class="g-btn" title="Clear all elements from the grid">Clear</button>
-        <button id="btnGridSave" class="g-btn g-btn-save" title="Save grid layout to profile">💾 Save Grid</button>
-      </div>
-    </div>
-
-    <div class="grid-workspace">
-      <div class="grid-sheet-header">
-        <div>
-          <h2 class="grid-sheet-title">UI Grid System</h2>
-          <div class="grid-sheet-sub">Modular · Flexible · Consistent — Click any cell or <strong>+</strong> to add, drag to move, drag corner to resize</div>
-        </div>
-        <div class="grid-sheet-badges">
-          <span id="gridResponsiveBadge" class="grid-meta-chip">12 Columns · Desktop</span>
-          <span id="gridCountBadge" class="grid-meta-chip">0 Elements</span>
-          <div class="grid-row-stepper" title="Adjust number of grid rows">
-            <button id="btnRowsDec" type="button" class="g-step-btn">−</button>
-            <span id="gridRowsLabel">12 Rows</span>
-            <button id="btnRowsInc" type="button" class="g-step-btn">+</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-ruler-frame">
-        <div class="grid-ruler-top" aria-hidden="true">
-          <span class="ruler-arrow">←</span>
-          <span class="ruler-line"></span>
-          <span id="gridColsRulerLabel" class="ruler-text">12 Columns</span>
-          <span class="ruler-line"></span>
-          <span class="ruler-arrow">→</span>
+      <div class="grid-tool-group swiss-tool-right">
+        <div class="view-density-seg" id="viewDensitySeg" role="group" aria-label="Widget View Mode">
+          <button type="button" id="btnViewThumb" class="vd-btn" data-view-density="thumbnail" aria-pressed="false" title="Show as Thumbnail (1)">Thumb</button>
+          <button type="button" id="btnViewCompact" class="vd-btn" data-view-density="compact" aria-pressed="false" title="Show Compact (2)">Compact</button>
+          <button type="button" id="btnViewFull" class="vd-btn active" data-view-density="full" aria-pressed="true" title="Show Full Widgets (3)">Full</button>
         </div>
 
-        <div class="grid-ruler-body">
-          <div class="grid-ruler-left" aria-hidden="true">
-            <span class="ruler-arrow">↑</span>
-            <span class="ruler-line-v"></span>
-            <span id="gridRowsRulerLabel" class="ruler-text-v">12 Rows</span>
-            <span class="ruler-line-v"></span>
-            <span class="ruler-arrow">↓</span>
-          </div>
+        <button type="button" id="btnGridScale" class="g-pill" title="Toggle between Scale: Fit (viewport-locked) and Scale: Scroll">
+          Scale: Fit
+        </button>
 
-          <div id="gridBoardWrap" class="grid-board-wrap show-guides" data-spacing="s">
-            <div id="gridCellsLayer" class="grid-cells-layer"></div>
-            <div id="gridGhostLayer" class="grid-ghost-layer hidden"></div>
-            <div id="gridItemsLayer" class="grid-items-layer"></div>
-          </div>
-        </div>
+        <label class="g-pill g-pill-select edit-only" title="Grid gutter spacing">
+          <span class="sr-only">Grid Gap</span>
+          <select id="gridSpacingSelect" class="g-select-inline" aria-label="Grid gutter spacing">
+            <option value="xs">Gap: XS (4px)</option>
+            <option value="s">Gap: S (8px)</option>
+            <option value="m" selected>Gap: M (12px)</option>
+            <option value="l">Gap: L (16px)</option>
+          </select>
+        </label>
+
+        <button type="button" id="btnGridGuides" class="g-pill active edit-only" aria-pressed="true" title="Toggle editorial alignment lines &amp; dashed cell boundaries">
+          Guides: ON
+        </button>
+
+        <button type="button" id="btnGridTheme" class="g-pill" title="Switch canvas between Editorial Paper and Dark Blueprint">
+          ☀ Editorial
+        </button>
+
+        <button type="button" id="btnGridSave" class="g-pill g-pill-primary edit-only" title="Save grid composition to Supabase cloud &amp; local storage">
+          Save to Cloud
+        </button>
       </div>
     </div>
-  </section>
+
+    <!-- VIEWPORT-FITTED SWISS RULER & 12x12 GRID CANVAS -->
+    <section class="swiss-canvas-viewport" id="gridViewport" aria-label="Interactive 12 by 12 Modular Grid Canvas">
+      <div class="swiss-ruler-corner" aria-hidden="true">
+        <span class="ruler-unit">12×12</span>
+      </div>
+
+      <div id="gridColsRuler" class="swiss-ruler-top" aria-hidden="true"></div>
+      <div id="gridRowsRuler" class="swiss-ruler-left" aria-hidden="true"></div>
+
+      <div id="gridBoardWrap" class="grid-board-wrap show-guides" data-spacing="m">
+        <div id="gridCellsLayer" class="grid-cells-layer"></div>
+        <div id="gridGhostLayer" class="grid-ghost-layer hidden"></div>
+        <div id="gridItemsLayer" class="grid-items-layer"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT-SIDE THUMBNAIL INFO DRAWER (VIEW MODE) -->
+    <aside id="thumbInfoDrawer" class="thumb-info-drawer hidden" role="complementary" aria-label="Thumbnail Info Panel">
+      <div class="tid-head">
+        <div class="tid-head-meta">
+          <span class="gi-specimen-dot" id="tidAccentDot"></span>
+          <span id="tidKicker" class="tid-kicker">SPECIMEN</span>
+          <span id="tidQuality" class="tid-q"></span>
+        </div>
+        <div class="tid-head-actions">
+          <button type="button" id="btnTidPrev" class="tid-icon-btn" title="Previous thumbnail (←)" aria-label="Previous item">←</button>
+          <span id="tidIndex" class="tid-index">1 / 1</span>
+          <button type="button" id="btnTidNext" class="tid-icon-btn" title="Next thumbnail (→)" aria-label="Next item">→</button>
+          <button type="button" id="btnTidClose" class="tid-icon-btn" title="Close info panel (Esc)" aria-label="Close panel">✕</button>
+        </div>
+      </div>
+      <div id="tidBody" class="tid-body"></div>
+    </aside>
+  </main>
 
   <!-- ADD / EDIT GRID ELEMENT EDITOR MODAL -->
   <div id="gridEditorModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gridEditorTitle">
@@ -147,19 +306,40 @@
       </div>
 
       <div class="ge-tabs" role="tablist">
-        <button type="button" id="geTabContent" class="ge-tab active" data-ge-tab="content" role="tab">◈ Contentus Item</button>
-        <button type="button" id="geTabGraphic" class="ge-tab" data-ge-tab="graphic" role="tab">✦ Graphic / Custom Block</button>
+        <button type="button" id="geTabGraphic" class="ge-tab active" data-ge-tab="graphic" role="tab">✦ Editorial &amp; Media Block</button>
+        <button type="button" id="geTabContent" class="ge-tab" data-ge-tab="content" role="tab">◈ Contentus Library Item</button>
       </div>
 
       <form id="gridEditorForm" class="ge-body">
         <div class="ge-controls">
-          <!-- TAB 1: EXISTING CONTENTUS ITEM PICKER -->
-          <div id="gePanelContent" class="ge-panel">
+          <!-- TAB 1: EDITORIAL / MEDIA / GRAPHIC BLOCK EDITOR -->
+          <div id="gePanelGraphic" class="ge-panel">
+            <div class="ge-field">
+              <span>Element Kind</span>
+              <div id="geGraphicKinds" class="ge-kind-grid">
+                <button type="button" class="ge-kind-btn active" data-kind="typography">Aa Text</button>
+                <button type="button" class="ge-kind-btn" data-kind="image">◩ Image + Alpha</button>
+                <button type="button" class="ge-kind-btn" data-kind="procedural_svg">∿ Procedural SVG</button>
+                <button type="button" class="ge-kind-btn" data-kind="video">▶ Video + Alpha</button>
+                <button type="button" class="ge-kind-btn" data-kind="clock">◷ Graphic Clock</button>
+                <button type="button" class="ge-kind-btn" data-kind="shape">◐ Shape / Motif</button>
+                <button type="button" class="ge-kind-btn" data-kind="pills">▤ Pill Stack</button>
+                <button type="button" class="ge-kind-btn" data-kind="ticker">✳ Ticker Strip</button>
+                <button type="button" class="ge-kind-btn" data-kind="pattern">▦ Pattern Tile</button>
+              </div>
+            </div>
+
+            <div id="geKindFields" class="ge-kind-fields"></div>
+          </div>
+
+          <!-- TAB 2: EXISTING CONTENTUS LIBRARY ITEM PICKER -->
+          <div id="gePanelContent" class="ge-panel hidden">
             <label class="ge-field">
               <span>Search Contentus Library</span>
               <input id="geContentSearch" type="search" placeholder="Filter by title, domain, or type..." />
             </label>
 
+            <div id="geContentDomainPills" class="ge-filter-pills"></div>
             <div id="geContentList" class="ge-content-list"></div>
 
             <label class="ge-field">
@@ -171,24 +351,6 @@
                 <option value="minimal">Minimal Blueprint</option>
               </select>
             </label>
-          </div>
-
-          <!-- TAB 2: GRAPHIC / CUSTOM BLOCK EDITOR -->
-          <div id="gePanelGraphic" class="ge-panel hidden">
-            <div class="ge-field">
-              <span>Element Kind</span>
-              <div id="geGraphicKinds" class="ge-kind-grid">
-                <button type="button" class="ge-kind-btn active" data-kind="typography">Aa Typography</button>
-                <button type="button" class="ge-kind-btn" data-kind="shape">◐ Shape / Motif</button>
-                <button type="button" class="ge-kind-btn" data-kind="ticker">✳ Ticker Strip</button>
-                <button type="button" class="ge-kind-btn" data-kind="clock">◷ Graphic Clock</button>
-                <button type="button" class="ge-kind-btn" data-kind="pills">▤ Pill Stack</button>
-                <button type="button" class="ge-kind-btn" data-kind="pattern">▦ Pattern Tile</button>
-                <button type="button" class="ge-kind-btn" data-kind="image">◩ Image URL</button>
-              </div>
-            </div>
-
-            <div id="geKindFields" class="ge-kind-fields"></div>
           </div>
 
           <!-- SHARED APPEARANCE & GRID PLACEMENT CONTROLS -->
@@ -210,23 +372,33 @@
             </label>
           </div>
 
+          <label class="ge-field">
+            <span>Widget Display Mode</span>
+            <select id="geViewMode">
+              <option value="inherit">Inherit Global (Default)</option>
+              <option value="thumbnail">Show as Thumbnail</option>
+              <option value="compact">Show Compact</option>
+              <option value="full">Show Full Widget</option>
+            </select>
+          </label>
+
           <div class="ge-field">
             <span>Quick Size Presets (Cols × Rows)</span>
             <div id="geSizePresets" class="ge-size-presets">
               <button type="button" class="ge-size-chip" data-w="2" data-h="2">2×2</button>
               <button type="button" class="ge-size-chip" data-w="3" data-h="2">3×2</button>
               <button type="button" class="ge-size-chip" data-w="4" data-h="3">4×3</button>
-              <button type="button" class="ge-size-chip" data-w="4" data-h="4">4×4</button>
-              <button type="button" class="ge-size-chip" data-w="6" data-h="3">6×3</button>
+              <button type="button" class="ge-size-chip" data-w="4" data-h="5">4×5</button>
+              <button type="button" class="ge-size-chip" data-w="5" data-h="5">5×5</button>
               <button type="button" class="ge-size-chip" data-w="6" data-h="4">6×4</button>
-              <button type="button" class="ge-size-chip" data-w="12" data-h="1">12×1 Strip</button>
+              <button type="button" class="ge-size-chip" data-w="12" data-h="1">12×1</button>
             </div>
           </div>
 
           <div class="ge-coords-grid">
             <label class="ge-field">
               <span>Column</span>
-              <input id="geCol" type="number" min="1" max="12" value="1" />
+              <input id="geCol" type="number" min="1" max="16" value="1" />
             </label>
             <label class="ge-field">
               <span>Row</span>
@@ -234,11 +406,11 @@
             </label>
             <label class="ge-field">
               <span>Width (Cols)</span>
-              <input id="geColSpan" type="number" min="1" max="12" value="4" />
+              <input id="geColSpan" type="number" min="1" max="16" value="4" />
             </label>
             <label class="ge-field">
               <span>Height (Rows)</span>
-              <input id="geRowSpan" type="number" min="1" max="12" value="3" />
+              <input id="geRowSpan" type="number" min="1" max="16" value="4" />
             </label>
           </div>
         </div>
@@ -260,7 +432,7 @@
   <!-- IMAGE LIGHTBOX -->
   <div id="lightbox" class="modal hidden">
     <div class="lightbox-inner">
-      <button id="btnCloseLightbox" class="close-btn">✕</button>
+      <button id="btnCloseLightbox" class="close-btn" aria-label="Close lightbox">✕</button>
       <img id="lightboxImg" alt="" />
       <p id="lightboxCaption"></p>
     </div>
@@ -274,7 +446,7 @@
           <button type="button" id="tabLogin" class="auth-tab active">Sign In</button>
           <button type="button" id="tabRegister" class="auth-tab">Register</button>
         </div>
-        <button id="btnCloseAuthModal" class="icon-btn">✕</button>
+        <button type="button" id="btnCloseAuthModal" class="icon-btn" aria-label="Close auth modal">✕</button>
       </div>
 
       <div id="authBanner" class="auth-banner hidden"></div>
@@ -321,7 +493,7 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
-  <script type="module" src="/app.js?v=20261214-grid2"></script>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js?v=20261216-grid3"></script>
 </body>
 </html>

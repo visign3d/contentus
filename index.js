@@ -376,14 +376,17 @@ export async function createContentusVisualizerApp(overrides = {}) {
         return await serveFile(res, full);
       }
 
-      const target = p === '/' ? '/index.html' : p;
+      const target =
+        p === '/' ? '/index.html' :
+        (p === '/help' || p === '/help/') ? '/help.html' :
+        p;
       const full = path.resolve(UI_DIR, `.${target}`);
       if (!full.startsWith(UI_DIR)) {
         res.writeHead(403);
         res.end('Forbidden');
         return;
       }
-      await serveFile(res, full);
+      await serveFile(res, full, target);
     } catch (err) {
       json(res, 500, { error: err.message });
     }
@@ -392,13 +395,16 @@ export async function createContentusVisualizerApp(overrides = {}) {
   return { server, orchestrator, store, auth, config, startupSync };
 }
 
-async function serveFile(res, fullPath) {
+async function serveFile(res, fullPath, routePath = '') {
   try {
     const data = await fs.readFile(fullPath);
     const ext = path.extname(fullPath).toLowerCase();
     const headers = { 'Content-Type': MIME_MAP[ext] || 'application/octet-stream' };
     if (ext === '.html' || ext === '.js' || ext === '.css') {
       headers['Cache-Control'] = 'no-cache, must-revalidate';
+    }
+    if (routePath === '/sw.js') {
+      headers['Service-Worker-Allowed'] = '/';
     }
     res.writeHead(200, headers);
     res.end(data);

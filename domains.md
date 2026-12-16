@@ -1,3 +1,8 @@
+domain_model:
+domain_name
+0-domain
+empty-domain
+
 samaversum - art project
 type-theory
 linear-type-theory

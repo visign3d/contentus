@@ -191,9 +191,14 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
 
     for (const [route, expectedMime, checkNoCache] of [
       ['/', 'text/html', true],
-      ['/app.js?v=20261214-grid2', 'application/javascript', true],
-      ['/gridMode.js?v=20261214-grid2', 'application/javascript', true],
-      ['/styles.css?v=20261214-grid2', 'text/css', true],
+      ['/help', 'text/html', true],
+      ['/app.js?v=20261216-grid3', 'application/javascript', true],
+      ['/gridMode.js?v=20261216-grid3', 'application/javascript', true],
+      ['/sw.js', 'application/javascript', true],
+      ['/manifest.webmanifest', 'application/manifest+json', false],
+      ['/item-images-manifest.json', 'application/json', false],
+      ['/item-images/waterproof-rear-bike-pannier-bag.png', 'image/png', false],
+      ['/styles.css?v=20261216-grid3', 'text/css', true],
       ['/logo.png', 'image/png', false],
       ['/logo-mark.png', 'image/png', false],
       ['/favicon.svg', 'image/svg+xml', false],
@@ -207,9 +212,37 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     }
 
     const html = await fetch(`${base}/`).then((r) => r.text());
-    assert.match(html, /id="btnModeGrid"/);
+    assert.match(html, /id="appBar"/);
+    assert.match(html, /id="btnHelpAppBar"/);
+    assert.match(html, /id="btnRefreshAppBar"/);
+    assert.match(html, /id="btnUserAvatar"/);
+    assert.match(html, /id="gridStage"/);
+    assert.match(html, /data-widget-mode="view"/);
+    assert.match(html, /id="btnWidgetView"/);
+    assert.match(html, /id="btnWidgetEdit"/);
+    assert.match(html, /id="btnViewThumb"/);
+    assert.match(html, /id="btnViewCompact"/);
+    assert.match(html, /id="btnViewFull"/);
+    assert.match(html, /id="thumbInfoDrawer"/);
+    assert.match(html, /id="btnTidPrev"/);
+    assert.match(html, /id="btnTidNext"/);
+    assert.match(html, /id="btnTidClose"/);
+    assert.match(html, /id="geViewMode"/);
+    assert.match(html, /id="btnContentFilters"/);
+    assert.match(html, /id="contentFiltersPopover"/);
+    assert.match(html, /id="btnCfKeepToggle"/);
+    assert.match(html, /id="cfCategoryPills"/);
+    assert.match(html, /id="cfActiveChips"/);
+    assert.match(html, /id="gridColsRuler"/);
+    assert.match(html, /id="gridRowsRuler"/);
     assert.match(html, /id="btnGridAdd"/);
     assert.match(html, /id="btnGridEraser"/);
+    assert.match(html, /id="btnGridFullscreen"/);
+    assert.match(html, /id="btnGridScale"/);
+    assert.match(html, /id="btnGridAutoCompose"/);
+    assert.match(html, /id="btnGridClear"/);
+    assert.match(html, /id="btnGridGuides"/);
+    assert.match(html, /id="btnGridSave"/);
     assert.match(html, /id="gridEditorModal"/);
 
     // Save Grid-based mode layout and verify persistence across filter updates
