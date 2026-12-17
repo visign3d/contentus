@@ -93,11 +93,77 @@ function applyTitleVisibility() {
   }
 }
 
-function updateOfflineIndicator(usingCacheFallback = false) {
+// Real connectivity state: navigator.onLine only knows if a network interface is up
+// (e.g. Wi-Fi with no internet still reports "online"), so we verify with a live probe.
+const CONNECTIVITY_PROBE_URL = '/api/health';
+const CONNECTIVITY_TIMEOUT_MS = 5000;
+const CONNECTIVITY_RETRY_OFFLINE_MS = 15000;
+const CONNECTIVITY_RETRY_ONLINE_MS = 60000;
+let connectivityOnline = true;
+let usingCachedState = false;
+let connectivityTimer = null;
+let connectivityProbe = null;
+
+function updateOfflineIndicator(usingCacheFallback) {
+  if (typeof usingCacheFallback === 'boolean') usingCachedState = usingCacheFallback;
   const pill = $('#offlineStatusPill');
   if (!pill) return;
-  pill.classList.toggle('hidden', !(navigator.onLine === false || usingCacheFallback));
+  const noConnection = navigator.onLine === false || !connectivityOnline;
+  pill.classList.toggle('hidden', !(noConnection || usingCachedState));
+  pill.title = noConnection
+    ? 'No internet connection — viewing cached content'
+    : 'Viewing cached content offline';
 }
+
+async function probeConnectivity() {
+  if (navigator.onLine === false) return false;
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), CONNECTIVITY_TIMEOUT_MS) : null;
+  try {
+    const res = await fetch(`${CONNECTIVITY_PROBE_URL}?_=${Date.now()}`, {
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+      signal: ctrl?.signal,
+    });
+    if (!res.ok) return false;
+    // Guard against captive portals / cached HTML answering with 200
+    if (!(res.headers.get('content-type') || '').includes('application/json')) return false;
+    const body = await res.json().catch(() => null);
+    return body?.ok === true;
+  } catch {
+    return false;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function scheduleConnectivityCheck() {
+  clearTimeout(connectivityTimer);
+  if (document.visibilityState === 'hidden') return;
+  const delay = connectivityOnline ? CONNECTIVITY_RETRY_ONLINE_MS : CONNECTIVITY_RETRY_OFFLINE_MS;
+  connectivityTimer = setTimeout(() => checkConnectivity(), delay);
+}
+
+function checkConnectivity() {
+  if (connectivityProbe) return connectivityProbe;
+  connectivityProbe = (async () => {
+    const wasOnline = connectivityOnline;
+    connectivityOnline = await probeConnectivity();
+    updateOfflineIndicator();
+    if (connectivityOnline && !wasOnline) {
+      // Connection restored: pull live data (clears the cached flag on success)
+      refreshFromSupabase();
+    }
+    scheduleConnectivityCheck();
+    return connectivityOnline;
+  })().finally(() => {
+    connectivityProbe = null;
+  });
+  return connectivityProbe;
+}
+
+// Exposed for manual testing from DevTools (app.js is an ES module)
+window.checkConnectivity = checkConnectivity;
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
@@ -638,6 +704,7 @@ function render() {
 async function load() {
   loadPersistedFilters();
   updateOfflineIndicator(false);
+  checkConnectivity();
   // Render starter grid immediately for instant visual paint
   gridController.render();
   renderFiltersPopover();
@@ -652,6 +719,7 @@ async function load() {
       if (cached) {
         state = JSON.parse(cached);
         updateOfflineIndicator(true);
+        checkConnectivity();
       }
     } catch {}
   }
@@ -690,6 +758,7 @@ async function refreshFromSupabase() {
     );
   } catch (err) {
     updateOfflineIndicator(true);
+    checkConnectivity();
     toast(`Offline / refresh failed: ${err.message}`);
   } finally {
     setTimeout(() => {
@@ -920,10 +989,18 @@ $('#userAvatarForm')?.addEventListener('submit', (e) => {
 });
 
 window.addEventListener('online', () => {
-  updateOfflineIndicator(false);
-  refreshFromSupabase();
+  // Interface is back, but verify real internet before refreshing
+  checkConnectivity();
 });
-window.addEventListener('offline', () => updateOfflineIndicator(true));
+window.addEventListener('offline', () => {
+  connectivityOnline = false;
+  updateOfflineIndicator();
+  scheduleConnectivityCheck();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') checkConnectivity();
+  else clearTimeout(connectivityTimer);
+});
 
 document.addEventListener('click', (e) => {
   if (!e.target.closest('.avatar-menu-anchor')) toggleProfilePopover(false);

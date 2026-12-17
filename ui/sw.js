@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'contentus-app-shell-v2';
+const SHELL_CACHE = 'contentus-app-shell-v3';
 const DATA_CACHE = 'contentus-app-data-v2';
 const MEDIA_CACHE = 'contentus-app-media-v1';
 const MAX_MEDIA_ENTRIES = 80;
