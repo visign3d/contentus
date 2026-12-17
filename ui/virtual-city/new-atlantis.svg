@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <pattern id="naDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#141414" opacity="0.22"/>
+    </pattern>
+    <pattern id="naCheck" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#141414"/>
+      <rect x="12" y="12" width="12" height="12" fill="#141414"/>
+    </pattern>
+  </defs>
+
+  <!-- Archival ground -->
+  <rect width="800" height="1000" fill="#f6f1e6"/>
+
+  <!-- Outer frame -->
+  <rect x="28" y="28" width="744" height="944" fill="#ffffff" stroke="#141414" stroke-width="4"/>
+
+  <!-- Top header strip -->
+  <rect x="28" y="28" width="744" height="72" fill="#141414"/>
+  <text x="54" y="73" font-family="'Courier New', monospace" font-size="22" font-weight="700" fill="#f6f1e6" letter-spacing="3">VC-09 // VIRTUAL CITY</text>
+  <rect x="598" y="44" width="150" height="40" rx="20" fill="#38b2ac"/>
+  <text x="673" y="71" text-anchor="middle" font-family="'Courier New', monospace" font-size="16" font-weight="700" fill="#141414">FLOATING CITY</text>
+
+  <!-- Main Sky + Floating City Illustration Stage -->
+  <rect x="52" y="124" width="696" height="538" fill="#faf5e8" stroke="#141414" stroke-width="3.5"/>
+  <rect x="52" y="124" width="696" height="310" fill="url(#naDots)"/>
+
+  <!-- Solar Ochre Sun & Orbital Arc -->
+  <circle cx="634" cy="212" r="56" fill="#f4c430" stroke="#141414" stroke-width="3.5"/>
+  <path d="M 110 290 A 300 220 0 0 1 690 290" fill="none" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.55"/>
+
+  <!-- Ocean Water Band -->
+  <rect x="52" y="460" width="696" height="202" fill="#2b59c3" stroke="#141414" stroke-width="3.5"/>
+  <!-- Stylized Wave Bands -->
+  <path d="M 52 518 Q 140 494 228 518 T 404 518 T 580 518 T 748 518 L 748 564 L 52 564 Z" fill="#38b2ac" stroke="#141414" stroke-width="3"/>
+  <path d="M 52 586 Q 130 564 208 586 T 364 586 T 520 586 T 676 586 T 748 586 L 748 662 L 52 662 Z" fill="#1d3f91" stroke="#141414" stroke-width="3"/>
+
+  <!-- Buoyant Sub-Surface Ballast Columns -->
+  <rect x="174" y="458" width="26" height="92" rx="6" fill="#141414"/>
+  <rect x="387" y="458" width="26" height="114" rx="6" fill="#141414"/>
+  <rect x="600" y="458" width="26" height="92" rx="6" fill="#141414"/>
+
+  <!-- Floating City Modular Pontoon Deck (Main Hull) -->
+  <polygon points="104,460 146,422 654,422 696,460 662,486 138,486" fill="#ffffff" stroke="#141414" stroke-width="4"/>
+  <rect x="148" y="446" width="504" height="16" fill="#e94e24" stroke="#141414" stroke-width="2.5"/>
+
+  <!-- Left Residential & Maker Module -->
+  <rect x="148" y="324" width="128" height="98" fill="#52c4a8" stroke="#141414" stroke-width="3.5"/>
+  <rect x="166" y="344" width="28" height="28" fill="#ffffff" stroke="#141414" stroke-width="2.5"/>
+  <rect x="206" y="344" width="28" height="28" fill="#f4c430" stroke="#141414" stroke-width="2.5"/>
+  <rect x="166" y="382" width="68" height="20" fill="#141414"/>
+  <polygon points="148,324 212,282 276,324" fill="#ffffff" stroke="#141414" stroke-width="3.5"/>
+
+  <!-- Central Civic Agora Dome (Constructive Democracy Core) -->
+  <path d="M 300 422 A 100 100 0 0 1 500 422 Z" fill="#f4c430" stroke="#141414" stroke-width="4"/>
+  <path d="M 332 422 A 68 68 0 0 1 468 422 Z" fill="#ffffff" stroke="#141414" stroke-width="3.5"/>
+  <rect x="386" y="256" width="28" height="66" fill="#e94e24" stroke="#141414" stroke-width="3.5"/>
+  <circle cx="400" cy="240" r="18" fill="#2b59c3" stroke="#141414" stroke-width="3.5"/>
+  <!-- Agora Columns -->
+  <line x1="358" y1="378" x2="358" y2="422" stroke="#141414" stroke-width="4"/>
+  <line x1="386" y1="364" x2="386" y2="422" stroke="#141414" stroke-width="4"/>
+  <line x1="414" y1="364" x2="414" y2="422" stroke="#141414" stroke-width="4"/>
+  <line x1="442" y1="378" x2="442" y2="422" stroke="#141414" stroke-width="4"/>
+
+  <!-- Right Modular Expansion Spire & Kelp Bio-Tower -->
+  <rect x="524" y="302" width="128" height="120" fill="#e94e24" stroke="#141414" stroke-width="3.5"/>
+  <rect x="544" y="324" width="88" height="26" fill="#ffffff" stroke="#141414" stroke-width="2.5"/>
+  <rect x="544" y="362" width="38" height="38" fill="#f4c430" stroke="#141414" stroke-width="2.5"/>
+  <rect x="594" y="362" width="38" height="38" fill="#52c4a8" stroke="#141414" stroke-width="2.5"/>
+  <rect x="560" y="264" width="56" height="38" fill="#2b59c3" stroke="#141414" stroke-width="3.5"/>
+
+  <!-- Connecting Skybridges -->
+  <line x1="276" y1="368" x2="314" y2="368" stroke="#141414" stroke-width="6"/>
+  <line x1="486" y1="368" x2="524" y2="368" stroke="#141414" stroke-width="6"/>
+
+  <!-- Modular Growth Nodes (Self-Developing Indicator) -->
+  <rect x="86" y="434" width="24" height="24" fill="#f4c430" stroke="#141414" stroke-width="3"/>
+  <rect x="690" y="434" width="24" height="24" fill="#52c4a8" stroke="#141414" stroke-width="3"/>
+
+  <!-- Checkerboard Structural Divider -->
+  <rect x="52" y="682" width="696" height="24" fill="url(#naCheck)" stroke="#141414" stroke-width="2.5"/>
+
+  <!-- Bottom Editorial Title Plate -->
+  <rect x="52" y="726" width="486" height="222" fill="#ffffff" stroke="#141414" stroke-width="3.5"/>
+  <text x="74" y="768" font-family="'Courier New', monospace" font-size="15.5" font-weight="700" fill="#2b59c3" letter-spacing="1.8">CONSTRUCTIVE SELF-DEVELOPING DEMOCRACY</text>
+  <text x="74" y="832" font-family="'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="900" fill="#141414" letter-spacing="-1">NEW</text>
+  <text x="74" y="888" font-family="'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="900" fill="#141414" letter-spacing="-1">ATLANTIS</text>
+  <text x="74" y="928" font-family="'Courier New', monospace" font-size="15" font-weight="700" fill="#e94e24" letter-spacing="1.5">MODULAR MARITIME ARCHIPELAGO · OPEN AGORA</text>
+
+  <!-- Bottom-right Civic Compass Block -->
+  <rect x="558" y="726" width="190" height="222" fill="#141414" stroke="#141414" stroke-width="3.5"/>
+  <polygon points="653,758 696,783 696,833 653,858 610,833 610,783" fill="none" stroke="#52c4a8" stroke-width="4.5"/>
+  <polygon points="653,776 680,792 680,824 653,840 626,824 626,792" fill="#f4c430"/>
+  <circle cx="653" cy="808" r="10" fill="#141414"/>
+  <text x="653" y="892" text-anchor="middle" font-family="'Courier New', monospace" font-size="13.5" font-weight="700" fill="#f6f1e6" letter-spacing="1.4">CIVIC PROTOCOL</text>
+  <text x="653" y="918" text-anchor="middle" font-family="'Courier New', monospace" font-size="12.5" font-weight="700" fill="#52c4a8">SELF-DEVELOPING</text>
+</svg>

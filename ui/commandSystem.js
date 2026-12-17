@@ -1,3 +1,5 @@
+import { getDomainTheme, renderDomainIconSvg } from './domainTheme.js?v=20261217-dt1';
+
 const HISTORY_KEY = 'contentus_cmd_history_v1';
 const MAX_HISTORY = 40;
 
@@ -148,13 +150,23 @@ export function createCommandSystem(ctx) {
     const contents = state?.contents || [];
     const counts = new Map();
     for (const c of contents) counts.set(c.domainId, (counts.get(c.domainId) || 0) + 1);
-    const domainOpts = domains.map((d) => ({
-      value: `domain ${d.name}`,
-      label: d.name,
-      displayPrefix: `${prefix} domain `,
-      detail: `${counts.get(d.id) || 0} items · ${d.id}`,
-      executeOnClick: true,
-    }));
+    const domainOpts = [
+      {
+        value: 'domain icon',
+        label: 'icon',
+        displayPrefix: `${prefix} domain `,
+        detail: `${prefix === 'show' ? 'Show' : 'Hide'} domain icons on cards & thumbnails`,
+        executeOnClick: true,
+      },
+      ...domains.map((d) => ({
+        value: `domain ${d.name}`,
+        label: d.name,
+        displayPrefix: `${prefix} domain `,
+        detail: `${counts.get(d.id) || 0} items · ${d.id}`,
+        domainTheme: getDomainTheme(d),
+        executeOnClick: true,
+      })),
+    ];
     const q = norm(domainQuery);
     const singular = q.length > 2 && q.endsWith('s') ? q.slice(0, -1) : q;
     const primary = rankOptions(domainQuery, domainOpts);
@@ -169,9 +181,9 @@ export function createCommandSystem(ctx) {
   register({
     name: 'show',
     aliases: [],
-    syntax: 'show <all|none|n|domain <name>>',
+    syntax: 'show <all|none|n|title|domain <name>>',
     category: 'Filter',
-    description: 'Show all tiles, none (0), n tiles, or filter by domain',
+    description: 'Show all tiles, none (0), n tiles, content titles, or filter by domain',
     completeArgs(partial) {
       const raw = String(partial ?? '');
       // Auto domain name suggestion activates ONLY if the "domain" keyword is typed + space
@@ -184,6 +196,7 @@ export function createCommandSystem(ctx) {
       const baseOpts = [
         { value: 'all', label: 'all', detail: 'Show all tiles (clear limits & filters)', executeOnClick: true },
         { value: 'none', label: 'none', detail: 'Hide all tiles (show 0 tiles)', executeOnClick: true },
+        { value: 'title', label: 'title', detail: 'Show content titles on cards & thumbnails', executeOnClick: true },
         { value: 'domain ', label: 'domain', detail: 'Show a specific domain (type "domain " for domain suggestions)', executeOnClick: false },
       ];
       if (/^\d+$/.test(trimmed)) {
@@ -217,6 +230,10 @@ export function createCommandSystem(ctx) {
         ctx.showNone();
         return { ok: true, message: 'Showing 0 tiles (none)', close: true };
       }
+      if (q === 'title' || q === 'titles') {
+        ctx.setShowTitles(true);
+        return { ok: true, message: 'Showing content titles', close: true };
+      }
       if (/^\d+$/.test(q)) {
         const n = Math.min(500, parseInt(q, 10));
         if (n <= 0) {
@@ -233,6 +250,10 @@ export function createCommandSystem(ctx) {
           return { ok: false, message: 'Type a domain name after "show domain " (e.g. show domain Artwork)' };
         }
         const domQ = norm(domArg);
+        if (domQ === 'icon' || domQ === 'icons') {
+          ctx.setShowDomainIcons(true);
+          return { ok: true, message: 'Showing domain icons', close: true };
+        }
         if (domQ === 'all') {
           ctx.setDomainFilter(null);
           return { ok: true, message: 'Showing all domains', close: true };
@@ -249,9 +270,9 @@ export function createCommandSystem(ctx) {
   register({
     name: 'hide',
     aliases: [],
-    syntax: 'hide domain <name>',
+    syntax: 'hide <title|domain <name>>',
     category: 'Filter',
-    description: 'Hide all tiles from a domain (stackable; use "show all" to restore)',
+    description: 'Hide content titles or hide all tiles from a domain',
     completeArgs(partial) {
       const raw = String(partial ?? '');
       // Auto domain name suggestion activates ONLY if the "domain" keyword is typed + space
@@ -260,6 +281,12 @@ export function createCommandSystem(ctx) {
         return getDomainOptions('hide', domMatch[1]);
       }
       return rankOptions(raw.trim(), [
+        {
+          value: 'title',
+          label: 'title',
+          detail: 'Hide content titles on cards & thumbnails',
+          executeOnClick: true,
+        },
         {
           value: 'domain ',
           label: 'domain',
@@ -270,13 +297,22 @@ export function createCommandSystem(ctx) {
     },
     run(arg) {
       const raw = String(arg ?? '').trim();
+      const q = norm(raw);
+      if (q === 'title' || q === 'titles') {
+        ctx.setShowTitles(false);
+        return { ok: true, message: 'Hidden content titles', close: true };
+      }
       const domMatch = raw.match(/^domain(?:\s+(.*))?$/i);
       if (!domMatch) {
-        return { ok: false, message: 'Usage: hide domain <name> (e.g. hide domain Artwork)' };
+        return { ok: false, message: 'Usage: hide title | hide domain <name>' };
       }
       const domArg = (domMatch[1] || '').trim();
       if (!domArg) {
-        return { ok: false, message: 'Type a domain name after "hide domain " (e.g. hide domain Artwork)' };
+        return { ok: false, message: 'Type a domain name or "icon" after "hide domain "' };
+      }
+      if (norm(domArg) === 'icon' || norm(domArg) === 'icons') {
+        ctx.setShowDomainIcons(false);
+        return { ok: true, message: 'Hidden domain icons', close: true };
       }
       const best = resolveDomain(domArg);
       if (!best) return { ok: false, message: `Unknown domain "${domArg}"` };
@@ -327,6 +363,7 @@ export function createCommandSystem(ctx) {
           value: d.name,
           label: d.name,
           detail: `${counts.get(d.id) || 0} items · ${d.id}`,
+          domainTheme: getDomainTheme(d),
           meta: d.id,
         })),
       ];
@@ -817,6 +854,7 @@ export function createCommandSystem(ctx) {
           displayPrefix: opt.displayPrefix ?? `${cmd.name} `,
           detail: opt.detail || '',
           category: cmd.category,
+          domainTheme: opt.domainTheme || null,
           executeOnClick: opt.executeOnClick !== false,
         }));
       }
@@ -936,9 +974,12 @@ export function createCommandSystem(ctx) {
           s.kind === 'arg'
             ? `<span class="cmd-s-prefix">${esc(s.displayPrefix)}</span><strong>${esc(s.displayTitle)}</strong>`
             : `<strong>${esc(s.displayTitle)}</strong>`;
+        const badgeHtml = s.domainTheme
+          ? `<span class="cmd-dom-badge" style="background:${s.domainTheme.color}; color:#ffffff;">${renderDomainIconSvg(s.domainTheme.icon, 13)}</span>`
+          : `<span class="cmd-s-cat cmd-cat-${esc(norm(s.category))}">${esc(s.category)}</span>`;
         return `
           <button type="button" class="cmd-suggest-item${activeCls}" data-cmd-idx="${idx}" role="option" aria-selected="${idx === activeIndex ? 'true' : 'false'}">
-            <span class="cmd-s-cat cmd-cat-${esc(norm(s.category))}">${esc(s.category)}</span>
+            ${badgeHtml}
             <span class="cmd-s-main">
               <span class="cmd-s-title">${titleHtml}</span>
               <span class="cmd-s-detail">${esc(s.detail)}</span>

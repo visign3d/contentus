@@ -229,9 +229,10 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     assert.match(html, /data-widget-mode="view"/);
     assert.match(html, /id="btnWidgetView"/);
     assert.match(html, /id="btnWidgetEdit"/);
-    assert.match(html, /id="btnViewThumb"/);
-    assert.match(html, /id="btnViewCompact"/);
-    assert.match(html, /id="btnViewFull"/);
+    assert.match(html, /id="cmdToolbarBar"/);
+    assert.match(html, /id="cmdInput"/);
+    assert.match(html, /id="gamepadBadge"/);
+    assert.match(html, /id="infographicModal"/);
     assert.match(html, /id="thumbInfoDrawer"/);
     assert.match(html, /id="rememberedUserBox"/);
     assert.match(html, /id="btnForgetLastUser"/);
@@ -239,7 +240,6 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     assert.match(html, /id="btnTidNext"/);
     assert.match(html, /id="btnTidClose"/);
     assert.match(html, /id="geViewMode"/);
-    assert.match(html, /id="btnContentFilters"/);
     assert.match(html, /id="contentFiltersPopover"/);
     assert.match(html, /id="btnCfKeepToggle"/);
     assert.match(html, /id="cfCategoryPills"/);
@@ -248,11 +248,6 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     assert.match(html, /id="gridRowsRuler"/);
     assert.match(html, /id="btnGridAdd"/);
     assert.match(html, /id="btnGridEraser"/);
-    assert.match(html, /id="btnGridFullscreen"/);
-    assert.match(html, /id="btnRandomizeContent"/);
-    assert.match(html, /id="contentCountInput"/);
-    assert.match(html, /id="contentCountTotal"/);
-    assert.match(html, /id="btnGridScale"/);
     assert.match(html, /id="btnGridAutoCompose"/);
     assert.match(html, /id="btnGridClear"/);
     assert.match(html, /id="btnGridGuides"/);

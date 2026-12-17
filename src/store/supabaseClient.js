@@ -157,6 +157,8 @@ function toDbDomain(d) {
     platforms: d.platforms || [],
     keywords: d.keywords || [],
     constraints: d.constraints || [],
+    ...(d.icon ? { icon: d.icon } : {}),
+    ...(d.color ? { color: d.color } : {}),
     updated_at: new Date().toISOString(),
   };
 }

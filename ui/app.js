@@ -1,5 +1,7 @@
 import { createGridModeController } from './gridMode.js?v=20261216-grid3';
 import { createCommandSystem } from './commandSystem.js?v=20261216-cmd1';
+import { createGamepadController } from './gamepadController.js?v=20261217-gp1';
+import { getDomainTheme, renderDomainIconSvg } from './domainTheme.js?v=20261217-dt1';
 
 const OFFLINE_STATE_KEY = 'contentus_app_offline_state_v1';
 const FILTERS_STORAGE_KEY = 'contentus_app_filters_v2';
@@ -20,6 +22,8 @@ let searchText = '';
 let savedOnly = false;
 let sortBy = 'recommended';
 let contentCountLimit = null; // null = show all matching items; positive integer = cap visible items
+let showTitles = true; // toggled via `show title` / `hide title`
+let showDomainIcons = true; // toggled via `show domain icon` / `hide domain icon`
 let randomOrderMap = new Map(); // contentId -> shuffled index when sortBy === 'random'
 let searchDebounceTimer = null;
 
@@ -50,6 +54,9 @@ function loadPersistedFilters() {
     if (typeof p.savedOnly === 'boolean') savedOnly = p.savedOnly;
     if (['recommended', 'newest', 'quality', 'popular', 'random'].includes(p.sortBy)) sortBy = p.sortBy;
     if (Number.isInteger(p.contentCountLimit) && p.contentCountLimit >= 0) contentCountLimit = p.contentCountLimit;
+    if (typeof p.showTitles === 'boolean') showTitles = p.showTitles;
+    if (typeof p.showDomainIcons === 'boolean') showDomainIcons = p.showDomainIcons;
+    applyTitleVisibility();
   } catch {
     // ignore corrupt storage
   }
@@ -69,10 +76,20 @@ function persistFiltersLocal() {
         savedOnly,
         sortBy,
         contentCountLimit,
+        showTitles,
+        showDomainIcons,
       })
     );
   } catch {
     // ignore quota errors
+  }
+}
+
+function applyTitleVisibility() {
+  const stage = $('#gridStage');
+  if (stage) {
+    stage.dataset.showTitles = String(showTitles);
+    stage.dataset.showDomainIcons = String(showDomainIcons);
   }
 }
 
@@ -362,10 +379,14 @@ function renderActiveChips() {
   if (!wrap) return;
   const chips = [];
   for (const id of selectedDomains) {
-    chips.push(`<button type="button" class="cf-chip" data-cf-remove="dom:${esc(id)}">${esc(domainById(id)?.name || id)} ✕</button>`);
+    const dom = domainById(id);
+    const dt = getDomainTheme(dom || id);
+    chips.push(`<button type="button" class="cf-chip" style="background:${dt.color}; color:#ffffff;" data-cf-remove="dom:${esc(id)}">${renderDomainIconSvg(dt.icon, 11)} ${esc(dom?.name || id)} ✕</button>`);
   }
   for (const id of excludedDomains) {
-    chips.push(`<button type="button" class="cf-chip" data-cf-remove="exdom:${esc(id)}">Hide: ${esc(domainById(id)?.name || id)} ✕</button>`);
+    const dom = domainById(id);
+    const dt = getDomainTheme(dom || id);
+    chips.push(`<button type="button" class="cf-chip" style="border:1.5px solid ${dt.color}; background:transparent; color:${dt.color};" data-cf-remove="exdom:${esc(id)}">${renderDomainIconSvg(dt.icon, 11)} Hide: ${esc(dom?.name || id)} ✕</button>`);
   }
   for (const cat of selectedCategories) {
     chips.push(`<button type="button" class="cf-chip" data-cf-remove="cat:${esc(cat)}">${esc(cat)} ✕</button>`);
@@ -488,7 +509,13 @@ function renderFiltersPopover() {
       (state.domains || [])
         .map((d) => {
           const cnt = state.contents.filter((c) => c.domainId === d.id).length;
-          return `<button type="button" class="cf-pill ${selectedDomains.has(d.id) ? 'active' : ''}" data-cf-dom="${esc(d.id)}">${esc(d.name)} (${cnt})</button>`;
+          const dt = getDomainTheme(d);
+          const isAct = selectedDomains.has(d.id);
+          const pillStyle = isAct
+            ? `background:${dt.color}; border-color:${dt.color}; color:#ffffff;`
+            : `border-color:${dt.color}66;`;
+          const iconStyle = isAct ? 'color:#ffffff;' : `color:${dt.color};`;
+          return `<button type="button" class="cf-pill cf-pill-dom ${isAct ? 'active' : ''}" style="${pillStyle}" data-cf-dom="${esc(d.id)}"><span class="dom-inline-icon" style="${iconStyle}">${renderDomainIconSvg(dt.icon, 12)}</span><span>${esc(d.name)} (${cnt})</span></button>`;
         })
         .join('');
   }
@@ -1141,6 +1168,16 @@ const commandSystem = createCommandSystem({
     keepFiltersOn = true;
     applyFiltersToGrid();
   },
+  setShowTitles: (visible) => {
+    showTitles = Boolean(visible);
+    applyTitleVisibility();
+    persistFiltersLocal();
+  },
+  setShowDomainIcons: (visible) => {
+    showDomainIcons = Boolean(visible);
+    applyTitleVisibility();
+    persistFiltersLocal();
+  },
   setCategoryFilter: (catName) => {
     selectedCategories.clear();
     if (catName) selectedCategories.add(catName);
@@ -1209,6 +1246,20 @@ const commandSystem = createCommandSystem({
   },
   refreshFromSupabase: () => refreshFromSupabase(),
   openLogin: () => openAuthModal('login'),
+  toast,
+});
+
+// Xbox / Standard Gamepad Controller Support (Web Gamepad API)
+const gamepadController = createGamepadController({
+  openTileInfo: (itemId) => gridController.openThumbInfo(itemId),
+  getViewDensity: () => gridController.getViewDensity(),
+  setViewDensity: (density) => gridController.setViewDensity(density),
+  randomizeContent: () => randomizeContent(),
+  toggleFullscreen: () => gridController.toggleFullScreenGrid(),
+  toggleTheme: () => gridController.setTheme('toggle'),
+  isCommandOpen: () => commandSystem.isOpen(),
+  toggleCommand: () => commandSystem.toggle(),
+  closeCommand: () => commandSystem.close(),
   toast,
 });
 

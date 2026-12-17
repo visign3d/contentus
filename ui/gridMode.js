@@ -1,3 +1,5 @@
+import { getDomainTheme, renderDomainIconSvg } from './domainTheme.js?v=20261217-dt1';
+
 const PALETTE = [
   { id: 'blush_paper', label: 'Warm Blush', bg: '#f7e6de', fg: '#18181b', accent: '#c84b31' },
   { id: 'paper', label: 'Warm Paper', bg: '#f5f2ea', fg: '#18181b', accent: '#c84b31' },
@@ -1437,10 +1439,12 @@ export function createGridModeController({
             </div>`;
         }
 
+        const domTheme = getDomainTheme(dom || c.domainId);
         return `
-          <div class="gi-specimen-tile">
-            <div class="gi-specimen-head">
-              <span class="gi-specimen-cat"><span class="gi-specimen-dot"></span>${esc(categoryLabel)}</span>
+          <div class="gi-specimen-tile" style="--dom-color:${domTheme.color};">
+            <span class="gi-thumb-dom-badge" style="background:${domTheme.color}; color:#ffffff;" title="${esc(dom?.name || c.domainId)}">${renderDomainIconSvg(domTheme.icon, 13)}<span class="gi-thumb-dom-label">${esc(dom?.name || c.domainId)}</span></span>
+            <div class="gi-specimen-head" style="border-bottom-color:${domTheme.color}33;">
+              <span class="gi-specimen-cat"><span class="dom-inline-icon" style="color:${domTheme.color};">${renderDomainIconSvg(domTheme.icon, 12)}</span>${esc(categoryLabel)}</span>
               <span class="gi-specimen-q">Q${Math.round(c.qualityScore ?? 90)}</span>
             </div>
             ${(item.rowSpan >= 3 || effectiveViewMode !== 'full') ? `
@@ -1474,10 +1478,11 @@ export function createGridModeController({
 
       // Dedicated Swiss Typographic Specimen Thumbnail for text-only Contentus items (no image)
       if (!img && effectiveViewMode === 'thumbnail') {
+        const domTheme = getDomainTheme(dom || c.domainId);
         return `
-          <div class="gi-text-thumb">
+          <div class="gi-text-thumb" style="--item-accent:${domTheme.color}; --dom-color:${domTheme.color};">
             <div class="gi-tt-head">
-              <span class="gi-tt-badge"><span class="gi-specimen-dot"></span>${esc(meta.icon)} ${esc(meta.label)}</span>
+              <span class="gi-tt-badge"><span class="dom-inline-icon" style="color:${domTheme.color}; margin-right:4px;">${renderDomainIconSvg(domTheme.icon, 12)}</span>${esc(dom?.name || meta.label)}</span>
               <span class="gi-tt-q">Q${Math.round(c.qualityScore ?? 90)}</span>
             </div>
             <h4 class="gi-tt-title">${esc(c.title)}</h4>
@@ -1492,12 +1497,14 @@ export function createGridModeController({
       const isCity = c.domainId === 'dom_cities_travel' || c.type === 'travel_destination';
       const wikiUrl = c.payload?.wikiUrl || (/wikipedia\.org/i.test(extUrl) ? extUrl : '');
       const cityCoords = isCity ? parseCityCoords(c.payload || {}) : null;
-      const barBg = frame === 'poster' ? '#18181b' : sw.accent;
+      const domTheme = getDomainTheme(dom || c.domainId);
+      const barBg = domTheme.color;
       return `
-        <div class="gi-content-tile ${isArtwork ? 'is-artwork' : ''} ${isCity ? 'is-city' : ''}">
+        <div class="gi-content-tile ${isArtwork ? 'is-artwork' : ''} ${isCity ? 'is-city' : ''}" style="--dom-color:${domTheme.color};">
+          <span class="gi-thumb-dom-badge" style="background:${domTheme.color}; color:#ffffff;" title="${esc(dom?.name || c.domainId)}">${renderDomainIconSvg(domTheme.icon, 13)}<span class="gi-thumb-dom-label">${esc(dom?.name || c.domainId)}</span></span>
           <div class="gi-content-bar" style="background:${barBg}; color:#ffffff;">
-            <span>${meta.icon} ${esc(isArtwork ? (c.payload?.category || 'Artwork') : isCity ? (c.payload?.country || 'City') : meta.label)}</span>
-            <span style="opacity:0.85; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(isArtwork ? (c.payload?.palette || dom?.name || 'Artwork') : isCity ? (c.payload?.region || c.payload?.category || 'World') : (dom?.name || c.domainId))}</span>
+            <span class="gi-content-bar-left">${renderDomainIconSvg(domTheme.icon, 12)}<span>${esc(isArtwork ? (c.payload?.category || 'Artwork') : isCity ? (c.payload?.country || 'City') : (dom?.name || meta.label))}</span></span>
+            <span style="opacity:0.88; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(isArtwork ? (c.payload?.palette || dom?.name || 'Artwork') : isCity ? (c.payload?.region || c.payload?.category || 'World') : (c.payload?.category || meta.label))}</span>
           </div>
           ${img && (item.rowSpan >= 3 || effectiveViewMode !== 'full') ? `
             <div class="gi-content-media ${isArtwork ? 'is-artwork-plate' : ''}" data-grid-lightbox="${esc(img)}" data-grid-caption="${esc(c.title)}">
@@ -2609,7 +2616,17 @@ export function createGridModeController({
         mapUrl ||
         '';
 
-      if (tidKicker) tidKicker.textContent = isCity && c.payload?.country ? `${categoryLabel} · ${c.payload.country}` : categoryLabel;
+      const domTheme = getDomainTheme(dom || c.domainId);
+      if (tidAccentDot) {
+        tidAccentDot.className = 'dom-icon-badge';
+        tidAccentDot.style.background = domTheme.color;
+        tidAccentDot.style.color = '#ffffff';
+        tidAccentDot.innerHTML = renderDomainIconSvg(domTheme.icon, 12);
+      }
+      if (tidKicker) {
+        tidKicker.textContent = isCity && c.payload?.country ? `${categoryLabel} · ${c.payload.country}` : categoryLabel;
+        tidKicker.style.color = domTheme.color;
+      }
       if (tidQuality) {
         tidQuality.textContent = `Q${Math.round(c.qualityScore ?? 90)}`;
         tidQuality.classList.remove('hidden');
