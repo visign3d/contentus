@@ -22,7 +22,7 @@
       <span class="offline-pill hidden" id="offlineStatusPill" title="Viewing cached content offline">OFFLINE · CACHED</span>
 
       <a href="/help" class="appbar-icon-btn" id="btnHelpAppBar" title="Help &amp; Architecture" aria-label="Help">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
           <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
           <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -30,7 +30,7 @@
       </a>
 
       <button type="button" class="appbar-icon-btn" id="btnRefreshAppBar" title="Refresh from Supabase" aria-label="Refresh">
-        <svg class="refresh-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="refresh-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
           <polyline points="21 3 21 9 15 9"></polyline>
         </svg>
@@ -47,7 +47,7 @@
           aria-haspopup="dialog"
         >
           <span class="avatar-visual" id="avatarVisual">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 21a8 8 0 0 0-16 0"></path>
               <circle cx="12" cy="8" r="4"></circle>
             </svg>
@@ -94,21 +94,6 @@
         </div>
 
         <div class="cf-anchor">
-          <button
-            type="button"
-            id="btnContentFilters"
-            class="g-pill g-pill-icon-only"
-            title="Content Filters (F)"
-            aria-label="Content Filters"
-            aria-expanded="false"
-            aria-haspopup="dialog"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-            </svg>
-            <span id="cfBadge" class="cf-badge hidden" aria-hidden="true">0</span>
-          </button>
-
           <div id="contentFiltersPopover" class="cf-popover hidden" role="dialog" aria-label="Content Filters">
             <div class="cf-head">
               <div>
@@ -133,6 +118,7 @@
                 <option value="newest">Newest</option>
                 <option value="quality">Top Quality</option>
                 <option value="popular">Most Popular</option>
+                <option value="random">🔀 Randomized</option>
               </select>
             </div>
 
@@ -205,10 +191,6 @@
           <span>Eraser</span>
         </button>
 
-        <button type="button" id="btnGridFullscreen" class="g-pill" aria-pressed="false" title="Expand grid canvas to 100vw × 100vh Fullscreen View">
-          <span id="btnGridFullscreenLabel">Fullscreen View</span>
-        </button>
-
         <button type="button" id="btnGridAutoCompose" class="g-pill edit-only" title="Auto-compose elements across the 12×12 grid">
           Auto-Compose
         </button>
@@ -224,17 +206,41 @@
         <span id="gridToolStatus" class="grid-status-pill hidden edit-only" aria-live="polite">SELECT · DRAG · RESIZE</span>
       </div>
 
-      <div class="grid-tool-group swiss-tool-right">
-        <div class="view-density-seg" id="viewDensitySeg" role="group" aria-label="Widget View Mode">
-          <button type="button" id="btnViewThumb" class="vd-btn" data-view-density="thumbnail" aria-pressed="false" title="Show as Thumbnail (1)">Thumb</button>
-          <button type="button" id="btnViewCompact" class="vd-btn" data-view-density="compact" aria-pressed="false" title="Show Compact (2)">Compact</button>
-          <button type="button" id="btnViewFull" class="vd-btn active" data-view-density="full" aria-pressed="true" title="Show Full Widgets (3)">Full</button>
+      <!-- INLINE COMMAND LINE ON WIDGET TOOLBAR (WITH LIVE AUTO-SUGGESTION) -->
+      <div id="cmdToolbarBar" class="cmd-toolbar-bar" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-owns="cmdSuggestList">
+        <div class="cmd-toolbar-input-row">
+          <span class="cmd-prompt" aria-hidden="true">&gt;_</span>
+          <div class="cmd-input-wrap">
+            <div id="cmdGhostText" class="cmd-ghost-text" aria-hidden="true"></div>
+            <input
+              id="cmdInput"
+              class="cmd-input"
+              type="text"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Command... (show, hide domain, open, map, view)"
+              aria-label="Command line"
+              aria-autocomplete="both"
+              aria-controls="cmdSuggestList"
+            />
+          </div>
+          <button type="button" id="btnCmdClear" class="cmd-clear-btn hidden" title="Clear &amp; close (Esc)" aria-label="Clear command">✕</button>
+          <span class="cmd-kbd-chip" aria-hidden="true">/</span>
         </div>
 
-        <button type="button" id="btnGridScale" class="g-pill" title="Toggle between Scale: Fit (viewport-locked) and Scale: Scroll">
-          Scale: Fit
-        </button>
+        <div id="cmdDropdown" class="cmd-dropdown hidden">
+          <div id="cmdOutput" class="cmd-output hidden" role="status" aria-live="polite"></div>
+          <div id="cmdSuggestList" class="cmd-suggest-list" role="listbox" aria-label="Command suggestions"></div>
+          <div class="cmd-foot">
+            <span class="cmd-foot-left"><kbd>Tab</kbd> complete · <kbd>↑</kbd><kbd>↓</kbd> select · <kbd>↵</kbd> run</span>
+            <span id="cmdHintRight" class="cmd-foot-right">Ctrl+K or /</span>
+          </div>
+        </div>
+      </div>
 
+      <div class="grid-tool-group swiss-tool-right">
         <label class="g-pill g-pill-select edit-only" title="Grid gutter spacing">
           <span class="sr-only">Grid Gap</span>
           <select id="gridSpacingSelect" class="g-select-inline" aria-label="Grid gutter spacing">
@@ -247,10 +253,6 @@
 
         <button type="button" id="btnGridGuides" class="g-pill active edit-only" aria-pressed="true" title="Toggle editorial alignment lines &amp; dashed cell boundaries">
           Guides: ON
-        </button>
-
-        <button type="button" id="btnGridTheme" class="g-pill" title="Switch canvas between Editorial Paper and Dark Blueprint">
-          ☀ Editorial
         </button>
 
         <button type="button" id="btnGridSave" class="g-pill g-pill-primary edit-only" title="Save grid composition to Supabase cloud &amp; local storage">
@@ -452,6 +454,15 @@
       <div id="authBanner" class="auth-banner hidden"></div>
 
       <form id="loginForm" class="stack-form">
+        <div id="rememberedUserBox" class="remembered-user-box hidden">
+          <div class="ru-avatar" id="ruAvatar"></div>
+          <div class="ru-meta">
+            <strong id="ruName">Previous User</strong>
+            <span id="ruEmail" class="ru-sub"></span>
+          </div>
+          <button type="button" id="btnForgetLastUser" class="btn btn-ghost btn-sm" title="Switch to a different account">Switch</button>
+        </div>
+
         <label>Email *
           <input name="email" type="email" required autocomplete="email" placeholder="you@domain.com" />
         </label>
@@ -490,6 +501,47 @@
           <button type="submit" class="btn btn-primary" id="btnSubmitRegister">Create Account</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- IN-APP OPENSTREETMAP MODAL (STAYS 100% INSIDE APP) -->
+  <div id="osmMapModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="osmMapTitle">
+    <div class="modal-card osm-map-modal">
+      <div class="osm-modal-head">
+        <div class="osm-modal-meta">
+          <strong id="osmMapTitle">City Map</strong>
+          <span id="osmMapCoords" class="osm-modal-sub">OpenStreetMap</span>
+        </div>
+        <div class="osm-modal-actions">
+          <div class="osm-zoom-seg" id="osmZoomSeg" role="group" aria-label="Map zoom level">
+            <button type="button" class="osm-zbtn" data-osm-zoom="street">Street</button>
+            <button type="button" class="osm-zbtn active" data-osm-zoom="city">City</button>
+            <button type="button" class="osm-zbtn" data-osm-zoom="region">Region</button>
+          </div>
+          <button type="button" id="btnCloseOsmModal" class="tid-icon-btn" aria-label="Close map">✕</button>
+        </div>
+      </div>
+      <div class="osm-modal-stage">
+        <iframe id="osmMapModalFrame" class="osm-modal-iframe" title="In-app OpenStreetMap view" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-APP INTERACTIVE INFOGRAPHIC MODAL (STAYS 100% INSIDE APP) -->
+  <div id="infographicModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="infographicModalTitle">
+    <div class="modal-card infographic-modal">
+      <div class="osm-modal-head">
+        <div class="osm-modal-meta">
+          <strong id="infographicModalTitle">Interactive Infographic</strong>
+          <span id="infographicModalSub" class="osm-modal-sub">Interactive Simulator</span>
+        </div>
+        <div class="osm-modal-actions">
+          <button type="button" id="btnCloseInfographicModal" class="tid-icon-btn" aria-label="Close infographic">✕</button>
+        </div>
+      </div>
+      <div class="osm-modal-stage">
+        <iframe id="infographicModalFrame" class="osm-modal-iframe" title="In-app interactive infographic"></iframe>
+      </div>
     </div>
   </div>
 

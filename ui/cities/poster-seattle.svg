@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c55" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c55" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c55" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c55" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c55" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#f06b50"/>
+    <rect x="34" y="34" width="732" height="156" rx="44" fill="#ffb703" stroke="#111111" stroke-width="2.2"/>
+    <text x="72" y="108" font-family="sans-serif" font-size="46" font-weight="900" fill="#111111">SEATTLE</text>
+    <text x="72" y="152" font-family="monospace" font-size="17" font-weight="800" fill="#111111">UNITED STATES // NORTH AMERICA</text>
+    <polygon points="692.0,66.0 696.3,98.7 719.0,74.8 703.3,103.8 735.7,97.8 706.0,112.0 735.7,126.2 703.3,120.2 719.0,149.2 696.3,125.3 692.0,158.0 687.7,125.3 665.0,149.2 680.7,120.2 648.3,126.2 678.0,112.0 648.3,97.8 680.7,103.8 665.0,74.8 687.7,98.7" fill="#171717" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <clipPath id="pc_c55"><rect x="34" y="216" width="732" height="534" rx="48"/></clipPath>
+    <g clip-path="url(#pc_c55)"><g transform="translate(34 216) scale(1.83 1.335)">
+    <rect width="400" height="400" fill="#ffb703"/>
+    <rect y="314" width="400" height="86" fill="url(#checker_c55)" stroke="#111111" stroke-width="2"/>
+    <rect x="36" y="96" width="328" height="218" rx="14" fill="#f06b50" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 58 198 V 146 A 26 26 0 0 1 110 146 V 198 Z" fill="#171717" stroke="#111111" stroke-width="1.8"/><path d="M 134 198 V 146 A 26 26 0 0 1 186 146 V 198 Z" fill="#171717" stroke="#111111" stroke-width="1.8"/><path d="M 210 198 V 146 A 26 26 0 0 1 262 146 V 198 Z" fill="#171717" stroke="#111111" stroke-width="1.8"/><path d="M 286 198 V 146 A 26 26 0 0 1 338 146 V 198 Z" fill="#171717" stroke="#111111" stroke-width="1.8"/>
+    <path d="M 58 314 V 252 A 26 26 0 0 1 110 252 V 314 Z" fill="#ffd4c8" stroke="#111111" stroke-width="1.8"/><path d="M 134 314 V 252 A 26 26 0 0 1 186 252 V 314 Z" fill="#ffd4c8" stroke="#111111" stroke-width="1.8"/><path d="M 210 314 V 252 A 26 26 0 0 1 262 252 V 314 Z" fill="#ffd4c8" stroke="#111111" stroke-width="1.8"/><path d="M 286 314 V 252 A 26 26 0 0 1 338 252 V 314 Z" fill="#ffd4c8" stroke="#111111" stroke-width="1.8"/>
+    <circle cx="92" cy="54" r="28" fill="#ff9ea8" stroke="#111111" stroke-width="2"/></g></g>
+    <rect x="34" y="216" width="732" height="534" rx="48" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <rect x="34" y="776" width="732" height="190" rx="44" fill="#ffd4c8" stroke="#111111" stroke-width="2.2"/>
+    <rect x="68" y="808" width="664" height="34" rx="17" fill="#f06b50" stroke="#111111" stroke-width="1.5"/><rect x="74.0" y="809.5" width="109.8" height="31" rx="15.5" fill="#ffd4c8" stroke="#111111" stroke-width="1.3"/><rect x="203.8" y="809.5" width="78.2" height="31" rx="15.5" fill="#ff9ea8" stroke="#111111" stroke-width="1.3"/><rect x="314.7" y="809.5" width="27.7" height="31" rx="15.5" fill="#171717" stroke="#111111" stroke-width="1.3"/><rect x="372.3" y="809.5" width="43.2" height="31" rx="15.5" fill="#ffb703" stroke="#111111" stroke-width="1.3"/>
+    <text x="72" y="896" font-family="monospace" font-size="22" font-weight="900" fill="#ffffff">47.6039° N, 122.3300° W</text>
+    <text x="72" y="934" font-family="monospace" font-size="14" fill="#ffb703">CTY-55 · OPENSTREETMAP · WIKIPEDIA</text></svg>

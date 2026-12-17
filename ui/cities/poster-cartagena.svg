@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c70" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c70" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c70" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c70" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c70" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#baa9a6"/>
+    <clipPath id="hc_c70"><rect x="34" y="40" width="464" height="920" rx="44"/></clipPath>
+    <g clip-path="url(#hc_c70)"><g transform="translate(34 40) scale(1.16 2.3)">
+    <rect width="400" height="400" fill="#111111"/>
+    <rect y="294" width="400" height="106" fill="#e5b8ff" stroke="#111111" stroke-width="2"/>
+    
+      <rect x="44" y="152" width="58" height="142" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+      <line x1="56" y1="174" x2="90" y2="174" stroke="#ffffff" stroke-width="4"/>
+      <line x1="56" y1="196" x2="90" y2="196" stroke="#ffffff" stroke-width="4"/>
+    
+      <rect x="112" y="92" width="68" height="202" fill="#0a6c30" stroke="#111111" stroke-width="2"/>
+      <line x1="124" y1="114" x2="168" y2="114" stroke="#ffffff" stroke-width="4"/>
+      <line x1="124" y1="136" x2="168" y2="136" stroke="#ffffff" stroke-width="4"/>
+    
+      <rect x="190" y="124" width="62" height="170" fill="#9be242" stroke="#111111" stroke-width="2"/>
+      <line x1="202" y1="146" x2="240" y2="146" stroke="#ffffff" stroke-width="4"/>
+      <line x1="202" y1="168" x2="240" y2="168" stroke="#ffffff" stroke-width="4"/>
+    
+      <rect x="262" y="68" width="72" height="226" fill="#ff521b" stroke="#111111" stroke-width="2"/>
+      <line x1="274" y1="90" x2="322" y2="90" stroke="#ffffff" stroke-width="4"/>
+      <line x1="274" y1="112" x2="322" y2="112" stroke="#ffffff" stroke-width="4"/>
+    
+    <path d="M 102 92 Q 214 66 344 68 L 336 86 Q 214 84 112 108 Z" fill="#ffffff" stroke="#111111" stroke-width="2"/></g></g>
+    <rect x="34" y="40" width="464" height="920" rx="44" fill="none" stroke="#111111" stroke-width="2.4"/>
+    <polygon points="642.0,86.0 646.9,118.8 670.2,95.2 654.9,124.6 687.7,119.2 658.0,134.0 687.7,148.8 654.9,143.4 670.2,172.8 646.9,149.2 642.0,182.0 637.1,149.2 613.8,172.8 629.1,143.4 596.3,148.8 626.0,134.0 596.3,119.2 629.1,124.6 613.8,95.2 637.1,118.8" fill="#0a6c30" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="524" y="514" font-family="sans-serif" font-size="42" font-weight="900" fill="none" stroke="#111111" stroke-width="1.6">CARTAGENA</text>
+    <text x="524" y="568" font-family="sans-serif" font-size="32" font-weight="900" fill="#111111">COLOMBIA</text>
+    <text x="524" y="618" font-family="monospace" font-size="22" font-weight="900" fill="#0a6c30">SOUTH AMERICA</text>
+    <rect x="524" y="674" width="238" height="286" rx="22" fill="#fde8e8" stroke="#111111" stroke-width="2"/>
+    <text x="546" y="726" font-family="monospace" font-size="15" font-weight="900" fill="#0a6c30">COORDINATES</text>
+    <text x="546" y="768" font-family="monospace" font-size="16" font-weight="800" fill="#111111">10.4000° N</text>
+    <text x="546" y="798" font-family="monospace" font-size="16" font-weight="800" fill="#111111">75.5000° W</text>
+    <text x="546" y="924" font-family="monospace" font-size="14" font-weight="900" fill="#111111">CTY-70 · WORLD ATLAS</text></svg>

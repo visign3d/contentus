@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c36" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c36" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c36" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c36" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c36" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="url(#checker_c36)"/>
+    <rect x="56" y="56" width="688" height="888" fill="#fde8e8" stroke="#111111" stroke-width="3"/>
+    <rect x="86" y="86" width="628" height="86" fill="#0a6c30" stroke="#111111" stroke-width="2"/>
+    <text x="112" y="144" font-family="sans-serif" font-size="40" font-weight="900" fill="#ffffff">JAIPUR</text>
+    <g transform="translate(86 196) scale(1.57 1.44)">
+    <rect width="400" height="400" fill="#ffffff"/>
+    <circle cx="308" cy="96" r="54" fill="#9be242" stroke="#111111" stroke-width="2"/>
+    <rect y="318" width="400" height="82" fill="#ff521b" stroke="#111111" stroke-width="2"/>
+    <path d="M 186 48 L 214 48 L 236 184 L 296 318 L 246 318 A 48 48 0 0 0 154 318 L 104 318 L 164 184 Z" fill="#0a6c30" stroke="#111111" stroke-width="2.2"/>
+    <rect x="136" y="180" width="128" height="22" fill="#fde8e8" stroke="#111111" stroke-width="1.8"/>
+    <rect x="156" y="118" width="88" height="16" fill="#9be242" stroke="#111111" stroke-width="1.8"/>
+    <line x1="200" y1="22" x2="200" y2="48" stroke="#111111" stroke-width="4"/>
+    <path d="M 0 360 Q 100 340 200 360 T 400 360" fill="none" stroke="#ffffff" stroke-width="4"/></g>
+    <rect x="86" y="196" width="628" height="576" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <rect x="86" y="794" width="628" height="120" fill="#baa9a6" stroke="#111111" stroke-width="2"/>
+    <text x="112" y="844" font-family="sans-serif" font-size="22" font-weight="900" fill="#111111">INDIA · ASIA</text>
+    <text x="112" y="886" font-family="monospace" font-size="16" font-weight="800" fill="#111111">26.9150° N, 75.8200° E</text>
+    <circle cx="678" cy="792" r="56" fill="#9be242" stroke="#111111" stroke-width="2.2"/>
+    <text x="678" y="798" text-anchor="middle" font-family="monospace" font-size="16" font-weight="900" fill="#111111">CTY-36</text></svg>

@@ -370,7 +370,8 @@ export function createGridModeController({
   const btnAdd = document.getElementById('btnGridAdd');
   const btnEraser = document.getElementById('btnGridEraser');
   const btnFullscreen = document.getElementById('btnGridFullscreen');
-  const btnFullscreenLabel = document.getElementById('btnGridFullscreenLabel');
+  const iconFsEnter = document.getElementById('iconFsEnter');
+  const iconFsExit = document.getElementById('iconFsExit');
   const btnAutoCompose = document.getElementById('btnGridAutoCompose');
   const btnClear = document.getElementById('btnGridClear');
   const btnUndo = document.getElementById('btnGridUndo');
@@ -422,6 +423,18 @@ export function createGridModeController({
   const btnTidPrev = document.getElementById('btnTidPrev');
   const btnTidNext = document.getElementById('btnTidNext');
   const btnTidClose = document.getElementById('btnTidClose');
+  const osmMapModal = document.getElementById('osmMapModal');
+  const osmMapTitle = document.getElementById('osmMapTitle');
+  const osmMapCoords = document.getElementById('osmMapCoords');
+  const osmMapModalFrame = document.getElementById('osmMapModalFrame');
+  const osmZoomSeg = document.getElementById('osmZoomSeg');
+  const btnCloseOsmModal = document.getElementById('btnCloseOsmModal');
+  const infographicModal = document.getElementById('infographicModal');
+  const infographicModalTitle = document.getElementById('infographicModalTitle');
+  const infographicModalSub = document.getElementById('infographicModalSub');
+  const infographicModalFrame = document.getElementById('infographicModalFrame');
+  const btnCloseInfographicModal = document.getElementById('btnCloseInfographicModal');
+  let activeOsmState = null;
 
   let layout = {
     version: 2,
@@ -444,6 +457,9 @@ export function createGridModeController({
   let activeDrag = null;
   let autoComposeCycle = 0;
   let preFilterSnapshot = null;
+  let hasActiveFilter = false;
+  let activeFilteredContents = null;
+  let activeFilterSummary = 'FILTERED CONTENT';
   let editorDomainFilter = 'all';
   let draft = null;
   let renderedItems = [];
@@ -460,6 +476,95 @@ export function createGridModeController({
       }
     })
     .catch(() => {});
+
+  function parseCityCoords(payload = {}) {
+    if (typeof payload.lat === 'number' && typeof payload.lon === 'number' && Number.isFinite(payload.lat) && Number.isFinite(payload.lon)) {
+      return { lat: payload.lat, lon: payload.lon };
+    }
+    const m = String(payload.coordinates || '').match(/([0-9.]+)\s*°?\s*([NS]),\s*([0-9.]+)\s*°?\s*([EW])/i);
+    if (!m) return null;
+    const lat = Number(m[1]) * (m[2].toUpperCase() === 'S' ? -1 : 1);
+    const lon = Number(m[3]) * (m[4].toUpperCase() === 'W' ? -1 : 1);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+    return { lat: Number(lat.toFixed(4)), lon: Number(lon.toFixed(4)) };
+  }
+
+  function buildOsmEmbedUrl(lat, lon, zoomPreset = 'city') {
+    const deltas = {
+      street: { dLon: 0.022, dLat: 0.015 },
+      city: { dLon: 0.095, dLat: 0.062 },
+      region: { dLon: 0.55, dLat: 0.36 },
+    };
+    const { dLon, dLat } = deltas[zoomPreset] || deltas.city;
+    const minLon = Math.max(-180, lon - dLon).toFixed(4);
+    const maxLon = Math.min(180, lon + dLon).toFixed(4);
+    const minLat = Math.max(-85, lat - dLat).toFixed(4);
+    const maxLat = Math.min(85, lat + dLat).toFixed(4);
+    return `https://www.openstreetmap.org/export/embed.html?bbox=${minLon}%2C${minLat}%2C${maxLon}%2C${maxLat}&layer=mapnik&marker=${lat}%2C${lon}`;
+  }
+
+  function buildOpenStreetMapUrls(payload = {}, fallbackTitle = '') {
+    const coords = parseCityCoords(payload);
+    if (coords) {
+      const { lat, lon } = coords;
+      return {
+        linkUrl: '',
+        embedUrl: buildOsmEmbedUrl(lat, lon, 'city'),
+        coords,
+      };
+    }
+    return { linkUrl: '', embedUrl: '', coords: null };
+  }
+
+  function openInAppMap({ title = 'City Map', country = '', coordsText = '', lat, lon, zoom = 'city' } = {}) {
+    if (!osmMapModal || !osmMapModalFrame || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+    activeOsmState = { title, country, coordsText, lat, lon, zoom };
+    if (osmMapTitle) osmMapTitle.textContent = country ? `${title}, ${country}` : title;
+    if (osmMapCoords) osmMapCoords.textContent = coordsText ? `${coordsText} · OpenStreetMap` : `${lat}, ${lon} · OpenStreetMap`;
+    osmZoomSeg?.querySelectorAll('[data-osm-zoom]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.osmZoom === zoom);
+    });
+    osmMapModalFrame.src = buildOsmEmbedUrl(lat, lon, zoom);
+    osmMapModal.classList.remove('hidden');
+  }
+
+  function closeInAppMap() {
+    if (!osmMapModal) return;
+    osmMapModal.classList.add('hidden');
+    if (osmMapModalFrame) osmMapModalFrame.src = 'about:blank';
+    activeOsmState = null;
+  }
+
+  btnCloseOsmModal?.addEventListener('click', closeInAppMap);
+  osmMapModal?.addEventListener('click', (e) => {
+    if (e.target === osmMapModal) closeInAppMap();
+  });
+  osmZoomSeg?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-osm-zoom]');
+    if (!btn || !activeOsmState) return;
+    openInAppMap({ ...activeOsmState, zoom: btn.dataset.osmZoom });
+  });
+
+  function openInAppInfographic({ title = 'Interactive Infographic', subtitle = 'Interactive Simulator', url = '' } = {}) {
+    if (!infographicModal || !infographicModalFrame || !url) return;
+    if (infographicModalTitle) infographicModalTitle.textContent = title;
+    if (infographicModalSub) infographicModalSub.textContent = subtitle;
+    const sep = url.includes('?') ? '&' : '?';
+    const themeParam = layout.theme === 'dark' ? 'dark' : 'editorial';
+    infographicModalFrame.src = `${url}${sep}theme=${themeParam}`;
+    infographicModal.classList.remove('hidden');
+  }
+
+  function closeInAppInfographic() {
+    if (!infographicModal) return;
+    infographicModal.classList.add('hidden');
+    if (infographicModalFrame) infographicModalFrame.src = 'about:blank';
+  }
+
+  btnCloseInfographicModal?.addEventListener('click', closeInAppInfographic);
+  infographicModal?.addEventListener('click', (e) => {
+    if (e.target === infographicModal) closeInAppInfographic();
+  });
 
   function resolveContentImage(c) {
     const manifestFile = cutoutManifest.idToFile?.[c.id];
@@ -508,7 +613,19 @@ export function createGridModeController({
   function persistLocal() {
     const user = getActiveUser();
     try {
-      localStorage.setItem(storageKey(user?.id), JSON.stringify(layout));
+      let toSave = layout;
+      if (preFilterSnapshot) {
+        const base = JSON.parse(preFilterSnapshot);
+        toSave = {
+          ...base,
+          theme: layout.theme,
+          showCrosshairs: layout.showCrosshairs,
+          spacing: layout.spacing,
+          scaleMode: layout.scaleMode,
+          viewDensity: layout.viewDensity,
+        };
+      }
+      localStorage.setItem(storageKey(user?.id), JSON.stringify(toSave));
     } catch {
       // ignore storage quota errors
     }
@@ -590,16 +707,22 @@ export function createGridModeController({
     stage.style.setProperty('--g-cell-h', `${cellH}px`);
   }
 
+  function syncFullscreenButton() {
+    btnFullscreen?.classList.toggle('active', isFullScreen);
+    btnFullscreen?.setAttribute('aria-pressed', String(isFullScreen));
+    const lbl = isFullScreen ? 'Exit Fullscreen' : 'Fullscreen View';
+    btnFullscreen?.setAttribute('aria-label', lbl);
+    btnFullscreen?.setAttribute('title', lbl);
+    iconFsEnter?.classList.toggle('hidden', isFullScreen);
+    iconFsExit?.classList.toggle('hidden', !isFullScreen);
+  }
+
   // --- FULLSCREEN TOGGLE (functions.md: toggleFullScreenGrid) ---
   function toggleFullScreenGrid(active) {
     const next = typeof active === 'boolean' ? active : !isFullScreen;
     isFullScreen = next;
     document.body.classList.toggle('grid-fullscreen', isFullScreen);
-    btnFullscreen?.classList.toggle('active', isFullScreen);
-    btnFullscreen?.setAttribute('aria-pressed', String(isFullScreen));
-    if (btnFullscreenLabel) {
-      btnFullscreenLabel.textContent = isFullScreen ? 'Exit Fullscreen' : 'Fullscreen View';
-    }
+    syncFullscreenButton();
 
     if (isFullScreen && document.documentElement.requestFullscreen && !document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(() => {});
@@ -1027,13 +1150,25 @@ export function createGridModeController({
   }
 
   function applyFilteredContents(filteredContents, { filterSummary = 'FILTERED CONTENT', isFiltered = false } = {}) {
+    hasActiveFilter = Boolean(isFiltered);
+    activeFilterSummary = filterSummary || 'FILTERED CONTENT';
+    activeFilteredContents = Array.isArray(filteredContents) ? filteredContents : [];
+
     if (!isFiltered) {
       if (preFilterSnapshot) {
-        layout = JSON.parse(preFilterSnapshot);
+        const restored = JSON.parse(preFilterSnapshot);
+        layout = {
+          ...restored,
+          theme: layout.theme,
+          showCrosshairs: layout.showCrosshairs,
+          spacing: layout.spacing,
+          scaleMode: layout.scaleMode,
+          viewDensity: layout.viewDensity,
+        };
         preFilterSnapshot = null;
         selectedId = null;
-        render();
       }
+      render();
       return;
     }
 
@@ -1042,7 +1177,7 @@ export function createGridModeController({
     }
     layout.columns = 12;
     layout.rows = 12;
-    layout.items = buildFilteredComposition(filteredContents, filterSummary);
+    layout.items = buildFilteredComposition(activeFilteredContents, activeFilterSummary);
     selectedId = null;
     render();
   }
@@ -1261,6 +1396,8 @@ export function createGridModeController({
       const dom = domainById(c.domainId);
       const { src: img, fallback: fallbackImg, isTransparent } = resolveContentImage(c);
       const onErrAttr = fallbackImg ? ` onerror="this.onerror=null;this.src='${esc(fallbackImg)}'"` : '';
+      const infographicUrl = c.payload?.infographicUrl || '';
+      const infographicTitle = c.payload?.infographicTitle || `${c.title} — Interactive Infographic`;
       const extUrl =
         c.sourceUrl ||
         c.payload?.imageUrl ||
@@ -1335,15 +1472,35 @@ export function createGridModeController({
           </div>`;
       }
 
+      // Dedicated Swiss Typographic Specimen Thumbnail for text-only Contentus items (no image)
+      if (!img && effectiveViewMode === 'thumbnail') {
+        return `
+          <div class="gi-text-thumb">
+            <div class="gi-tt-head">
+              <span class="gi-tt-badge"><span class="gi-specimen-dot"></span>${esc(meta.icon)} ${esc(meta.label)}</span>
+              <span class="gi-tt-q">Q${Math.round(c.qualityScore ?? 90)}</span>
+            </div>
+            <h4 class="gi-tt-title">${esc(c.title)}</h4>
+            <div class="gi-tt-foot">
+              <span class="gi-tt-dom">${esc(categoryLabel)}</span>
+              <span class="gi-tt-glyph" aria-hidden="true">Aa</span>
+            </div>
+          </div>`;
+      }
+
+      const isArtwork = c.domainId === 'dom_artwork';
+      const isCity = c.domainId === 'dom_cities_travel' || c.type === 'travel_destination';
+      const wikiUrl = c.payload?.wikiUrl || (/wikipedia\.org/i.test(extUrl) ? extUrl : '');
+      const cityCoords = isCity ? parseCityCoords(c.payload || {}) : null;
       const barBg = frame === 'poster' ? '#18181b' : sw.accent;
       return `
-        <div class="gi-content-tile">
+        <div class="gi-content-tile ${isArtwork ? 'is-artwork' : ''} ${isCity ? 'is-city' : ''}">
           <div class="gi-content-bar" style="background:${barBg}; color:#ffffff;">
-            <span>${meta.icon} ${esc(meta.label)}</span>
-            <span style="opacity:0.85; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(dom?.name || c.domainId)}</span>
+            <span>${meta.icon} ${esc(isArtwork ? (c.payload?.category || 'Artwork') : isCity ? (c.payload?.country || 'City') : meta.label)}</span>
+            <span style="opacity:0.85; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(isArtwork ? (c.payload?.palette || dom?.name || 'Artwork') : isCity ? (c.payload?.region || c.payload?.category || 'World') : (dom?.name || c.domainId))}</span>
           </div>
           ${img && (item.rowSpan >= 3 || effectiveViewMode !== 'full') ? `
-            <div class="gi-content-media" data-grid-lightbox="${esc(img)}" data-grid-caption="${esc(c.title)}">
+            <div class="gi-content-media ${isArtwork ? 'is-artwork-plate' : ''}" data-grid-lightbox="${esc(img)}" data-grid-caption="${esc(c.title)}">
               <img src="${esc(img)}" alt="${esc(c.title)}" loading="lazy"${onErrAttr} />
             </div>` : ''}
           <div class="gi-content-body">
@@ -1355,7 +1512,10 @@ export function createGridModeController({
               <button type="button" class="gi-mini-btn" data-act="like" data-id="${esc(c.id)}">${liked ? '♥' : '♡'} ${c.metrics?.likes ?? 0}</button>
               <button type="button" class="gi-mini-btn" data-act="save" data-id="${esc(c.id)}">${saved ? '★' : '☆'} ${c.metrics?.saves ?? 0}</button>
             </div>
-            ${extUrl ? `<a class="gi-mini-btn" href="${esc(extUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
+            <div style="display:flex; gap:4px; align-items:center;">
+              ${wikiUrl ? `<a class="gi-mini-btn" href="${esc(wikiUrl)}" target="_blank" rel="noopener">Wiki ↗</a>` : ''}
+              ${cityCoords ? `<button type="button" class="gi-mini-btn" data-open-osm="${esc(c.id)}">Map</button>` : !wikiUrl && extUrl ? `<a class="gi-mini-btn" href="${esc(extUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
+            </div>
           </div>
         </div>`;
     }
@@ -1687,29 +1847,51 @@ export function createGridModeController({
     }
     cellsLayer.innerHTML = cellsHtml;
 
-    // Render placed items (in View + global Thumb mode, pack all matching items as 150x150 square thumbnails)
-    const isThumbMosaic = widgetMode === 'view' && (layout.viewDensity || 'full') === 'thumbnail';
-    if (isThumbMosaic) {
-      const filtered = getFilteredContents();
-      if (filtered.length > 0) {
-        const bgCycle = ['white', 'paper', 'blush_paper'];
-        renderedItems = filtered.map((c, idx) => ({
-          id: `thumb_${c.id}`,
-          kind: 'content',
-          col: 1,
-          row: 1,
-          colSpan: 2,
-          rowSpan: 2,
-          contentId: c.id,
-          props: {
-            color: bgCycle[idx % bgCycle.length],
-            frameStyle: 'editorial',
-            stroke: true,
-            speckle: false,
-            viewMode: 'thumbnail',
-          },
-        }));
+    // Render placed items (in View mode, Thumb / Compact / Full all render scrollable mosaics of matching items; Edit mode uses the 12x12 positional canvas)
+    const density = layout.viewDensity || 'full';
+    const isViewGallery = widgetMode === 'view' && ['thumbnail', 'compact', 'full'].includes(density);
+    if (isViewGallery) {
+      const cardMode = density;
+      const filtered = hasActiveFilter && Array.isArray(activeFilteredContents)
+        ? activeFilteredContents
+        : getFilteredContents();
+      const customBoardCards = !hasActiveFilter
+        ? layout.items
+            .filter((it) => it.kind !== 'content')
+            .map((it) => ({
+              ...it,
+              props: { ...(it.props || {}), viewMode: cardMode },
+            }))
+        : [];
+      const bgCycle = ['white', 'paper', 'blush_paper'];
+      const contentCards = filtered.map((c, idx) => ({
+        id: `${cardMode}_${c.id}`,
+        kind: 'content',
+        col: 1,
+        row: 1,
+        colSpan: cardMode === 'thumbnail' ? 2 : cardMode === 'compact' ? 3 : 4,
+        rowSpan: cardMode === 'thumbnail' ? 2 : cardMode === 'compact' ? 3 : 5,
+        contentId: c.id,
+        props: {
+          color: bgCycle[idx % bgCycle.length],
+          frameStyle: 'editorial',
+          stroke: true,
+          speckle: false,
+          viewMode: cardMode,
+        },
+      }));
+      const combined = [...customBoardCards, ...contentCards];
+      if (combined.length > 0) {
+        renderedItems = combined;
         itemsLayer.innerHTML = renderedItems.map((it) => renderItemCard(it)).join('');
+      } else if (hasActiveFilter) {
+        renderedItems = [];
+        itemsLayer.innerHTML = `
+          <div class="thumb-empty-state">
+            <div class="tes-kicker">0 MATCHING ITEMS</div>
+            <h4 class="tes-title">No content matches current filters</h4>
+            <p class="tes-sub">${esc(activeFilterSummary)} — adjust or clear filters to view items.</p>
+          </div>`;
       } else {
         renderedItems = [...layout.items];
         itemsLayer.innerHTML = renderedItems.map((it) => renderItemCard(it, { placement: placements.get(it.id) })).join('');
@@ -2349,19 +2531,23 @@ export function createGridModeController({
     const idx = renderedItems.findIndex(
       (it) => it.id === activeInfoItemId || (it.contentId && it.contentId === activeInfoItemId)
     );
-    if (idx === -1) {
-      closeThumbInfo();
-      return;
-    }
-
-    const item = renderedItems[idx];
-    activeInfoItemId = item.id;
+    let item = idx >= 0 ? renderedItems[idx] : null;
     const state = getState();
+    if (!item) {
+      const directContent = (state?.contents || []).find((x) => x.id === activeInfoItemId);
+      if (!directContent) {
+        closeThumbInfo();
+        return;
+      }
+      item = { id: directContent.id, kind: 'content', contentId: directContent.id };
+    } else {
+      activeInfoItemId = item.id;
+    }
     const user = getActiveUser();
 
-    if (tidIndex) tidIndex.textContent = `${idx + 1} / ${renderedItems.length}`;
-    if (btnTidPrev) btnTidPrev.disabled = renderedItems.length <= 1;
-    if (btnTidNext) btnTidNext.disabled = renderedItems.length <= 1;
+    if (tidIndex) tidIndex.textContent = idx >= 0 ? `${idx + 1} / ${renderedItems.length}` : '1 / 1';
+    if (btnTidPrev) btnTidPrev.disabled = idx < 0 || renderedItems.length <= 1;
+    if (btnTidNext) btnTidNext.disabled = idx < 0 || renderedItems.length <= 1;
 
     // Update active ring on grid tiles
     itemsLayer.querySelectorAll('.grid-item').forEach((el) => {
@@ -2378,25 +2564,52 @@ export function createGridModeController({
       }
 
       const dom = domainById(c.domainId);
-      const { src: img, fallback: fallbackImg } = resolveContentImage(c);
+      const { src: cardImg, fallback: cardFallback } = resolveContentImage(c);
+      const isArtwork = c.domainId === 'dom_artwork';
+      const isCity = c.domainId === 'dom_cities_travel' || c.type === 'travel_destination';
+      // For cities, show the real Wikipedia photograph inside the Info Drawer while grid cards show the editorial vector poster
+      const img = isCity && (c.payload?.photoLocalUrl || c.payload?.photoUrl)
+        ? (c.payload.photoLocalUrl || c.payload.photoUrl)
+        : cardImg;
+      const fallbackImg = isCity && c.payload?.photoLocalUrl && c.payload?.photoUrl
+        ? c.payload.photoUrl
+        : cardFallback;
       const onErrAttr = fallbackImg ? ` onerror="this.onerror=null;this.src='${esc(fallbackImg)}'"` : '';
       const categoryLabel = c.payload?.category || dom?.name || c.domainId;
-      const material = c.payload?.material || c.payload?.sections?.find((s) => /material/i.test(s.beat || ''))?.copy || '';
+      const material =
+        c.payload?.material ||
+        (isArtwork ? [c.payload?.medium, c.payload?.palette].filter(Boolean).join(' · ') : '') ||
+        (isCity ? [c.payload?.country, c.payload?.region].filter(Boolean).join(' · ') : '') ||
+        c.payload?.sections?.find((s) => /material/i.test(s.beat || ''))?.copy ||
+        '';
+      const editionLine = isArtwork
+        ? [c.payload?.archiveRef, c.payload?.surfaceLayer, c.payload?.dimensionsMm ? `${c.payload.dimensionsMm} mm` : ''].filter(Boolean).join(' · ') || c.payload?.edition || ''
+        : isCity && c.payload?.coordinates
+          ? c.payload.coordinates
+          : '';
       const sections = Array.isArray(c.payload?.sections) ? c.payload.sections : [];
       const tags = Array.isArray(c.tags) ? c.tags : [];
       const liked = user?.likedContentIds?.includes(c.id);
       const saved = user?.savedContentIds?.includes(c.id);
+      const wikiUrl = c.payload?.wikiUrl || (/wikipedia\.org/i.test(c.sourceUrl || '') ? c.sourceUrl : '');
+      const osm = isCity ? buildOpenStreetMapUrls(c.payload || {}, c.title) : { linkUrl: '', embedUrl: '', coords: null };
+      const mapUrl = isCity
+        ? osm.linkUrl
+        : (c.payload?.mapUrl && !/google\.com\/maps/i.test(c.payload.mapUrl) ? c.payload.mapUrl : '');
+      const infographicUrl = c.payload?.infographicUrl || '';
+      const infographicTitle = c.payload?.infographicTitle || `${c.title} — Interactive Infographic`;
       const extUrl =
+        wikiUrl ||
         c.sourceUrl ||
         c.payload?.imageUrl ||
         c.payload?.youtubeUrl ||
         c.payload?.twitterUrl ||
         c.payload?.articleUrl ||
         c.payload?.audioUrl ||
-        c.payload?.mapUrl ||
+        mapUrl ||
         '';
 
-      if (tidKicker) tidKicker.textContent = categoryLabel;
+      if (tidKicker) tidKicker.textContent = isCity && c.payload?.country ? `${categoryLabel} · ${c.payload.country}` : categoryLabel;
       if (tidQuality) {
         tidQuality.textContent = `Q${Math.round(c.qualityScore ?? 90)}`;
         tidQuality.classList.remove('hidden');
@@ -2405,15 +2618,44 @@ export function createGridModeController({
       tidBody.innerHTML = `
         ${
           img
-            ? `<div class="tid-stage" data-tid-lightbox="${esc(img)}" data-tid-caption="${esc(c.title)}" title="Click to zoom">
+            ? `<div class="tid-stage ${isArtwork ? 'is-artwork' : ''} ${isCity ? 'is-city' : ''}" data-tid-lightbox="${esc(img)}" data-tid-caption="${esc(c.title)}" title="Click to zoom">
                 <img src="${esc(img)}" alt="${esc(c.title)}"${onErrAttr} />
                 <span class="tid-zoom-hint">ZOOM ↗</span>
               </div>`
             : ''
         }
         <h3 class="tid-title">${esc(c.title)}</h3>
-        ${material ? `<span class="tid-material-pill">◈ ${esc(material)}</span>` : ''}
+        ${material ? `<span class="tid-material-pill">${isCity ? '◎' : '◈'} ${esc(material)}</span>` : ''}
+        ${editionLine ? `<span class="tid-material-pill">${isCity ? '⌖' : '№'} ${esc(editionLine)}</span>` : ''}
         <p class="tid-summary">${esc(c.payload?.hook || c.payload?.body || c.payload?.excerpt || c.summary || '')}</p>
+        ${
+          infographicUrl
+            ? `<button type="button" class="tid-infographic-banner" data-open-infographic="${esc(c.id)}">
+                <span class="tid-ib-meta">
+                  <span class="tid-ib-kicker">INTERACTIVE SIMULATOR</span>
+                  <span class="tid-ib-title">${esc(infographicTitle)}</span>
+                </span>
+                <span class="tid-ib-cta">Launch →</span>
+              </button>`
+            : ''
+        }
+        ${
+          isCity && osm.embedUrl
+            ? `<div class="tid-map-card">
+                <div class="tid-map-head">
+                  <span>LIVE MAP · OPENSTREETMAP</span>
+                  <button type="button" class="tid-map-expand-btn" data-open-osm="${esc(c.id)}">Expand Map</button>
+                </div>
+                <iframe
+                  class="tid-map-iframe"
+                  src="${esc(osm.embedUrl)}"
+                  title="OpenStreetMap view of ${esc(c.title)}"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                ></iframe>
+              </div>`
+            : ''
+        }
         ${
           sections.length
             ? `<div class="tid-sections">
@@ -2439,7 +2681,11 @@ export function createGridModeController({
             <button type="button" class="tid-act-btn ${liked ? 'on' : ''}" data-act="like" data-id="${esc(c.id)}">${liked ? '♥' : '♡'} ${c.metrics?.likes ?? 0}</button>
             <button type="button" class="tid-act-btn ${saved ? 'on' : ''}" data-act="save" data-id="${esc(c.id)}">${saved ? '★' : '☆'} ${c.metrics?.saves ?? 0}</button>
           </div>
-          ${extUrl ? `<a class="tid-act-btn" href="${esc(extUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
+          <div style="display:flex; gap:6px; align-items:center;">
+            ${infographicUrl ? `<button type="button" class="tid-act-btn primary-link" data-open-infographic="${esc(c.id)}">Infographic →</button>` : ''}
+            ${wikiUrl ? `<a class="tid-act-btn primary-link" href="${esc(wikiUrl)}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ''}
+            ${isCity && osm.coords ? `<button type="button" class="tid-act-btn" data-open-osm="${esc(c.id)}">Map</button>` : !wikiUrl && !infographicUrl && extUrl ? `<a class="tid-act-btn" href="${esc(extUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
+          </div>
         </div>`;
       return;
     }
@@ -2464,14 +2710,30 @@ export function createGridModeController({
     }
 
     const metaRows = [];
-    if (item.props?.heading) metaRows.push(['Headline', item.props.heading]);
-    if (item.props?.kicker) metaRows.push(['Kicker', item.props.kicker]);
-    if (item.props?.subtitle) metaRows.push(['Copy', item.props.subtitle]);
-    if (item.props?.caption) metaRows.push(['Asset', `${item.props.caption} ${item.props.subcaption || ''}`.trim()]);
-    if (item.props?.algorithm) metaRows.push(['Algorithm', `${item.props.algorithm} · Seed ${item.props.seed || 4092} · Freq ${item.props.frequency || 0.74}`]);
-    if (item.props?.badgeSub) metaRows.push(['Stream', item.props.badgeSub]);
-    if (item.props?.labels) metaRows.push(['Labels', item.props.labels]);
-    if (item.props?.text) metaRows.push(['Ticker', item.props.text]);
+    if (item.kind === 'typography') {
+      if (item.props?.heading) metaRows.push(['Headline', item.props.heading]);
+      if (item.props?.kicker) metaRows.push(['Kicker', item.props.kicker]);
+      if (item.props?.meta) metaRows.push(['Typography', item.props.meta]);
+      if (item.props?.subtitle) metaRows.push(['Copy', item.props.subtitle]);
+    } else if (item.kind === 'image') {
+      if (item.props?.caption) metaRows.push(['Asset', `${item.props.caption} ${item.props.subcaption || ''}`.trim()]);
+      if (item.props?.fit) metaRows.push(['Fit', item.props.fit]);
+    } else if (item.kind === 'procedural_svg') {
+      metaRows.push(['Algorithm', `${item.props?.algorithm || 'moire_wave'} · Seed ${item.props?.seed || 4092} · Freq ${item.props?.frequency || 0.74} · Steps ${item.props?.steps || 48}`]);
+    } else if (item.kind === 'video') {
+      if (item.props?.badgeSub) metaRows.push(['Stream', item.props.badgeSub]);
+    } else if (item.kind === 'clock') {
+      metaRows.push(['Dial Labels', `${item.props?.labelTop || 'YOU ARE'} / ${item.props?.labelBottom || 'ON TIME'}`]);
+    } else if (item.kind === 'pills') {
+      if (item.props?.labels) metaRows.push(['Labels', item.props.labels]);
+    } else if (item.kind === 'ticker') {
+      if (item.props?.text) metaRows.push(['Ticker', item.props.text]);
+    } else if (item.kind === 'shape') {
+      metaRows.push(['Motif', item.props?.shape || 'quarter-arch']);
+    } else if (item.kind === 'pattern') {
+      metaRows.push(['Pattern', item.props?.pattern || 'checker']);
+      if (item.props?.label) metaRows.push(['Label', item.props.label]);
+    }
 
     tidBody.innerHTML = `
       <div class="tid-preview-box">${renderItemCard(fullPreviewItem, { preview: true })}</div>
@@ -2524,6 +2786,36 @@ export function createGridModeController({
   btnTidPrev?.addEventListener('click', () => stepThumbInfo(-1));
   btnTidNext?.addEventListener('click', () => stepThumbInfo(1));
   tidBody?.addEventListener('click', (e) => {
+    const infoBtn = e.target.closest('[data-open-infographic]');
+    if (infoBtn) {
+      e.stopPropagation();
+      const c = (getState()?.contents || []).find((x) => x.id === infoBtn.dataset.openInfographic);
+      if (c && c.payload?.infographicUrl) {
+        openInAppInfographic({
+          title: c.payload.infographicTitle || `${c.title} — Interactive Infographic`,
+          subtitle: c.payload.category || domainById(c.domainId)?.name || 'Interactive Simulator',
+          url: c.payload.infographicUrl,
+        });
+      }
+      return;
+    }
+    const osmBtn = e.target.closest('[data-open-osm]');
+    if (osmBtn) {
+      e.stopPropagation();
+      const c = (getState()?.contents || []).find((x) => x.id === osmBtn.dataset.openOsm);
+      const coords = c ? parseCityCoords(c.payload || {}) : null;
+      if (c && coords) {
+        openInAppMap({
+          title: c.title,
+          country: c.payload?.country || '',
+          coordsText: c.payload?.coordinates || '',
+          lat: coords.lat,
+          lon: coords.lon,
+          zoom: 'city',
+        });
+      }
+      return;
+    }
     const lb = e.target.closest('[data-tid-lightbox]');
     if (lb) {
       onOpenLightbox?.(lb.dataset.tidLightbox, lb.dataset.tidCaption || '');
@@ -2543,6 +2835,24 @@ export function createGridModeController({
   });
 
   itemsLayer.addEventListener('click', (e) => {
+    const osmBtn = e.target.closest('[data-open-osm]');
+    if (osmBtn) {
+      e.stopPropagation();
+      const c = (getState()?.contents || []).find((x) => x.id === osmBtn.dataset.openOsm);
+      const coords = c ? parseCityCoords(c.payload || {}) : null;
+      if (c && coords) {
+        openInAppMap({
+          title: c.title,
+          country: c.payload?.country || '',
+          coordsText: c.payload?.coordinates || '',
+          lat: coords.lat,
+          lon: coords.lon,
+          zoom: 'city',
+        });
+      }
+      return;
+    }
+
     // Video transport controls
     const vToggle = e.target.closest('[data-vtoggle]');
     if (vToggle) {
@@ -2595,8 +2905,12 @@ export function createGridModeController({
     if (!itemEl) return;
     const id = itemEl.dataset.itemId;
 
-    // In View mode, clicking any Thumbnail widget opens the right-side Thumbnail Info Drawer
-    if (widgetMode === 'view' && itemEl.dataset.viewMode === 'thumbnail' && !e.target.closest('button, a, input')) {
+    // In View mode, clicking any Thumbnail or Compact mosaic widget opens the right-side Info Drawer
+    if (
+      widgetMode === 'view' &&
+      (itemEl.dataset.viewMode === 'thumbnail' || itemEl.dataset.viewMode === 'compact') &&
+      !e.target.closest('button, a, input')
+    ) {
       e.stopPropagation();
       openThumbInfo(id);
       return;
@@ -3012,9 +3326,7 @@ export function createGridModeController({
     if (!document.fullscreenElement && isFullScreen) {
       isFullScreen = false;
       document.body.classList.remove('grid-fullscreen');
-      btnFullscreen?.classList.remove('active');
-      btnFullscreen?.setAttribute('aria-pressed', 'false');
-      if (btnFullscreenLabel) btnFullscreenLabel.textContent = 'Fullscreen View';
+      syncFullscreenButton();
       requestAnimationFrame(() => fitGridToViewport());
     }
   });
@@ -3024,7 +3336,9 @@ export function createGridModeController({
     const modalOpen = !editorModal.classList.contains('hidden');
     if (e.key === 'Escape') {
       toggleDimsPopover(false);
-      if (modalOpen) closeEditor();
+      if (osmMapModal && !osmMapModal.classList.contains('hidden')) closeInAppMap();
+      if (infographicModal && !infographicModal.classList.contains('hidden')) closeInAppInfographic();
+      else if (modalOpen) closeEditor();
       else if (activeInfoItemId) closeThumbInfo();
       else if (eraserActive) setEraserMode(false);
       else if (isFullScreen) toggleFullScreenGrid(false);
@@ -3089,6 +3403,29 @@ export function createGridModeController({
     setElementViewMode,
     openThumbInfo,
     closeThumbInfo,
+    openContentById(contentId) {
+      const c = (getState()?.contents || []).find((x) => x.id === contentId);
+      if (!c) return false;
+      openThumbInfo(c.id);
+      return true;
+    },
+    openInAppMap,
+    setTheme(mode) {
+      const next = mode === 'toggle' ? (layout.theme === 'editorial' ? 'dark' : 'editorial') : mode;
+      if (next !== 'editorial' && next !== 'dark') return layout.theme;
+      layout.theme = next;
+      persistLocal();
+      render();
+      return layout.theme;
+    },
+    setScaleMode(mode) {
+      const next = mode === 'toggle' ? (layout.scaleMode === 'fit' ? 'scroll' : 'fit') : mode;
+      if (next !== 'fit' && next !== 'scroll') return layout.scaleMode;
+      layout.scaleMode = next;
+      persistLocal();
+      render();
+      return layout.scaleMode;
+    },
     applyFilteredContents,
     fitGridToViewport,
     toggleFullScreenGrid,

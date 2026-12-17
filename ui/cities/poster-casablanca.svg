@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c87" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c87" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c87" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c87" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c87" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#111111"/>
+    <rect x="36" y="36" width="728" height="928" fill="#fafdf9"/>
+    <rect x="54" y="54" width="182" height="136" fill="#111111"/>
+    <text x="145" y="136" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="900" fill="#7c5cff">C</text>
+    <rect x="54" y="212" width="182" height="96" fill="#ff5a1f" stroke="#111111" stroke-width="2"/>
+    <text x="145" y="268" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#ffffff">CTY-87</text>
+    <rect x="54" y="330" width="182" height="126" fill="url(#checker_c87)" stroke="#111111" stroke-width="2"/>
+    <rect x="54" y="478" width="182" height="148" fill="#ffd23f" stroke="#111111" stroke-width="2"/>
+    <polygon points="145.0,504.0 150.6,534.9 173.2,513.2 159.6,541.4 190.7,537.2 163.0,552.0 190.7,566.8 159.6,562.6 173.2,590.8 150.6,569.1 145.0,600.0 139.4,569.1 116.8,590.8 130.4,562.6 99.3,566.8 127.0,552.0 99.3,537.2 130.4,541.4 116.8,513.2 139.4,534.9" fill="#fafdf9" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="54" y="648" width="182" height="296" fill="#111111"/>
+    <text x="145" y="796" transform="rotate(-90 145 796)" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="900" fill="#fafdf9">CASABLANCA</text>
+    <g transform="translate(256 54) scale(1.225 2.225)">
+    <rect width="400" height="400" fill="#dff3e4"/>
+    <rect y="276" width="400" height="124" fill="url(#checker_c87)" stroke="#111111" stroke-width="2"/>
+    <line x1="0" y1="68" x2="400" y2="68" stroke="#111111" stroke-width="2.4"/>
+    <line x1="200" y1="68" x2="200" y2="118" stroke="#111111" stroke-width="3"/>
+    <rect x="86" y="118" width="228" height="184" rx="28" fill="#7c5cff" stroke="#111111" stroke-width="2.4"/>
+    <rect x="108" y="142" width="84" height="72" rx="10" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <rect x="208" y="142" width="84" height="72" rx="10" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <rect x="86" y="232" width="228" height="32" fill="#ff5a1f" stroke="#111111" stroke-width="2"/>
+    <circle cx="132" cy="278" r="14" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <circle cx="268" cy="278" r="14" fill="#ffffff" stroke="#111111" stroke-width="2"/></g>
+    <rect x="256" y="54" width="490" height="890" fill="none" stroke="#111111" stroke-width="2.4"/></svg>

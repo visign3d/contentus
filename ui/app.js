@@ -1,7 +1,9 @@
 import { createGridModeController } from './gridMode.js?v=20261216-grid3';
+import { createCommandSystem } from './commandSystem.js?v=20261216-cmd1';
 
 const OFFLINE_STATE_KEY = 'contentus_app_offline_state_v1';
 const FILTERS_STORAGE_KEY = 'contentus_app_filters_v2';
+const LAST_USER_KEY = 'contentus_app_last_user_v1';
 const USER_AVATAR_KEY_PREFIX = 'contentus_app_user_avatar_';
 const DEFAULT_AVATAR_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="8" r="4"></circle></svg>`;
 
@@ -11,11 +13,14 @@ let pendingAvatarDataUrl = '';
 // Multi-select combinable Content Filters state
 let keepFiltersOn = true; // Master ON/OFF switch — preserves combinations when turned OFF
 let selectedDomains = new Set(); // empty = All Domains
+let excludedDomains = new Set(); // domains hidden via `hide domain <name>`
 let selectedCategories = new Set(); // empty = All Item Categories
 let selectedTypes = new Set(); // empty = All Content Types
 let searchText = '';
 let savedOnly = false;
 let sortBy = 'recommended';
+let contentCountLimit = null; // null = show all matching items; positive integer = cap visible items
+let randomOrderMap = new Map(); // contentId -> shuffled index when sortBy === 'random'
 let searchDebounceTimer = null;
 
 const $ = (s) => document.querySelector(s);
@@ -38,11 +43,13 @@ function loadPersistedFilters() {
     const p = JSON.parse(raw);
     if (typeof p.keepFiltersOn === 'boolean') keepFiltersOn = p.keepFiltersOn;
     if (Array.isArray(p.domains)) selectedDomains = new Set(p.domains.filter(Boolean));
+    if (Array.isArray(p.excludedDomains)) excludedDomains = new Set(p.excludedDomains.filter(Boolean));
     if (Array.isArray(p.categories)) selectedCategories = new Set(p.categories.filter(Boolean));
     if (Array.isArray(p.types)) selectedTypes = new Set(p.types.filter(Boolean));
     if (typeof p.search === 'string') searchText = p.search;
     if (typeof p.savedOnly === 'boolean') savedOnly = p.savedOnly;
-    if (['recommended', 'newest', 'quality', 'popular'].includes(p.sortBy)) sortBy = p.sortBy;
+    if (['recommended', 'newest', 'quality', 'popular', 'random'].includes(p.sortBy)) sortBy = p.sortBy;
+    if (Number.isInteger(p.contentCountLimit) && p.contentCountLimit >= 0) contentCountLimit = p.contentCountLimit;
   } catch {
     // ignore corrupt storage
   }
@@ -55,11 +62,13 @@ function persistFiltersLocal() {
       JSON.stringify({
         keepFiltersOn,
         domains: [...selectedDomains],
+        excludedDomains: [...excludedDomains],
         categories: [...selectedCategories],
         types: [...selectedTypes],
         search: searchText,
         savedOnly,
         sortBy,
+        contentCountLimit,
       })
     );
   } catch {
@@ -155,11 +164,11 @@ function toggleProfilePopover(forceOpen = null) {
 function toggleFiltersPopover(forceOpen = null) {
   const pop = $('#contentFiltersPopover');
   const btn = $('#btnContentFilters');
-  if (!pop || !btn) return;
+  if (!pop) return;
   const open = forceOpen !== null ? forceOpen : pop.classList.contains('hidden');
   pop.classList.toggle('hidden', !open);
-  btn.setAttribute('aria-expanded', String(open));
-  btn.classList.toggle('active', open);
+  btn?.setAttribute('aria-expanded', String(open));
+  btn?.classList.toggle('active', open);
   if (open) renderFiltersPopover();
 }
 
@@ -190,9 +199,59 @@ function openLightbox(src, caption = '') {
   $('#lightbox').classList.remove('hidden');
 }
 
+function getRememberedUser() {
+  try {
+    const raw = localStorage.getItem(LAST_USER_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    if (!p || typeof p.email !== 'string' || !p.email.trim()) return null;
+    return {
+      id: p.id || '',
+      email: p.email.trim(),
+      displayName: p.displayName || p.username || p.email.split('@')[0],
+      username: p.username || p.email.split('@')[0],
+      avatarUrl: p.avatarUrl || '',
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveRememberedUser(user) {
+  if (!user?.email) return;
+  try {
+    localStorage.setItem(
+      LAST_USER_KEY,
+      JSON.stringify({
+        id: user.id || '',
+        email: String(user.email).trim(),
+        displayName: user.displayName || user.username || '',
+        username: user.username || '',
+        avatarUrl: getSavedUserAvatar(user) || user.avatarUrl || '',
+      })
+    );
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function clearRememberedUser() {
+  try {
+    localStorage.removeItem(LAST_USER_KEY);
+  } catch {}
+}
+
 function activeUser() {
   if (state?.auth?.authenticated && state.auth.user) {
     return state.auth.user;
+  }
+  const remembered = getRememberedUser();
+  if (remembered) {
+    const matched = state?.users?.find(
+      (u) => (remembered.id && u.id === remembered.id) || (u.email && u.email.toLowerCase() === remembered.email.toLowerCase())
+    );
+    if (matched) return matched;
+    if (remembered.id) return remembered;
   }
   return state?.users?.find((u) => u.id === state.meta?.activeUserId) || state?.users?.[0] || null;
 }
@@ -209,23 +268,29 @@ function getAllCategories() {
   if (!state?.contents) return [];
   const counts = new Map();
   for (const c of state.contents) {
+    if (selectedDomains.size > 0 && !selectedDomains.has(c.domainId)) continue;
     const cat = extractCategory(c);
     if (cat) counts.set(cat, (counts.get(cat) || 0) + 1);
+  }
+  for (const sel of selectedCategories) {
+    if (!counts.has(sel)) counts.set(sel, 0);
   }
   return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
 function activeFilterCount() {
-  let count = selectedDomains.size + selectedCategories.size + selectedTypes.size;
+  let count = selectedDomains.size + excludedDomains.size + selectedCategories.size + selectedTypes.size;
   if (searchText.trim()) count++;
   if (savedOnly) count++;
   if (sortBy !== 'recommended') count++;
+  if (contentCountLimit !== null && contentCountLimit >= 0) count++;
   return count;
 }
 
 function buildFilterSummary() {
   const parts = [];
   for (const id of selectedDomains) parts.push(domainById(id)?.name || id);
+  for (const id of excludedDomains) parts.push(`-${domainById(id)?.name || id}`);
   for (const cat of selectedCategories) parts.push(cat);
   for (const t of selectedTypes) parts.push(state?.contentTypeMeta?.[t]?.label || t);
   if (savedOnly) parts.push('SAVED');
@@ -234,20 +299,24 @@ function buildFilterSummary() {
   return parts.length ? parts.join(' + ').toUpperCase() : 'CONTENTUS FILTERED';
 }
 
-function getFilteredContents({ ignorePause = false } = {}) {
+function getFilteredContents({ ignorePause = false, ignoreLimit = false } = {}) {
   if (!state?.contents) return [];
   const user = activeUser();
   const recMap = new Map((state.personalizedRecommendations || []).map((r) => [r.contentId, r]));
 
   if (!keepFiltersOn && !ignorePause) {
-    return [...state.contents].sort(
+    const allSorted = [...state.contents].sort(
       (a, b) => (recMap.get(b.id)?.matchScore ?? 0) - (recMap.get(a.id)?.matchScore ?? 0)
     );
+    return !ignoreLimit && contentCountLimit !== null && contentCountLimit >= 0
+      ? allSorted.slice(0, contentCountLimit)
+      : allSorted;
   }
 
   const q = searchText.trim().toLowerCase();
   const filtered = state.contents.filter((c) => {
     if (selectedDomains.size > 0 && !selectedDomains.has(c.domainId)) return false;
+    if (excludedDomains.size > 0 && excludedDomains.has(c.domainId)) return false;
     if (selectedCategories.size > 0 && !selectedCategories.has(extractCategory(c))) return false;
     if (selectedTypes.size > 0 && !selectedTypes.has(c.type)) return false;
     if (savedOnly && user && !(user.savedContentIds || []).includes(c.id)) return false;
@@ -258,7 +327,10 @@ function getFilteredContents({ ignorePause = false } = {}) {
     return true;
   });
 
-  if (sortBy === 'recommended') {
+  if (sortBy === 'random') {
+    if (randomOrderMap.size === 0) rebuildRandomOrder();
+    filtered.sort((a, b) => (randomOrderMap.get(a.id) ?? 999999) - (randomOrderMap.get(b.id) ?? 999999));
+  } else if (sortBy === 'recommended') {
     filtered.sort((a, b) => (recMap.get(b.id)?.matchScore ?? 0) - (recMap.get(a.id)?.matchScore ?? 0));
   } else if (sortBy === 'quality') {
     filtered.sort((a, b) => (b.qualityScore ?? 0) - (a.qualityScore ?? 0));
@@ -267,7 +339,9 @@ function getFilteredContents({ ignorePause = false } = {}) {
   } else {
     filtered.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
   }
-  return filtered;
+  return !ignoreLimit && contentCountLimit !== null && contentCountLimit >= 0
+    ? filtered.slice(0, contentCountLimit)
+    : filtered;
 }
 
 const gridController = createGridModeController({
@@ -290,6 +364,9 @@ function renderActiveChips() {
   for (const id of selectedDomains) {
     chips.push(`<button type="button" class="cf-chip" data-cf-remove="dom:${esc(id)}">${esc(domainById(id)?.name || id)} ✕</button>`);
   }
+  for (const id of excludedDomains) {
+    chips.push(`<button type="button" class="cf-chip" data-cf-remove="exdom:${esc(id)}">Hide: ${esc(domainById(id)?.name || id)} ✕</button>`);
+  }
   for (const cat of selectedCategories) {
     chips.push(`<button type="button" class="cf-chip" data-cf-remove="cat:${esc(cat)}">${esc(cat)} ✕</button>`);
   }
@@ -306,8 +383,59 @@ function renderActiveChips() {
   if (sortBy !== 'recommended') {
     chips.push(`<button type="button" class="cf-chip" data-cf-remove="sort">Sort: ${esc(sortBy)} ✕</button>`);
   }
+  if (contentCountLimit !== null && contentCountLimit >= 0) {
+    chips.push(`<button type="button" class="cf-chip" data-cf-remove="limit">Limit: ${contentCountLimit} ✕</button>`);
+  }
   wrap.classList.toggle('hidden', chips.length === 0);
   wrap.innerHTML = chips.join('');
+}
+
+function rebuildRandomOrder() {
+  const ids = (state?.contents || []).map((c) => c.id);
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = ids[i];
+    ids[i] = ids[j];
+    ids[j] = tmp;
+  }
+  randomOrderMap = new Map(ids.map((id, idx) => [id, idx]));
+}
+
+function randomizeContent() {
+  if (!state?.contents?.length) return;
+  rebuildRandomOrder();
+  sortBy = 'random';
+  keepFiltersOn = true;
+  const btn = $('#btnRandomizeContent');
+  if (btn) {
+    btn.classList.remove('shuffling');
+    void btn.offsetWidth;
+    btn.classList.add('shuffling');
+  }
+  applyFiltersToGrid();
+}
+
+function renderContentCountField() {
+  const randBtn = $('#btnRandomizeContent');
+  if (randBtn) {
+    const isRand = sortBy === 'random' && keepFiltersOn;
+    randBtn.classList.toggle('active', isRand);
+    randBtn.setAttribute('aria-pressed', String(isRand));
+  }
+  const wrap = $('#contentCountField');
+  const input = $('#contentCountInput');
+  const totalEl = $('#contentCountTotal');
+  if (!wrap || !input || !totalEl) return;
+
+  const totalMatching = state?.contents ? getFilteredContents({ ignoreLimit: true }).length : 0;
+  totalEl.textContent = `/ ${totalMatching}`;
+  input.max = String(Math.max(1, state?.contents?.length || 500));
+  input.placeholder = String(totalMatching);
+  const isLimited = contentCountLimit !== null && contentCountLimit >= 0;
+  wrap.classList.toggle('is-limited', isLimited);
+  if (document.activeElement !== input) {
+    input.value = isLimited ? String(contentCountLimit) : '';
+  }
 }
 
 function renderFiltersPopover() {
@@ -332,9 +460,10 @@ function renderFiltersPopover() {
   }
 
   renderActiveChips();
+  renderContentCountField();
   if (!state) return;
 
-  const filtered = getFilteredContents({ ignorePause: true });
+  const filtered = getFilteredContents({ ignorePause: true, ignoreLimit: true });
   const matchEl = $('#cfMatchCount');
   if (matchEl) {
     if (activeCount > 0 && !keepFiltersOn) {
@@ -414,11 +543,14 @@ function setKeepFilters(on) {
 
 function resetAllFilters() {
   selectedDomains.clear();
+  excludedDomains.clear();
   selectedCategories.clear();
   selectedTypes.clear();
   searchText = '';
   savedOnly = false;
   sortBy = 'recommended';
+  randomOrderMap.clear();
+  contentCountLimit = null;
   keepFiltersOn = true;
   applyFiltersToGrid();
   toast('Cleared all content filters');
@@ -454,6 +586,7 @@ function renderAuthBar() {
   statusDot?.classList.toggle('hidden', !user);
 
   if (user) {
+    saveRememberedUser(user);
     if (avatarBtn) avatarBtn.title = `${user.displayName} (@${user.username})`;
     renderAvatarInto($('#upAvatar'), user);
     if ($('#upName')) $('#upName').textContent = user.displayName || user.username;
@@ -461,7 +594,10 @@ function renderAuthBar() {
     const saved = getSavedUserAvatar(user);
     if ($('#upAvatarUrl')) $('#upAvatarUrl').value = /^https?:\/\//i.test(saved) ? saved : '';
   } else {
-    if (avatarBtn) avatarBtn.title = 'Sign in';
+    const prev = getRememberedUser();
+    if (avatarBtn) {
+      avatarBtn.title = prev ? `Sign in as ${prev.displayName} (${prev.email})` : 'Sign in';
+    }
     toggleProfilePopover(false);
   }
 }
@@ -551,11 +687,13 @@ $('#cfActiveChips')?.addEventListener('click', (e) => {
   if (!chip) return;
   const spec = chip.dataset.cfRemove;
   if (spec.startsWith('dom:')) selectedDomains.delete(spec.slice(4));
+  else if (spec.startsWith('exdom:')) excludedDomains.delete(spec.slice(6));
   else if (spec.startsWith('cat:')) selectedCategories.delete(spec.slice(4));
   else if (spec.startsWith('type:')) selectedTypes.delete(spec.slice(5));
   else if (spec === 'saved') savedOnly = false;
   else if (spec === 'search') searchText = '';
   else if (spec === 'sort') sortBy = 'recommended';
+  else if (spec === 'limit') contentCountLimit = null;
   applyFiltersToGrid();
 });
 
@@ -603,8 +741,11 @@ $('#cfTypePills')?.addEventListener('click', (e) => {
 
 $('#cfSortSelect')?.addEventListener('change', (e) => {
   sortBy = e.target.value;
+  if (sortBy === 'random') rebuildRandomOrder();
   applyFiltersToGrid();
 });
+
+$('#btnRandomizeContent')?.addEventListener('click', randomizeContent);
 
 $('#cfSearchInput')?.addEventListener('input', (e) => {
   searchText = e.target.value;
@@ -615,6 +756,28 @@ $('#cfSearchInput')?.addEventListener('input', (e) => {
 $('#cfSavedOnly')?.addEventListener('change', (e) => {
   savedOnly = Boolean(e.target.checked);
   applyFiltersToGrid();
+});
+
+$('#contentCountInput')?.addEventListener('input', (e) => {
+  const raw = String(e.target.value || '').trim();
+  if (!raw) {
+    contentCountLimit = null;
+  } else {
+    const n = Math.floor(Number(raw));
+    contentCountLimit = Number.isFinite(n) && n > 0 ? Math.min(n, Math.max(500, state?.contents?.length || 500)) : null;
+  }
+  applyFiltersToGrid();
+});
+
+$('#contentCountInput')?.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    contentCountLimit = null;
+    e.target.value = '';
+    e.target.blur();
+    applyFiltersToGrid();
+  } else if (e.key === 'Enter') {
+    e.target.blur();
+  }
 });
 
 $('#btnCfReset')?.addEventListener('click', resetAllFilters);
@@ -750,8 +913,36 @@ document.addEventListener('keydown', (e) => {
   } else if (!typing && !editorOpen && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'f') {
     e.preventDefault();
     toggleFiltersPopover();
+  } else if (!typing && !editorOpen && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'r') {
+    e.preventDefault();
+    randomizeContent();
   }
 });
+
+function renderRememberedUserInLogin() {
+  const box = $('#rememberedUserBox');
+  const emailInput = $('#loginForm input[name="email"]');
+  const passInput = $('#loginForm input[name="password"]');
+  const prev = getRememberedUser();
+
+  if (!box) return;
+  if (!prev) {
+    box.classList.add('hidden');
+    return;
+  }
+
+  renderAvatarInto($('#ruAvatar'), prev);
+  if ($('#ruName')) $('#ruName').textContent = prev.displayName || prev.username;
+  if ($('#ruEmail')) $('#ruEmail').textContent = prev.email;
+  box.classList.remove('hidden');
+
+  if (emailInput && !emailInput.value.trim()) {
+    emailInput.value = prev.email;
+  }
+  if (passInput && emailInput?.value.trim()) {
+    requestAnimationFrame(() => passInput.focus());
+  }
+}
 
 function openAuthModal(tab = 'login') {
   $('#authBanner').classList.add('hidden');
@@ -761,8 +952,22 @@ function openAuthModal(tab = 'login') {
   $('#tabRegister').classList.toggle('active', isReg);
   $('#loginForm').classList.toggle('hidden', isReg);
   $('#registerForm').classList.toggle('hidden', !isReg);
+  if (!isReg) renderRememberedUserInLogin();
   $('#authModal').classList.remove('hidden');
 }
+
+$('#btnForgetLastUser')?.addEventListener('click', () => {
+  clearRememberedUser();
+  $('#rememberedUserBox')?.classList.add('hidden');
+  const emailInput = $('#loginForm input[name="email"]');
+  if (emailInput) {
+    emailInput.value = '';
+    emailInput.focus();
+  }
+  renderAuthBar();
+  gridController.resetForUser();
+  gridController.render();
+});
 
 function showAuthBanner(msg, isSuccess = false) {
   const b = $('#authBanner');
@@ -782,12 +987,14 @@ $('#authModal')?.addEventListener('click', (e) => {
 
 $('#authBar')?.addEventListener('click', async (e) => {
   if (e.target.id === 'btnLogout') {
+    const prevUser = state?.auth?.authenticated ? state.auth.user : null;
+    if (prevUser) saveRememberedUser(prevUser);
     const res = await api('/api/auth/logout', {});
     state = res.state;
     gridController.resetForUser();
     gridController.setWidgetMode('view');
     render();
-    toast('Signed out');
+    toast(prevUser ? `Signed out (remembered ${prevUser.email})` : 'Signed out');
   }
 });
 
@@ -800,6 +1007,7 @@ $('#loginForm')?.addEventListener('submit', async (e) => {
     const fd = new FormData(e.target);
     const res = await api('/api/auth/login', Object.fromEntries(fd.entries()));
     state = res.state;
+    saveRememberedUser(res.user);
     e.target.reset();
     $('#authModal').classList.add('hidden');
     gridController.resetForUser();
@@ -869,6 +1077,139 @@ document.addEventListener('click', async (e) => {
 $('#btnCloseLightbox')?.addEventListener('click', () => $('#lightbox').classList.add('hidden'));
 $('#lightbox')?.addEventListener('click', (e) => {
   if (e.target.id === 'lightbox') $('#lightbox').classList.add('hidden');
+});
+
+// Command System + Floating Command Line with Auto-Suggestion (Ctrl+K or /)
+const commandSystem = createCommandSystem({
+  getState: () => state,
+  domainName: (id) => (state?.domains || []).find((d) => d.id === id)?.name || id,
+  getCategories: () => {
+    const map = new Map();
+    for (const c of state?.contents || []) {
+      const cat = c.payload?.category;
+      if (cat) map.set(cat, (map.get(cat) || 0) + 1);
+    }
+    return [...map.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+  },
+  setViewDensity: (density) => gridController.setViewDensity(density),
+  setTheme: (mode) => gridController.setTheme(mode),
+  setScaleMode: (mode) => gridController.setScaleMode(mode),
+  setWidgetMode: (mode) => {
+    if (mode === 'edit' && !state?.auth?.authenticated) return false;
+    gridController.setWidgetMode(mode);
+    return true;
+  },
+  toggleFullscreen: () => gridController.toggleFullScreenGrid(),
+  setDomainFilter: (domainId) => {
+    selectedDomains.clear();
+    if (domainId) {
+      excludedDomains.delete(domainId);
+      selectedDomains.add(domainId);
+    } else {
+      excludedDomains.clear();
+    }
+    if (contentCountLimit === 0) {
+      contentCountLimit = null;
+      if ($('#contentCountInput')) $('#contentCountInput').value = '';
+    }
+    keepFiltersOn = true;
+    applyFiltersToGrid();
+  },
+  hideDomain: (domainId) => {
+    if (!domainId) return;
+    selectedDomains.delete(domainId);
+    excludedDomains.add(domainId);
+    keepFiltersOn = true;
+    applyFiltersToGrid();
+  },
+  showAll: () => {
+    selectedDomains.clear();
+    excludedDomains.clear();
+    selectedCategories.clear();
+    selectedTypes.clear();
+    searchText = '';
+    savedOnly = false;
+    contentCountLimit = null;
+    if ($('#cfSearchInput')) $('#cfSearchInput').value = '';
+    if ($('#contentCountInput')) $('#contentCountInput').value = '';
+    keepFiltersOn = true;
+    applyFiltersToGrid();
+  },
+  showNone: () => {
+    contentCountLimit = 0;
+    if ($('#contentCountInput')) $('#contentCountInput').value = '0';
+    keepFiltersOn = true;
+    applyFiltersToGrid();
+  },
+  setCategoryFilter: (catName) => {
+    selectedCategories.clear();
+    if (catName) selectedCategories.add(catName);
+    keepFiltersOn = true;
+    applyFiltersToGrid();
+  },
+  setSearchQuery: (q) => {
+    searchText = q;
+    if ($('#cfSearchInput')) $('#cfSearchInput').value = q;
+    if (q) keepFiltersOn = true;
+    applyFiltersToGrid();
+  },
+  setContentCount: (limit) => {
+    contentCountLimit = limit;
+    if ($('#contentCountInput')) $('#contentCountInput').value = limit !== null && limit >= 0 ? String(limit) : '';
+    if (limit !== null && limit >= 0) keepFiltersOn = true;
+    applyFiltersToGrid();
+  },
+  setSortOrder: (order) => {
+    sortBy = order;
+    if (order === 'random') {
+      randomizeContent();
+      return;
+    }
+    if ($('#cfSortSelect')) $('#cfSortSelect').value = order;
+    keepFiltersOn = true;
+    applyFiltersToGrid();
+  },
+  randomizeContent: () => randomizeContent(),
+  resetFilters: () => {
+    selectedDomains.clear();
+    excludedDomains.clear();
+    selectedCategories.clear();
+    selectedTypes.clear();
+    searchText = '';
+    savedOnly = false;
+    sortBy = 'recommended';
+    contentCountLimit = null;
+    if ($('#cfSearchInput')) $('#cfSearchInput').value = '';
+    if ($('#cfSortSelect')) $('#cfSortSelect').value = 'recommended';
+    if ($('#contentCountInput')) $('#contentCountInput').value = '';
+    applyFiltersToGrid();
+  },
+  setKeepFiltersOn: (val) => setKeepFilters(Boolean(val)),
+  openFiltersPopover: () => toggleFiltersPopover(true),
+  setSavedOnly: (mode) => {
+    savedOnly = mode === 'toggle' ? !savedOnly : mode === 'on';
+    if ($('#cfSavedOnly')) $('#cfSavedOnly').checked = savedOnly;
+    if (savedOnly) keepFiltersOn = true;
+    applyFiltersToGrid();
+    return savedOnly;
+  },
+  openItemInfo: (contentId) => gridController.openContentById(contentId),
+  openCityMap: (c) => {
+    const p = c.payload || {};
+    const lat = Number(p.lat);
+    const lon = Number(p.lon);
+    gridController.openInAppMap({
+      title: c.title,
+      country: [p.country, p.region].filter(Boolean).join(' · '),
+      coordsText: Number.isFinite(lat) && Number.isFinite(lon) ? `${lat.toFixed(4)}, ${lon.toFixed(4)}` : '',
+      lat,
+      lon,
+      zoom: 'city',
+    });
+  },
+  refreshFromSupabase: () => refreshFromSupabase(),
+  openLogin: () => openAuthModal('login'),
+  toast,
 });
 
 registerServiceWorker();

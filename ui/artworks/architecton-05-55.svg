@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_a55" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.72"/>
+    </pattern>
+    <pattern id="dotsLg_a55" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.2" fill="#111111" opacity="0.62"/>
+    </pattern>
+    <pattern id="checker_a55" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#111111"/>
+      <rect x="16" y="16" width="16" height="16" fill="#111111"/>
+      <rect x="16" width="16" height="16" fill="#ffffff"/>
+      <rect y="16" width="16" height="16" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_a55" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <polygon points="24,52 29,48 31,55" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+      <circle cx="80" cy="80" r="1.4" fill="#111111"/>
+      <circle cx="38" cy="36" r="1.2" fill="#111111"/>
+    </pattern>
+    <pattern id="panel_a55" width="16" height="16" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#111111" stroke-width="1.2" opacity="0.35"/>
+    </pattern>
+    <pattern id="diag_a55" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="4"/>
+    </pattern>
+    <pattern id="grid_a55" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#fff3f5"/>
+    <rect x="34" y="34" width="732" height="156" rx="44" fill="#141414" stroke="#111111" stroke-width="2.2"/>
+    <text x="72" y="106" font-family="sans-serif" font-size="44" font-weight="900" fill="#111111">ARCHITECTON-05</text>
+    <text x="72" y="152" font-family="monospace" font-size="16" font-weight="800" fill="#111111">A-H-05 // ARCHITECTON &amp; HOLOGRAM</text>
+    <polygon points="692.0,66.0 696.3,98.7 719.0,74.8 703.3,103.8 735.7,97.8 706.0,112.0 735.7,126.2 703.3,120.2 719.0,149.2 696.3,125.3 692.0,158.0 687.7,125.3 665.0,149.2 680.7,120.2 648.3,126.2 678.0,112.0 648.3,97.8 680.7,103.8 665.0,74.8 687.7,98.7" fill="#f97057" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <clipPath id="pclip_a55"><rect x="34" y="216" width="732" height="534" rx="48"/></clipPath>
+    <g clip-path="url(#pclip_a55)">
+      <g transform="translate(34 216) scale(1.83 1.335)">
+    <rect width="400" height="260" fill="#f4a9bc"/>
+    <rect width="400" height="260" fill="url(#panel_a55)"/>
+    <rect x="260" y="0" width="140" height="150" fill="#ffd166" stroke="#111111" stroke-width="2"/>
+    <rect x="295" y="45" width="46" height="105" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+    <rect x="345" y="72" width="44" height="78" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+    <rect y="260" width="400" height="140" fill="#141414" stroke="#111111" stroke-width="2"/>
+    <rect x="132" y="54" width="228" height="170" rx="16" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+    <rect x="144" y="66" width="154" height="146" rx="8" fill="#f97057" stroke="#111111" stroke-width="1.6"/>
+    <rect x="144" y="128" width="76" height="84" fill="url(#checker_a55)" stroke="#111111" stroke-width="1.4"/>
+    <rect x="220" y="66" width="78" height="146" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+    <rect x="308" y="74" width="38" height="26" rx="4" fill="#141414" stroke="#111111" stroke-width="1.4"/>
+    <rect x="308" y="112" width="38" height="26" rx="4" fill="#141414" stroke="#111111" stroke-width="1.4"/>
+    <rect x="226" y="224" width="40" height="36" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+    <ellipse cx="246" cy="264" rx="52" ry="12" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+    <rect x="146" y="294" width="196" height="58" rx="8" fill="#f97057" stroke="#111111" stroke-width="1.8"/>
+    <rect x="192" y="334" width="84" height="10" rx="3" fill="#ffd166" stroke="#111111" stroke-width="1.2"/>
+    <path d="M 48 272 C 42 214 58 178 80 178 C 102 178 118 214 112 272 Z" fill="#ffd166" stroke="#111111" stroke-width="1.8"/>
+    <path d="M 48 272 C 42 214 58 178 80 178 C 102 178 118 214 112 272 Z" fill="url(#dots_a55)"/>
+    <path d="M 80 178 L 80 120" stroke="#f4a9bc" stroke-width="4"/>
+    <polygon points="80.0,60.0 87.5,81.3 107.0,69.8 99.1,91.0 121.4,94.7 101.7,105.8 116.4,123.0 94.1,118.9 94.4,141.5 80.0,124.0 65.6,141.5 65.9,118.9 43.6,123.0 58.3,105.8 38.6,94.7 60.9,91.0 53.0,69.8 72.5,81.3" fill="#f97057" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/></g>
+    </g>
+    <rect x="34" y="216" width="732" height="534" rx="48" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <rect x="34" y="776" width="732" height="190" rx="44" fill="#f4a9bc" stroke="#111111" stroke-width="2.2"/>
+    <rect x="68" y="808" width="664" height="34" rx="17" fill="#fff3f5" stroke="#111111" stroke-width="1.5"/><rect x="74.0" y="809.5" width="74.8" height="31" rx="15.5" fill="#f97057" stroke="#111111" stroke-width="1.3"/><rect x="168.1" y="809.5" width="61.5" height="31" rx="15.5" fill="#f4a9bc" stroke="#111111" stroke-width="1.3"/><rect x="168.1" y="809.5" width="61.5" height="31" rx="15.5" fill="url(#speckle_a55)" opacity="0.5"/><rect x="255.0" y="809.5" width="143.7" height="31" rx="15.5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/><rect x="431.7" y="809.5" width="69.4" height="31" rx="15.5" fill="#ffd166" stroke="#111111" stroke-width="1.3"/><rect x="509.5" y="809.5" width="79.5" height="31" rx="15.5" fill="#ffd166" stroke="#111111" stroke-width="1.3"/>
+    <text x="72" y="892" font-family="sans-serif" font-size="24" font-weight="900" fill="#ffffff">Holographic interference in flat ink.</text>
+    <text x="72" y="932" font-family="monospace" font-size="14" fill="#141414">SAMAVERSE // HOLOGRAPHIC LATTICE</text></svg>

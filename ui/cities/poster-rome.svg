@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c3" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c3" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c3" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c3" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c3" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#ffffff"/>
+    <g transform="translate(28 28) scale(1.86 1.52)">
+    <rect width="400" height="400" fill="#dff3e4"/>
+    <rect width="400" height="400" fill="url(#grid_c3)"/>
+    <rect x="44" y="168" width="84" height="232" fill="#ffd23f" stroke="#111111" stroke-width="2"/>
+    <rect x="272" y="138" width="86" height="262" fill="#155e43" stroke="#111111" stroke-width="2"/>
+    <rect x="134" y="112" width="132" height="288" fill="#ff5a1f" stroke="#111111" stroke-width="2.2"/>
+    <rect x="160" y="72" width="80" height="40" fill="#7c5cff" stroke="#111111" stroke-width="2"/>
+    <polygon points="184,72 200,22 216,72" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <rect x="154" y="138" width="92" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="154" y="182" width="92" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="154" y="226" width="92" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="154" y="270" width="92" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="154" y="314" width="92" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/></g>
+    <rect x="28" y="28" width="744" height="608" fill="none" stroke="#111111" stroke-width="2.4"/>
+    <rect x="0" y="656" width="320" height="62" fill="#ff5a1f" stroke="#111111" stroke-width="1.8"/>
+    <rect x="320" y="656" width="180" height="62" fill="#7c5cff" stroke="#111111" stroke-width="1.8"/>
+    <rect x="500" y="656" width="300" height="62" fill="#155e43" stroke="#111111" stroke-width="1.8"/>
+    <text x="20" y="696" font-family="sans-serif" font-size="26" font-weight="900" fill="#ffffff">ROME</text>
+    <text x="410" y="696" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#111111">CTY-03</text>
+    <text x="780" y="696" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="900" fill="#ffffff">ITALY</text>
+    <rect x="0" y="718" width="240" height="96" fill="#dff3e4" stroke="#111111" stroke-width="1.8"/>
+    <rect x="0" y="718" width="240" height="96" fill="url(#speckle_c3)"/>
+    <rect x="240" y="718" width="320" height="96" fill="#fafdf9" stroke="#111111" stroke-width="1.8"/>
+    <text x="400" y="774" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#111111">41.8933° N, 12.4828° E</text>
+    <rect x="560" y="718" width="240" height="96" fill="url(#checker_c3)" stroke="#111111" stroke-width="1.8"/>
+    <rect x="0" y="814" width="800" height="122" fill="#ff85b3" stroke="#111111" stroke-width="2"/>
+    <text x="400" y="890" text-anchor="middle" font-family="sans-serif" font-size="54" font-weight="900" fill="#111111">ROME</text>
+    <rect x="0" y="936" width="800" height="64" fill="#111111"/>
+    <text x="400" y="976" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#7c5cff" letter-spacing="2">EUROPE ✳ ITALY ✳ ATLAS</text></svg>

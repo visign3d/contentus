@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c78" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c78" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c78" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c78" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c78" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#fafdf9"/>
+    <rect width="800" height="1000" fill="url(#grid_c78)"/>
+    <g stroke="#111111" stroke-width="1.8" stroke-linecap="round"><line x1="50" y1="64" x2="78" y2="64"/><line x1="64" y1="50" x2="64" y2="78"/></g><g stroke="#111111" stroke-width="1.8" stroke-linecap="round"><line x1="722" y1="64" x2="750" y2="64"/><line x1="736" y1="50" x2="736" y2="78"/></g>
+    <text x="400" y="78" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#111111" letter-spacing="4">SOUTH AMERICA // CTY-78</text>
+    <clipPath id="oc_c78"><circle cx="400" cy="458" r="306"/></clipPath>
+    <g clip-path="url(#oc_c78)"><g transform="translate(94 152) scale(1.53)">
+    <rect width="400" height="400" fill="#ff85b3"/>
+    <rect x="64" y="96" width="272" height="252" fill="#fafdf9" stroke="#111111" stroke-width="2.4"/>
+    <rect x="52" y="76" width="296" height="32" fill="#7c5cff" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 138 348 V 214 A 62 62 0 0 1 262 214 V 348 Z" fill="#ff5a1f" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="200" cy="148" r="24" fill="#155e43" stroke="#111111" stroke-width="2"/>
+    <rect y="348" width="400" height="52" fill="#155e43" stroke="#111111" stroke-width="2"/></g></g>
+    <circle cx="400" cy="458" r="306" fill="none" stroke="#111111" stroke-width="3"/>
+    <circle cx="400" cy="458" r="326" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="10 8"/>
+    <rect x="64" y="854" width="672" height="102" rx="22" fill="#ff5a1f" stroke="#111111" stroke-width="2.2"/>
+    <text x="400" y="904" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="900" fill="#ffffff">SALVADOR</text>
+    <text x="400" y="938" text-anchor="middle" font-family="monospace" font-size="15" fill="#ffffff">BRAZIL · 12.9747° S, 38.4767° W</text></svg>

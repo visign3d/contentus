@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c41" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c41" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c41" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c41" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c41" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#d9eefc"/>
+    <rect x="30" y="30" width="740" height="940" fill="#f7fbff" stroke="#111111" stroke-width="2"/>
+    <rect x="30" y="30" width="164" height="940" fill="#d9eefc" stroke="#111111" stroke-width="2"/>
+    <rect x="52" y="58" width="120" height="14" fill="#111111"/>
+    <rect x="116" y="138" width="108" height="44" fill="#f7fbff" stroke="#111111" stroke-width="2"/>
+    <text x="170" y="166" text-anchor="middle" font-family="monospace" font-size="16" font-weight="900" fill="#111111">CTY-41</text>
+    <text x="78" y="604" transform="rotate(-90 78 604)" font-family="sans-serif" font-size="22" font-weight="900" fill="#111111">ISRAEL</text>
+    <rect x="52" y="818" width="118" height="122" fill="#111111"/>
+    <circle cx="111" cy="879" r="38" fill="#ffcf33"/>
+    <g transform="translate(194 30) scale(1.44 1.24)">
+    <rect width="400" height="400" fill="#a855f7"/>
+    <circle cx="96" cy="86" r="46" fill="#ffcf33" stroke="#111111" stroke-width="2"/>
+    <polygon points="0,294 128,128 242,216 328,118 400,294" fill="#0f5c2e" stroke="#111111" stroke-width="2.2"/>
+    <rect y="294" width="400" height="106" fill="#ff7eb6" stroke="#111111" stroke-width="2"/>
+    <line x1="128" y1="128" x2="328" y2="118" stroke="#111111" stroke-width="2.4"/>
+    <rect x="208" y="130" width="44" height="32" rx="8" fill="#ff5226" stroke="#111111" stroke-width="2"/>
+    <line x1="230" y1="122" x2="230" y2="130" stroke="#111111" stroke-width="2.4"/></g>
+    <rect x="194" y="30" width="576" height="496" fill="none" stroke="#111111" stroke-width="2"/>
+    <rect x="194" y="526" width="576" height="124" fill="#ffcf33" stroke="#111111" stroke-width="2"/>
+    <text x="220" y="604" font-family="sans-serif" font-size="48" font-weight="900" fill="#111111">JERUSALEM</text>
+    <rect x="194" y="650" width="364" height="196" fill="#ff7eb6" stroke="#111111" stroke-width="2"/>
+    <rect x="194" y="650" width="364" height="196" fill="url(#speckle_c41)"/>
+    <text x="220" y="758" font-family="monospace" font-size="18" font-weight="900" fill="#111111">31.7789° N, 35.2256° E</text>
+    <rect x="558" y="650" width="212" height="196" fill="#111111"/>
+    <text x="664" y="762" text-anchor="middle" font-family="Georgia,serif" font-size="78" font-style="italic" fill="#f7fbff">J</text>
+    <rect x="194" y="846" width="576" height="124" fill="#f7fbff" stroke="#111111" stroke-width="2"/>
+    <text x="220" y="902" font-family="monospace" font-size="17" font-weight="900" fill="#111111">ASIA · ISRAEL</text>
+    <text x="220" y="940" font-family="monospace" font-size="14" fill="#ff5226">WIKIPEDIA // OPENSTREETMAP</text></svg>

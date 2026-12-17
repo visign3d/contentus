@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c83" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c83" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c83" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c83" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c83" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#ffffff"/>
+    <g transform="translate(28 28) scale(1.86 1.52)">
+    <rect width="400" height="400" fill="#ffffff"/>
+    <rect width="400" height="290" fill="url(#dots_c83)" opacity="0.35"/>
+    <rect y="290" width="400" height="110" fill="#ff4747" stroke="#111111" stroke-width="2"/>
+    <rect x="242" y="76" width="96" height="214" fill="#50b5ff" stroke="#111111" stroke-width="2.2"/>
+    <polygon points="236,76 290,18 344,76" fill="#ffd230" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="290" cy="144" r="34" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <line x1="290" y1="144" x2="290" y2="120" stroke="#111111" stroke-width="3.5"/>
+    <line x1="290" y1="144" x2="312" y2="144" stroke="#ff84c8" stroke-width="3.5"/>
+    <path d="M 0 290 A 118 92 0 0 1 236 290" fill="none" stroke="#ff84c8" stroke-width="14"/>
+    <path d="M 0 290 A 118 92 0 0 1 236 290" fill="none" stroke="#111111" stroke-width="2"/>
+    <line x1="0" y1="264" x2="242" y2="264" stroke="#111111" stroke-width="6"/></g>
+    <rect x="28" y="28" width="744" height="608" fill="none" stroke="#111111" stroke-width="2.4"/>
+    <rect x="0" y="656" width="320" height="62" fill="#ff84c8" stroke="#111111" stroke-width="1.8"/>
+    <rect x="320" y="656" width="180" height="62" fill="#50b5ff" stroke="#111111" stroke-width="1.8"/>
+    <rect x="500" y="656" width="300" height="62" fill="#ffd230" stroke="#111111" stroke-width="1.8"/>
+    <text x="20" y="696" font-family="sans-serif" font-size="26" font-weight="900" fill="#ffffff">NAIROBI</text>
+    <text x="410" y="696" text-anchor="middle" font-family="monospace" font-size="20" font-weight="900" fill="#111111">CTY-83</text>
+    <text x="780" y="696" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="900" fill="#ffffff">KENYA</text>
+    <rect x="0" y="718" width="240" height="96" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+    <rect x="0" y="718" width="240" height="96" fill="url(#speckle_c83)"/>
+    <rect x="240" y="718" width="320" height="96" fill="#141414" stroke="#111111" stroke-width="1.8"/>
+    <text x="400" y="774" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#111111">1.2864° S, 36.8172° E</text>
+    <rect x="560" y="718" width="240" height="96" fill="url(#checker_c83)" stroke="#111111" stroke-width="1.8"/>
+    <rect x="0" y="814" width="800" height="122" fill="#f3f1ed" stroke="#111111" stroke-width="2"/>
+    <text x="400" y="890" text-anchor="middle" font-family="sans-serif" font-size="54" font-weight="900" fill="#111111">NAIROBI</text>
+    <rect x="0" y="936" width="800" height="64" fill="#111111"/>
+    <text x="400" y="976" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#50b5ff" letter-spacing="2">AFRICA ✳ KENYA ✳ ATLAS</text></svg>

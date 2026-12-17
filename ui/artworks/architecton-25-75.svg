@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_a75" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.72"/>
+    </pattern>
+    <pattern id="dotsLg_a75" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.2" fill="#111111" opacity="0.62"/>
+    </pattern>
+    <pattern id="checker_a75" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#111111"/>
+      <rect x="16" y="16" width="16" height="16" fill="#111111"/>
+      <rect x="16" width="16" height="16" fill="#ffffff"/>
+      <rect y="16" width="16" height="16" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_a75" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <polygon points="24,52 29,48 31,55" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+      <circle cx="80" cy="80" r="1.4" fill="#111111"/>
+      <circle cx="38" cy="36" r="1.2" fill="#111111"/>
+    </pattern>
+    <pattern id="panel_a75" width="16" height="16" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#111111" stroke-width="1.2" opacity="0.35"/>
+    </pattern>
+    <pattern id="diag_a75" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="4"/>
+    </pattern>
+    <pattern id="grid_a75" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#fdf7e7"/>
+    <rect x="34" y="34" width="732" height="156" rx="44" fill="#14532d" stroke="#111111" stroke-width="2.2"/>
+    <text x="72" y="106" font-family="sans-serif" font-size="44" font-weight="900" fill="#111111">ARCHITECTON-25</text>
+    <text x="72" y="152" font-family="monospace" font-size="16" font-weight="800" fill="#111111">A-H-25 // ARCHITECTON &amp; HOLOGRAM</text>
+    <polygon points="692.0,66.0 696.3,98.7 719.0,74.8 703.3,103.8 735.7,97.8 706.0,112.0 735.7,126.2 703.3,120.2 719.0,149.2 696.3,125.3 692.0,158.0 687.7,125.3 665.0,149.2 680.7,120.2 648.3,126.2 678.0,112.0 648.3,97.8 680.7,103.8 665.0,74.8 687.7,98.7" fill="#1d4ed8" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <clipPath id="pclip_a75"><rect x="34" y="216" width="732" height="534" rx="48"/></clipPath>
+    <g clip-path="url(#pclip_a75)">
+      <g transform="translate(34 216) scale(1.83 1.335)">
+    <rect width="400" height="400" fill="#1d4ed8"/>
+    <path d="M 38 24 H 176 V 376 H 38 V 330 H 126 V 70 H 38 Z" fill="#111111"/>
+    <path d="M 218 24 H 362 V 82 H 268 V 318 H 362 V 376 H 218 Z" fill="#111111"/>
+    <rect x="58" y="42" width="46" height="270" fill="none" stroke="#111111" stroke-width="1.6"/>
+    <rect x="292" y="96" width="48" height="206" fill="none" stroke="#111111" stroke-width="1.6"/>
+    <ellipse cx="268" cy="148" rx="88" ry="52" transform="rotate(-24 268 148)" fill="#1d4ed8" stroke="#111111" stroke-width="2"/>
+    <path d="M 208 164 Q 256 122 308 106 Q 272 152 244 218 Q 254 156 208 164 Z" fill="#111111"/></g>
+    </g>
+    <rect x="34" y="216" width="732" height="534" rx="48" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <rect x="34" y="776" width="732" height="190" rx="44" fill="#e11d48" stroke="#111111" stroke-width="2.2"/>
+    <rect x="68" y="808" width="664" height="34" rx="17" fill="#fdf7e7" stroke="#111111" stroke-width="1.5"/><rect x="74.0" y="809.5" width="137.2" height="31" rx="15.5" fill="#e11d48" stroke="#111111" stroke-width="1.3"/><rect x="238.9" y="809.5" width="32.0" height="31" rx="15.5" fill="#c084fc" stroke="#111111" stroke-width="1.3"/><rect x="238.9" y="809.5" width="32.0" height="31" rx="15.5" fill="url(#speckle_a75)" opacity="0.5"/><rect x="301.8" y="809.5" width="127.8" height="31" rx="15.5" fill="#e11d48" stroke="#111111" stroke-width="1.3"/><rect x="449.0" y="809.5" width="129.1" height="31" rx="15.5" fill="#1d4ed8" stroke="#111111" stroke-width="1.3"/><rect x="600.0" y="809.5" width="126.0" height="31" rx="15.5" fill="#e11d48" stroke="#111111" stroke-width="1.3"/>
+    <text x="72" y="892" font-family="sans-serif" font-size="24" font-weight="900" fill="#ffffff">Holographic interference in flat ink.</text>
+    <text x="72" y="932" font-family="monospace" font-size="14" fill="#14532d">SAMAVERSE // HOLOGRAPHIC LATTICE</text></svg>

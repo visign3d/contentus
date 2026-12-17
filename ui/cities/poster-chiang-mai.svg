@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c44" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c44" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c44" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c44" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c44" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#ede4d5"/>
+    <polygon points="84.0,38.0 87.8,62.8 108.0,48.0 93.2,68.2 118.0,72.0 93.2,75.8 108.0,96.0 87.8,81.2 84.0,106.0 80.2,81.2 60.0,96.0 74.8,75.8 50.0,72.0 74.8,68.2 60.0,48.0 80.2,62.8" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <g stroke="#111111" stroke-width="1.8" stroke-linecap="round"><line x1="700" y1="74" x2="728" y2="74"/><line x1="714" y1="60" x2="714" y2="88"/></g>
+    <clipPath id="cc_c44"><circle cx="256" cy="242" r="186"/></clipPath>
+    <g clip-path="url(#cc_c44)"><g transform="translate(70 56) scale(0.93)">
+    <rect width="400" height="400" fill="#f472b6"/>
+    <circle cx="298" cy="96" r="52" fill="#f59e0b" stroke="#111111" stroke-width="2"/>
+    <rect x="44" y="148" width="228" height="252" rx="22" fill="#faf6ee" stroke="#111111" stroke-width="2.2"/>
+    <rect x="44" y="198" width="228" height="22" fill="#e0243d" stroke="#111111" stroke-width="1.8"/>
+    <rect x="44" y="248" width="228" height="22" fill="#10b981" stroke="#111111" stroke-width="1.8"/>
+    <path d="M 304 400 Q 290 286 322 192" fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 322 192 Q 256 154 222 198 Q 272 192 322 192 Z" fill="#1e3a8a" stroke="#111111" stroke-width="1.8"/>
+    <path d="M 322 192 Q 368 134 396 178 Q 358 188 322 192 Z" fill="#1e3a8a" stroke="#111111" stroke-width="1.8"/></g></g>
+    <circle cx="256" cy="242" r="186" fill="none" stroke="#111111" stroke-width="2.4"/>
+    <text x="748" y="218" text-anchor="end" font-family="sans-serif" font-size="38" font-weight="900" fill="none" stroke="#111111" stroke-width="1.6">ASIA</text>
+    <text x="748" y="274" text-anchor="end" font-family="sans-serif" font-size="32" font-weight="900" fill="#111111">CTY-44</text>
+    <rect x="58" y="466" width="684" height="350" rx="64" fill="#faf6ee" stroke="#111111" stroke-width="2.2"/>
+    <rect x="82" y="490" width="636" height="168" rx="42" fill="#f59e0b" stroke="#111111" stroke-width="2"/>
+    <text x="400" y="592" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="900" fill="#111111">CHIANG MAI</text>
+    <rect x="84" y="682" width="632" height="48" rx="24" fill="#faf6ee" stroke="#111111" stroke-width="1.5"/><rect x="90.0" y="683.5" width="61.7" height="45" rx="22.5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/><rect x="185.2" y="683.5" width="89.6" height="45" rx="22.5" fill="#10b981" stroke="#111111" stroke-width="1.3"/><rect x="292.1" y="683.5" width="33.7" height="45" rx="22.5" fill="#e0243d" stroke="#111111" stroke-width="1.3"/><rect x="354.0" y="683.5" width="76.7" height="45" rx="22.5" fill="#e0243d" stroke="#111111" stroke-width="1.3"/>
+    <rect x="84" y="742" width="632" height="48" rx="24" fill="#faf6ee" stroke="#111111" stroke-width="1.5"/><rect x="90.0" y="743.5" width="55.4" height="45" rx="22.5" fill="#e0243d" stroke="#111111" stroke-width="1.3"/><rect x="165.0" y="743.5" width="38.3" height="45" rx="22.5" fill="#f472b6" stroke="#111111" stroke-width="1.3"/><rect x="215.1" y="743.5" width="162.7" height="45" rx="22.5" fill="#f59e0b" stroke="#111111" stroke-width="1.3"/><rect x="401.1" y="743.5" width="69.1" height="45" rx="22.5" fill="#10b981" stroke="#111111" stroke-width="1.3"/>
+    <text x="64" y="886" font-family="sans-serif" font-size="28" font-weight="900" fill="#111111">CHIANG MAI, THAILAND</text>
+    <text x="64" y="928" font-family="monospace" font-size="18" font-weight="700" fill="#111111" opacity="0.8">18.7953° N, 98.9986° E // ASIA</text></svg>

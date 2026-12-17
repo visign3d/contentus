@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c28" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c28" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c28" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c28" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c28" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#dff3e4"/>
+    <rect x="32" y="32" width="736" height="936" fill="#fafdf9" stroke="#111111" stroke-width="1.8"/>
+    <rect x="24" y="24" width="16" height="16" fill="#111111"/><rect x="760" y="24" width="16" height="16" fill="#111111"/>
+    <rect x="24" y="960" width="16" height="16" fill="#111111"/><rect x="760" y="960" width="16" height="16" fill="#111111"/>
+    <g transform="translate(56 56) scale(1.18 1.24)">
+    <rect width="400" height="400" fill="#dff3e4"/>
+    <rect width="400" height="290" fill="url(#dots_c28)" opacity="0.35"/>
+    <rect y="290" width="400" height="110" fill="#ffd23f" stroke="#111111" stroke-width="2"/>
+    <rect x="242" y="76" width="96" height="214" fill="#7c5cff" stroke="#111111" stroke-width="2.2"/>
+    <polygon points="236,76 290,18 344,76" fill="#155e43" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="290" cy="144" r="34" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <line x1="290" y1="144" x2="290" y2="120" stroke="#111111" stroke-width="3.5"/>
+    <line x1="290" y1="144" x2="312" y2="144" stroke="#ff5a1f" stroke-width="3.5"/>
+    <path d="M 0 290 A 118 92 0 0 1 236 290" fill="none" stroke="#ff5a1f" stroke-width="14"/>
+    <path d="M 0 290 A 118 92 0 0 1 236 290" fill="none" stroke="#111111" stroke-width="2"/>
+    <line x1="0" y1="264" x2="242" y2="264" stroke="#111111" stroke-width="6"/></g>
+    <rect x="56" y="56" width="472" height="496" fill="none" stroke="#111111" stroke-width="2"/>
+    <rect x="548" y="56" width="196" height="226" fill="#111111"/>
+    <circle cx="646" cy="169" r="64" fill="#ff5a1f"/>
+    <rect x="548" y="302" width="196" height="250" fill="#155e43" stroke="#111111" stroke-width="2"/>
+    <text x="646" y="438" text-anchor="middle" font-family="monospace" font-size="28" font-weight="900" fill="#ffffff">CTY-28</text>
+    <rect x="56" y="582" width="688" height="94" fill="#7c5cff" stroke="#111111" stroke-width="2"/>
+    <text x="84" y="646" font-family="sans-serif" font-size="46" font-weight="900" fill="#111111">SEOUL</text>
+    <rect x="56" y="698" width="334" height="242" fill="#ff85b3" stroke="#111111" stroke-width="2"/>
+    <text x="80" y="766" font-family="sans-serif" font-size="26" font-weight="900" fill="#111111">SOUTH KOREA</text>
+    <text x="80" y="814" font-family="monospace" font-size="16" font-weight="800" fill="#111111">ASIA</text>
+    <text x="80" y="896" font-family="monospace" font-size="15" fill="#111111">37.5600° N, 126.9900° E</text>
+    <rect x="410" y="698" width="334" height="242" fill="url(#diag_c28)" stroke="#111111" stroke-width="2"/></svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c94" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c94" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c94" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c94" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c94" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#ede4d5"/>
+    <rect width="800" height="1000" fill="url(#dots_c94)" opacity="0.5"/>
+    <clipPath id="ac_c94"><path d="M 96 812 V 348 A 304 304 0 0 1 704 348 V 812 Z"/></clipPath>
+    <g clip-path="url(#ac_c94)"><g transform="translate(96 44) scale(1.52 1.92)">
+    <rect width="400" height="400" fill="#1e3a8a"/>
+    <rect y="308" width="400" height="92" fill="#faf6ee" stroke="#111111" stroke-width="2"/>
+    <rect x="58" y="88" width="24" height="220" fill="#faf6ee" stroke="#111111" stroke-width="2"/>
+    <polygon points="54,88 70,42 86,88" fill="#f59e0b" stroke="#111111" stroke-width="2"/>
+    <rect x="318" y="88" width="24" height="220" fill="#faf6ee" stroke="#111111" stroke-width="2"/>
+    <polygon points="314,88 330,42 346,88" fill="#f59e0b" stroke="#111111" stroke-width="2"/>
+    <path d="M 102 220 A 98 98 0 0 1 298 220 Z" fill="#e0243d" stroke="#111111" stroke-width="2.4"/>
+    <rect x="96" y="220" width="208" height="88" fill="#10b981" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 168 308 V 252 A 32 32 0 0 1 232 252 V 308 Z" fill="#111111"/></g></g>
+    <path d="M 96 812 V 348 A 304 304 0 0 1 704 348 V 812 Z" fill="none" stroke="#111111" stroke-width="3"/>
+    <rect x="48" y="850" width="704" height="108" rx="54" fill="#111111"/>
+    <text x="400" y="902" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="900" fill="#ffffff">QUEENSTOWN ✳ NEW ZEALAND</text>
+    <text x="400" y="938" text-anchor="middle" font-family="monospace" font-size="15" fill="#f59e0b">45.0311° S, 168.6625° E · OCEANIA</text></svg>

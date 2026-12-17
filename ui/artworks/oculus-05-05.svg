@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_a5" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.72"/>
+    </pattern>
+    <pattern id="dotsLg_a5" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.2" fill="#111111" opacity="0.62"/>
+    </pattern>
+    <pattern id="checker_a5" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#111111"/>
+      <rect x="16" y="16" width="16" height="16" fill="#111111"/>
+      <rect x="16" width="16" height="16" fill="#ffffff"/>
+      <rect y="16" width="16" height="16" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_a5" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <polygon points="24,52 29,48 31,55" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+      <circle cx="80" cy="80" r="1.4" fill="#111111"/>
+      <circle cx="38" cy="36" r="1.2" fill="#111111"/>
+    </pattern>
+    <pattern id="panel_a5" width="16" height="16" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#111111" stroke-width="1.2" opacity="0.35"/>
+    </pattern>
+    <pattern id="diag_a5" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="4"/>
+    </pattern>
+    <pattern id="grid_a5" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#ffffff"/>
+    <rect x="18" y="18" width="582" height="32" fill="#ffca28" stroke="#111111" stroke-width="1.8"/>
+    <rect x="518" y="18" width="82" height="32" fill="#ff4d29" stroke="#111111" stroke-width="1.8"/>
+    <rect x="18" y="50" width="582" height="38" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+    <text x="64" y="76" font-family="sans-serif" font-size="22" font-weight="900" fill="none" stroke="#111111" stroke-width="1.3">oculus-05 // O-P-05</text>
+    <g transform="translate(18 88) scale(1.455 1.48)">
+    <rect width="400" height="400" fill="#fcfaff"/>
+    <rect y="0" width="400" height="110" fill="#ff88d1" stroke="#111111" stroke-width="1.8"/>
+    <rect y="110" width="400" height="32" fill="#ff4d29" stroke="#111111" stroke-width="1.6"/>
+    <path d="M 46 398 A 154 154 0 0 1 354 398" fill="#124e35" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 86 398 A 114 114 0 0 1 314 398" fill="#ff4d29" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 126 398 A 74 74 0 0 1 274 398" fill="#ffca28" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 164 398 A 36 36 0 0 1 236 398" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="200" cy="196" r="24" fill="#3b82f6" stroke="#111111" stroke-width="2"/></g>
+    <rect x="18" y="88" width="582" height="592" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <rect x="616" y="18" width="166" height="964" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <rect x="634" y="34" width="44" height="44" fill="#3b82f6" stroke="#111111" stroke-width="1.6"/>
+    <rect x="634" y="78" width="44" height="44" fill="#111111"/>
+    <text x="656" y="108" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="900" fill="#ffffff">✕</text>
+    <rect x="634" y="160" width="130" height="122" fill="#ff88d1" stroke="#111111" stroke-width="1.8"/>
+    <polygon points="699.0,177.0 704.3,197.6 718.1,181.4 714.0,202.2 733.4,193.6 720.6,210.6 741.9,211.2 723.0,221.0 741.9,230.8 720.6,231.4 733.4,248.4 714.0,239.8 718.1,260.6 704.3,244.4 699.0,265.0 693.7,244.4 679.9,260.6 684.0,239.8 664.6,248.4 677.4,231.4 656.1,230.8 675.0,221.0 656.1,211.2 677.4,210.6 664.6,193.6 684.0,202.2 679.9,181.4 693.7,197.6" fill="#ffca28" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="634" y="282" width="130" height="118" fill="#ff4d29" stroke="#111111" stroke-width="1.8"/>
+    <text x="699" y="454" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="#111111">O-P-05 / 05</text>
+    <rect x="634" y="520" width="130" height="444" fill="#ff88d1" stroke="#111111" stroke-width="1.8"/>
+    <rect x="634" y="520" width="130" height="156" fill="#111111"/>
+    <ellipse cx="668" cy="598" rx="16" ry="52" fill="#ffffff"/>
+    <ellipse cx="702" cy="598" rx="16" ry="52" fill="#ffca28"/>
+    <ellipse cx="734" cy="598" rx="16" ry="52" fill="#3b82f6"/>
+    <rect x="18" y="694" width="194" height="288" fill="#ff88d1" stroke="#111111" stroke-width="2"/>
+    <path d="M 52 848 A 64 64 0 0 1 180 848" fill="#3b82f6" stroke="#111111" stroke-width="2"/>
+    <rect x="212" y="694" width="194" height="288" fill="#ff4d29" stroke="#111111" stroke-width="2"/>
+    <rect x="212" y="852" width="194" height="130" fill="url(#checker_a5)" stroke="#111111" stroke-width="2"/>
+    <rect x="406" y="694" width="194" height="288" fill="#ffca28" stroke="#111111" stroke-width="2"/>
+    <rect x="406" y="694" width="194" height="118" fill="url(#speckle_a5)"/>
+    <text x="503" y="952" text-anchor="middle" font-family="monospace" font-size="15" font-weight="900" fill="#111111">VISION</text></svg>

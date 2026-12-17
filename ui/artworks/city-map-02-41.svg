@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_a41" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.72"/>
+    </pattern>
+    <pattern id="dotsLg_a41" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.2" fill="#111111" opacity="0.62"/>
+    </pattern>
+    <pattern id="checker_a41" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#111111"/>
+      <rect x="16" y="16" width="16" height="16" fill="#111111"/>
+      <rect x="16" width="16" height="16" fill="#ffffff"/>
+      <rect y="16" width="16" height="16" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_a41" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <polygon points="24,52 29,48 31,55" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+      <circle cx="80" cy="80" r="1.4" fill="#111111"/>
+      <circle cx="38" cy="36" r="1.2" fill="#111111"/>
+    </pattern>
+    <pattern id="panel_a41" width="16" height="16" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#111111" stroke-width="1.2" opacity="0.35"/>
+    </pattern>
+    <pattern id="diag_a41" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="4"/>
+    </pattern>
+    <pattern id="grid_a41" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#d9eefc"/>
+    <rect x="34" y="34" width="732" height="932" fill="#f7fbff" stroke="#111111" stroke-width="2"/>
+    <rect x="34" y="34" width="166" height="932" fill="#d9eefc" stroke="#111111" stroke-width="2"/>
+    <rect x="56" y="64" width="122" height="14" fill="#111111"/>
+    <circle cx="117" cy="166" r="52" fill="none" stroke="#111111" stroke-width="2.4"/>
+    <path d="M 88 148 A 42 42 0 1 1 146 184 A 30 30 0 1 0 88 148 Z" fill="#111111"/>
+    <rect x="134" y="226" width="96" height="44" fill="#f7fbff" stroke="#111111" stroke-width="2"/>
+    <text x="182" y="254" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#111111">D-O-16</text>
+    <ellipse cx="117" cy="364" rx="68" ry="42" transform="rotate(-14 117 364)" fill="#f7fbff" stroke="#111111" stroke-width="2"/>
+    <ellipse cx="117" cy="364" rx="56" ry="32" transform="rotate(-14 117 364)" fill="url(#speckle_a41)"/>
+    <text x="72" y="592" transform="rotate(-90 72 592)" font-family="monospace" font-size="14" font-weight="800" fill="#111111">City Map-02</text>
+    <rect x="58" y="818" width="118" height="118" fill="#111111"/>
+    <ellipse cx="96" cy="877" rx="18" ry="48" fill="#f7fbff"/>
+    <ellipse cx="136" cy="877" rx="18" ry="48" fill="#0f5c2e"/>
+    <g transform="translate(200 34) scale(1.415 1.18)">
+    <rect width="400" height="400" fill="#d9eefc"/>
+    <path d="M 118 398 L 96 154 C 92 88 148 48 202 48 C 258 48 308 86 302 154 L 284 398 Z" fill="url(#dots_a41)" stroke="#111111" stroke-width="1.8"/>
+    <rect x="72" y="168" width="256" height="142" rx="44" fill="#f7fbff" stroke="#111111" stroke-width="2.2"/>
+    <rect x="92" y="184" width="216" height="110" rx="34" fill="#ff5226" stroke="#111111" stroke-width="1.8"/>
+    <rect x="108" y="196" width="184" height="86" rx="26" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+    <circle cx="200" cy="239" r="30" fill="#ffcf33" stroke="#111111" stroke-width="1.8"/>
+    <circle cx="200" cy="239" r="14" fill="#111111"/>
+    <circle cx="194" cy="233" r="5" fill="#ffffff"/>
+    <g stroke="#111111" stroke-width="1.8" stroke-linecap="round">
+    <line x1="125" y1="239" x2="143" y2="239"/>
+    <line x1="134" y1="230" x2="134" y2="248"/>
+  </g>
+    <g stroke="#111111" stroke-width="1.8" stroke-linecap="round">
+    <line x1="257" y1="239" x2="275" y2="239"/>
+    <line x1="266" y1="230" x2="266" y2="248"/>
+  </g></g>
+    <rect x="200" y="34" width="566" height="472" fill="none" stroke="#111111" stroke-width="2"/>
+    <rect x="200" y="506" width="566" height="112" fill="#f7fbff" stroke="#111111" stroke-width="2"/>
+    <text x="224" y="564" font-family="Georgia,serif" font-size="34" font-style="italic" font-weight="700" fill="#111111">DIAGRAM</text>
+    <polygon points="516.0,536.0 519.8,552.8 534.4,543.6 525.2,558.2 542.0,562.0 525.2,565.8 534.4,580.4 519.8,571.2 516.0,588.0 512.2,571.2 497.6,580.4 506.8,565.8 490.0,562.0 506.8,558.2 497.6,543.6 512.2,552.8" fill="#ff5226" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="200" y="618" width="356" height="236" fill="#0f5c2e" stroke="#111111" stroke-width="2"/>
+    <path d="M 226 736 Q 318 656 382 746 T 532 722" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+    <rect x="556" y="618" width="210" height="236" fill="#ffcf33" stroke="#111111" stroke-width="2"/>
+    <rect x="584" y="646" width="154" height="180" fill="#111111"/>
+    <text x="661" y="752" text-anchor="middle" font-family="Georgia,serif" font-size="78" font-style="italic" fill="#f7fbff">D</text>
+    <rect x="200" y="854" width="566" height="112" fill="#f7fbff" stroke="#111111" stroke-width="2"/>
+    <text x="224" y="900" font-family="Georgia,serif" font-size="22" font-style="italic" font-weight="700" fill="#111111">CITY ECONOMICS -&gt; LEVEL 1 = SCENE</text>
+    <text x="224" y="938" font-family="monospace" font-size="14" fill="#111111" opacity="0.72">DIAGRAMMA // (STATIC)</text></svg>

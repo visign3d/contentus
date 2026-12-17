@@ -105,7 +105,7 @@ export class SupabaseClient {
     }
   }
 
-  async fetchContents(limit = 150) {
+  async fetchContents(limit = 500) {
     const res = await this.#request('GET', `contents?select=*&order=created_at.desc&limit=${limit}`);
     if (!res.ok || !Array.isArray(res.data)) return res;
     return { ok: true, data: res.data.map(fromDbContent) };

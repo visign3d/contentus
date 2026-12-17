@@ -130,11 +130,26 @@ export function createContentModel(input = {}) {
       };
       break;
 
-    case 'travel_destination':
+    case 'travel_destination': {
+      const coordsText = String(rawPayload.coordinates || '');
+      const parsedCoords = parseCoordinatesText(coordsText);
+      const lat = typeof rawPayload.lat === 'number' ? rawPayload.lat : parsedCoords?.lat ?? null;
+      const lon = typeof rawPayload.lon === 'number' ? rawPayload.lon : parsedCoords?.lon ?? null;
+      const defaultOsmUrl =
+        lat !== null && lon !== null
+          ? `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=12/${lat}/${lon}`
+          : rawPayload.destination
+            ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(
+                `${rawPayload.destination} ${rawPayload.country || ''}`.trim()
+              )}`
+            : '';
+      const rawMapUrl = String(rawPayload.mapUrl || '');
+      const safeMapUrl = rawMapUrl && !/google\.com\/maps/i.test(rawMapUrl) ? rawMapUrl : defaultOsmUrl;
       payload = {
         destination: String(rawPayload.destination || input.title || ''),
         country: String(rawPayload.country || ''),
-        coordinates: String(rawPayload.coordinates || ''),
+        coordinates: coordsText,
+        ...(lat !== null && lon !== null ? { lat, lon } : {}),
         bestTime: String(rawPayload.bestTime || ''),
         atmosphere: String(rawPayload.atmosphere || input.summary || ''),
         highlights: Array.isArray(rawPayload.highlights)
@@ -143,17 +158,11 @@ export function createContentModel(input = {}) {
               .split(/,|\r?\n/)
               .map((s) => s.trim())
               .filter(Boolean),
-        mapUrl: String(
-          rawPayload.mapUrl ||
-            (rawPayload.destination
-              ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                  `${rawPayload.destination} ${rawPayload.country || ''}`.trim()
-                )}`
-              : '')
-        ),
+        mapUrl: safeMapUrl,
         imageUrl: String(rawPayload.imageUrl || ''),
       };
       break;
+    }
 
     case 'audio_url':
       payload = {
@@ -530,6 +539,15 @@ export function renderInfographicSvg({ headline, subtitle = '', stats = [], step
 export function renderInfographicSvgDataUri(opts) {
   const svg = renderInfographicSvg(opts);
   return `data:image/svg+xml;base64,${Buffer.from(svg, 'utf8').toString('base64')}`;
+}
+
+export function parseCoordinatesText(coordsText = '') {
+  const m = String(coordsText || '').match(/([0-9.]+)\s*°?\s*([NS]),\s*([0-9.]+)\s*°?\s*([EW])/i);
+  if (!m) return null;
+  const lat = Number(m[1]) * (m[2].toUpperCase() === 'S' ? -1 : 1);
+  const lon = Number(m[3]) * (m[4].toUpperCase() === 'W' ? -1 : 1);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  return { lat: Number(lat.toFixed(4)), lon: Number(lon.toFixed(4)) };
 }
 
 export function createSeedUsers() {

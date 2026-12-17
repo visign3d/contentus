@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c79" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c79" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c79" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c79" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c79" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#f2d99b"/>
+    <rect x="210" y="34" width="380" height="64" rx="32" fill="#111111"/>
+    <text x="400" y="74" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#14532d">CTY-79 · AFRICA</text>
+    <rect x="116" y="118" width="568" height="94" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+    <text x="400" y="180" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="900" fill="#111111">CAIRO</text>
+    <g transform="translate(64 232) scale(1.68 1.54)">
+    <rect width="400" height="400" fill="#ffffff"/>
+    <circle cx="298" cy="96" r="52" fill="#14532d" stroke="#111111" stroke-width="2"/>
+    <rect x="44" y="148" width="228" height="252" rx="22" fill="#fdf7e7" stroke="#111111" stroke-width="2.2"/>
+    <rect x="44" y="198" width="228" height="22" fill="#1d4ed8" stroke="#111111" stroke-width="1.8"/>
+    <rect x="44" y="248" width="228" height="22" fill="#c084fc" stroke="#111111" stroke-width="1.8"/>
+    <path d="M 304 400 Q 290 286 322 192" fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 322 192 Q 256 154 222 198 Q 272 192 322 192 Z" fill="#e11d48" stroke="#111111" stroke-width="1.8"/>
+    <path d="M 322 192 Q 368 134 396 178 Q 358 188 322 192 Z" fill="#e11d48" stroke="#111111" stroke-width="1.8"/></g>
+    <rect x="64" y="232" width="672" height="616" fill="none" stroke="#111111" stroke-width="2.4"/>
+    <rect x="24" y="868" width="752" height="100" fill="#e11d48" stroke="#111111" stroke-width="2.2"/>
+    <text x="52" y="916" font-family="sans-serif" font-size="26" font-weight="900" fill="#ffffff">EGYPT</text>
+    <text x="52" y="950" font-family="monospace" font-size="15" fill="#14532d">30.0444° N, 31.2358° E · WIKIPEDIA // OSM</text></svg>

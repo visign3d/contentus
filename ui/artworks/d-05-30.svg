@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_a30" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.72"/>
+    </pattern>
+    <pattern id="dotsLg_a30" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.2" fill="#111111" opacity="0.62"/>
+    </pattern>
+    <pattern id="checker_a30" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#111111"/>
+      <rect x="16" y="16" width="16" height="16" fill="#111111"/>
+      <rect x="16" width="16" height="16" fill="#ffffff"/>
+      <rect y="16" width="16" height="16" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_a30" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <polygon points="24,52 29,48 31,55" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+      <circle cx="80" cy="80" r="1.4" fill="#111111"/>
+      <circle cx="38" cy="36" r="1.2" fill="#111111"/>
+    </pattern>
+    <pattern id="panel_a30" width="16" height="16" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#111111" stroke-width="1.2" opacity="0.35"/>
+    </pattern>
+    <pattern id="diag_a30" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="4"/>
+    </pattern>
+    <pattern id="grid_a30" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#baa9a6"/>
+    <g stroke="#111111" stroke-width="1.8" stroke-linecap="round">
+    <line x1="612" y1="68" x2="636" y2="68"/>
+    <line x1="624" y1="56" x2="624" y2="80"/>
+  </g>
+    <rect x="692" y="52" width="10" height="36" rx="5" fill="#e5b8ff" stroke="#111111" stroke-width="1.3"/><rect x="692" y="88" width="10" height="96" rx="5" fill="#fff3f3" stroke="#111111" stroke-width="1.3"/><rect x="703" y="52" width="10" height="36" rx="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/><rect x="703" y="88" width="10" height="96" rx="5" fill="#b8a9a6" stroke="#111111" stroke-width="1.3"/><rect x="714" y="52" width="10" height="36" rx="5" fill="#0a6c30" stroke="#111111" stroke-width="1.3"/><rect x="714" y="88" width="10" height="96" rx="5" fill="#e5b8ff" stroke="#111111" stroke-width="1.3"/><rect x="725" y="52" width="10" height="36" rx="5" fill="#ff521b" stroke="#111111" stroke-width="1.3"/><rect x="725" y="88" width="10" height="96" rx="5" fill="#9be242" stroke="#111111" stroke-width="1.3"/>
+    <polygon points="624.0,176.0 626.6,192.6 641.2,184.3 629.8,196.7 645.4,202.9 628.7,201.7 633.5,217.8 624.0,204.0 614.5,217.8 619.3,201.7 602.6,202.9 618.2,196.7 606.8,184.3 621.4,192.6" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="624.0,224.0 626.6,240.6 641.2,232.3 629.8,244.7 645.4,250.9 628.7,249.7 633.5,265.8 624.0,252.0 614.5,265.8 619.3,249.7 602.6,250.9 618.2,244.7 606.8,232.3 621.4,240.6" fill="#111111" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <clipPath id="hclip_a30"><rect x="34" y="42" width="462" height="916" rx="42"/></clipPath>
+    <g clip-path="url(#hclip_a30)">
+      <g transform="translate(34 42) scale(1.155 2.29)">
+    <rect width="400" height="400" fill="#0a6c30"/>
+    <path d="M 38 24 H 176 V 376 H 38 V 330 H 126 V 70 H 38 Z" fill="#111111"/>
+    <path d="M 218 24 H 362 V 82 H 268 V 318 H 362 V 376 H 218 Z" fill="#111111"/>
+    <rect x="58" y="42" width="46" height="270" fill="none" stroke="#111111" stroke-width="1.6"/>
+    <rect x="292" y="96" width="48" height="206" fill="none" stroke="#111111" stroke-width="1.6"/>
+    <ellipse cx="268" cy="148" rx="88" ry="52" transform="rotate(-24 268 148)" fill="#0a6c30" stroke="#111111" stroke-width="2"/>
+    <path d="M 208 164 Q 256 122 308 106 Q 272 152 244 218 Q 254 156 208 164 Z" fill="#111111"/></g>
+    </g>
+    <rect x="34" y="42" width="462" height="916" rx="42" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <text x="526" y="544" font-family="sans-serif" font-size="38" font-weight="900" fill="none" stroke="#111111" stroke-width="1.4">D-05</text>
+    <text x="526" y="592" font-family="sans-serif" font-size="34" font-weight="900" fill="none" stroke="#111111" stroke-width="1.4">D-O-05</text>
+    <text x="526" y="640" font-family="sans-serif" font-size="30" font-weight="900" fill="none" stroke="#111111" stroke-width="1.3">DIAGRAMMA</text>
+    <text x="526" y="688" font-family="sans-serif" font-size="26" font-weight="900" fill="#111111">NODE</text>
+    <rect x="526" y="726" width="234" height="232" rx="18" fill="#fde8e8" stroke="#111111" stroke-width="2"/>
+    <text x="546" y="772" font-family="monospace" font-size="14" font-weight="800" fill="#0a6c30">RESEARCH NOTE</text>
+    <text x="546" y="810" font-family="sans-serif" font-size="18" font-weight="800" fill="#111111">Information ontolo</text>
+    <text x="546" y="840" font-family="sans-serif" font-size="18" font-weight="800" fill="#111111">gy as visual code.</text>
+    <text x="546" y="924" font-family="monospace" font-size="13" fill="#111111" opacity="0.72">SAMAVERSE ARCHIVE</text></svg>

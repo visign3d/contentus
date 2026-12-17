@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c96" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c96" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c96" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c96" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c96" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="url(#checker_c96)"/>
+    <rect x="56" y="56" width="688" height="888" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+    <rect x="86" y="86" width="628" height="86" fill="#0084b4" stroke="#111111" stroke-width="2"/>
+    <text x="112" y="144" font-family="sans-serif" font-size="40" font-weight="900" fill="#ffffff">BRISBANE</text>
+    <g transform="translate(86 196) scale(1.57 1.44)">
+    <rect width="400" height="400" fill="#ffffff"/>
+    <rect width="400" height="400" fill="url(#grid_c96)"/>
+    <path d="M 32 340 L 148 224 H 368" fill="none" stroke="#0084b4" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 52 72 L 184 204 V 364" fill="none" stroke="#ffd22b" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="200" cy="200" r="98" fill="none" stroke="#ff97c2" stroke-width="14"/>
+    <circle cx="200" cy="200" r="98" fill="none" stroke="#111111" stroke-width="2"/>
+    <circle cx="148" cy="224" r="11" fill="#ffffff" stroke="#111111" stroke-width="2.4"/><circle cx="298" cy="224" r="11" fill="#ffffff" stroke="#111111" stroke-width="2.4"/><circle cx="184" cy="204" r="11" fill="#ffffff" stroke="#111111" stroke-width="2.4"/><circle cx="200" cy="102" r="11" fill="#ffffff" stroke="#111111" stroke-width="2.4"/><circle cx="200" cy="298" r="11" fill="#ffffff" stroke="#111111" stroke-width="2.4"/><circle cx="102" cy="200" r="11" fill="#ffffff" stroke="#111111" stroke-width="2.4"/></g>
+    <rect x="86" y="196" width="628" height="576" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <rect x="86" y="794" width="628" height="120" fill="#dfe2e5" stroke="#111111" stroke-width="2"/>
+    <text x="112" y="844" font-family="sans-serif" font-size="22" font-weight="900" fill="#111111">AUSTRALIA · OCEANIA</text>
+    <text x="112" y="886" font-family="monospace" font-size="16" font-weight="800" fill="#111111">27.4678° S, 153.0281° E</text>
+    <circle cx="678" cy="792" r="56" fill="#ff97c2" stroke="#111111" stroke-width="2.2"/>
+    <text x="678" y="798" text-anchor="middle" font-family="monospace" font-size="16" font-weight="900" fill="#111111">CTY-96</text></svg>

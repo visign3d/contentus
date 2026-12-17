@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c93" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c93" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c93" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c93" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c93" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#fff3f5"/>
+    <g transform="translate(24 24) scale(1.22 1.44)">
+    <rect width="400" height="400" fill="#fae0e4"/>
+    <rect width="400" height="400" fill="url(#grid_c93)"/>
+    <rect x="44" y="168" width="84" height="232" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <rect x="272" y="138" width="86" height="262" fill="#f4a9bc" stroke="#111111" stroke-width="2"/>
+    <rect x="134" y="112" width="132" height="288" fill="#f97057" stroke="#111111" stroke-width="2.2"/>
+    <rect x="160" y="72" width="80" height="40" fill="#141414" stroke="#111111" stroke-width="2"/>
+    <polygon points="184,72 200,22 216,72" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <rect x="154" y="138" width="92" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="154" y="182" width="92" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="154" y="226" width="92" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="154" y="270" width="92" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="154" y="314" width="92" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/></g>
+    <rect x="24" y="24" width="488" height="576" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <rect x="528" y="24" width="248" height="576" fill="#f97057" stroke="#111111" stroke-width="2.2"/>
+    <text x="652" y="176" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="900" fill="#ffffff">CTY-93</text>
+    <text x="652" y="454" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="900" fill="none" stroke="#ffffff" stroke-width="1.6">OCEANIA</text>
+    <rect x="24" y="616" width="364" height="360" fill="#141414" stroke="#111111" stroke-width="2.2"/>
+    <text x="48" y="694" font-family="sans-serif" font-size="38" font-weight="900" fill="#111111">AUCKLAND</text>
+    <text x="48" y="748" font-family="monospace" font-size="18" font-weight="800" fill="#111111">NEW ZEALAND</text>
+    <text x="48" y="932" font-family="monospace" font-size="15" fill="#111111">36.8492° S, 174.7653° E</text>
+    <rect x="404" y="616" width="372" height="360" fill="url(#checker_c93)" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="590" cy="796" r="102" fill="#ffd166" stroke="#111111" stroke-width="2.4"/>
+    <polygon points="590.0,730.0 597.5,775.3 632.4,745.4 609.1,785.0 655.0,784.5 611.7,799.8 647.2,829.0 604.1,812.9 612.6,858.0 590.0,818.0 567.4,858.0 575.9,812.9 532.8,829.0 568.3,799.8 525.0,784.5 570.9,785.0 547.6,745.4 582.5,775.3" fill="#f97057" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/></svg>

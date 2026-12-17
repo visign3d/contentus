@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_a95" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.72"/>
+    </pattern>
+    <pattern id="dotsLg_a95" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.2" fill="#111111" opacity="0.62"/>
+    </pattern>
+    <pattern id="checker_a95" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#111111"/>
+      <rect x="16" y="16" width="16" height="16" fill="#111111"/>
+      <rect x="16" width="16" height="16" fill="#ffffff"/>
+      <rect y="16" width="16" height="16" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_a95" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <polygon points="24,52 29,48 31,55" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+      <circle cx="80" cy="80" r="1.4" fill="#111111"/>
+      <circle cx="38" cy="36" r="1.2" fill="#111111"/>
+    </pattern>
+    <pattern id="panel_a95" width="16" height="16" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#111111" stroke-width="1.2" opacity="0.35"/>
+    </pattern>
+    <pattern id="diag_a95" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="4"/>
+    </pattern>
+    <pattern id="grid_a95" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#141414"/>
+    <rect x="34" y="34" width="732" height="156" rx="44" fill="#50b5ff" stroke="#111111" stroke-width="2.2"/>
+    <text x="72" y="106" font-family="sans-serif" font-size="44" font-weight="900" fill="#111111">PNEUMA-05</text>
+    <text x="72" y="152" font-family="monospace" font-size="16" font-weight="800" fill="#111111">B-P-20 // PNEUMA &amp; BOLTZMANN BRAIN</text>
+    <polygon points="692.0,66.0 696.3,98.7 719.0,74.8 703.3,103.8 735.7,97.8 706.0,112.0 735.7,126.2 703.3,120.2 719.0,149.2 696.3,125.3 692.0,158.0 687.7,125.3 665.0,149.2 680.7,120.2 648.3,126.2 678.0,112.0 648.3,97.8 680.7,103.8 665.0,74.8 687.7,98.7" fill="#ff84c8" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <clipPath id="pclip_a95"><rect x="34" y="216" width="732" height="534" rx="48"/></clipPath>
+    <g clip-path="url(#pclip_a95)">
+      <g transform="translate(34 216) scale(1.83 1.335)">
+    <rect width="400" height="400" fill="#141414"/>
+    <rect y="0" width="400" height="110" fill="#f3f1ed" stroke="#111111" stroke-width="1.8"/>
+    <rect y="110" width="400" height="32" fill="#ff84c8" stroke="#111111" stroke-width="1.6"/>
+    <path d="M 46 398 A 154 154 0 0 1 354 398" fill="#ffd230" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 86 398 A 114 114 0 0 1 314 398" fill="#ff84c8" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 126 398 A 74 74 0 0 1 274 398" fill="#50b5ff" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 164 398 A 36 36 0 0 1 236 398" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="200" cy="196" r="24" fill="#ff4747" stroke="#111111" stroke-width="2"/></g>
+    </g>
+    <rect x="34" y="216" width="732" height="534" rx="48" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <rect x="34" y="776" width="732" height="190" rx="44" fill="#ffd230" stroke="#111111" stroke-width="2.2"/>
+    <rect x="68" y="808" width="664" height="34" rx="17" fill="#141414" stroke="#111111" stroke-width="1.5"/><rect x="74.0" y="809.5" width="125.1" height="31" rx="15.5" fill="#ff4747" stroke="#111111" stroke-width="1.3"/><rect x="222.9" y="809.5" width="40.2" height="31" rx="15.5" fill="#50b5ff" stroke="#111111" stroke-width="1.3"/><rect x="222.9" y="809.5" width="40.2" height="31" rx="15.5" fill="url(#speckle_a95)" opacity="0.5"/><rect x="283.4" y="809.5" width="119.4" height="31" rx="15.5" fill="#50b5ff" stroke="#111111" stroke-width="1.3"/><rect x="429.5" y="809.5" width="148.7" height="31" rx="15.5" fill="#50b5ff" stroke="#111111" stroke-width="1.3"/><rect x="589.5" y="809.5" width="66.8" height="31" rx="15.5" fill="#50b5ff" stroke="#111111" stroke-width="1.3"/>
+    <text x="72" y="892" font-family="sans-serif" font-size="24" font-weight="900" fill="#ffffff">Trust the process across dimensions.</text>
+    <text x="72" y="932" font-family="monospace" font-size="14" fill="#50b5ff">SAMAVERSE // SYMBOLIC COLLAGE</text></svg>

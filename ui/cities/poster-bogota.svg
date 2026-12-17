@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c73" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c73" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c73" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c73" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c73" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#ffb703"/>
+    <g transform="translate(24 24) scale(1.22 1.44)">
+    <rect width="400" height="400" fill="#faf8f4"/>
+    <rect width="400" height="290" fill="url(#dots_c73)" opacity="0.35"/>
+    <rect y="290" width="400" height="110" fill="#ff82cb" stroke="#111111" stroke-width="2"/>
+    <rect x="242" y="76" width="96" height="214" fill="#2638ff" stroke="#111111" stroke-width="2.2"/>
+    <polygon points="236,76 290,18 344,76" fill="#094b25" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="290" cy="144" r="34" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <line x1="290" y1="144" x2="290" y2="120" stroke="#111111" stroke-width="3.5"/>
+    <line x1="290" y1="144" x2="312" y2="144" stroke="#ff4921" stroke-width="3.5"/>
+    <path d="M 0 290 A 118 92 0 0 1 236 290" fill="none" stroke="#ff4921" stroke-width="14"/>
+    <path d="M 0 290 A 118 92 0 0 1 236 290" fill="none" stroke="#111111" stroke-width="2"/>
+    <line x1="0" y1="264" x2="242" y2="264" stroke="#111111" stroke-width="6"/></g>
+    <rect x="24" y="24" width="488" height="576" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <rect x="528" y="24" width="248" height="576" fill="#ff4921" stroke="#111111" stroke-width="2.2"/>
+    <text x="652" y="176" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="900" fill="#ffffff">CTY-73</text>
+    <text x="652" y="454" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="900" fill="none" stroke="#ffffff" stroke-width="1.6">SOUTH AMER</text>
+    <rect x="24" y="616" width="364" height="360" fill="#2638ff" stroke="#111111" stroke-width="2.2"/>
+    <text x="48" y="694" font-family="sans-serif" font-size="38" font-weight="900" fill="#111111">BOGOTA</text>
+    <text x="48" y="748" font-family="monospace" font-size="18" font-weight="800" fill="#111111">COLOMBIA</text>
+    <text x="48" y="932" font-family="monospace" font-size="15" fill="#111111">4.7111° N, 74.0722° W</text>
+    <rect x="404" y="616" width="372" height="360" fill="url(#checker_c73)" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="590" cy="796" r="102" fill="#66b9ff" stroke="#111111" stroke-width="2.4"/>
+    <polygon points="590.0,730.0 597.5,775.3 632.4,745.4 609.1,785.0 655.0,784.5 611.7,799.8 647.2,829.0 604.1,812.9 612.6,858.0 590.0,818.0 567.4,858.0 575.9,812.9 532.8,829.0 568.3,799.8 525.0,784.5 570.9,785.0 547.6,745.4 582.5,775.3" fill="#ff4921" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/></svg>

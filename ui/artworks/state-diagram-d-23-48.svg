@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_a48" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.72"/>
+    </pattern>
+    <pattern id="dotsLg_a48" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.2" fill="#111111" opacity="0.62"/>
+    </pattern>
+    <pattern id="checker_a48" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#111111"/>
+      <rect x="16" y="16" width="16" height="16" fill="#111111"/>
+      <rect x="16" width="16" height="16" fill="#ffffff"/>
+      <rect y="16" width="16" height="16" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_a48" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <polygon points="24,52 29,48 31,55" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+      <circle cx="80" cy="80" r="1.4" fill="#111111"/>
+      <circle cx="38" cy="36" r="1.2" fill="#111111"/>
+    </pattern>
+    <pattern id="panel_a48" width="16" height="16" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#111111" stroke-width="1.2" opacity="0.35"/>
+    </pattern>
+    <pattern id="diag_a48" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="4"/>
+    </pattern>
+    <pattern id="grid_a48" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#dfd5cb"/>
+    <rect x="32" y="32" width="736" height="936" fill="#ece5dc" stroke="#111111" stroke-width="1.6"/>
+    <rect x="24" y="24" width="16" height="16" fill="#111111"/>
+    <rect x="760" y="24" width="16" height="16" fill="#111111"/>
+    <rect x="24" y="960" width="16" height="16" fill="#111111"/>
+    <rect x="760" y="960" width="16" height="16" fill="#111111"/>
+    <g transform="translate(56 56) scale(1.18 1.24)">
+    <rect width="400" height="400" fill="#ece5dc"/>
+    <polygon points="205.0,43.3 215.1,157.2 274.2,66.2 232.9,166.6 333.6,109.2 244.3,183.1 400.3,174.3 246.7,203.1 371.5,261.1 239.6,221.9 335.6,345.4 224.5,235.2 248.2,373.2 205.0,240.0 165.2,359.4 185.5,235.2 99.2,317.4 170.4,221.9 44.1,259.0 163.3,203.1 60.4,180.4 165.7,183.1 64.7,101.2 177.1,166.6 130.2,55.5 194.9,157.2" fill="#17797e" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="205.0,80.0 211.7,170.8 259.8,93.5 223.6,177.0 302.1,131.0 231.2,188.1 322.1,183.8 232.8,201.4 315.3,239.8 228.0,213.9 283.2,286.3 218.0,222.8 233.2,312.6 205.0,226.0 176.8,312.6 192.0,222.8 126.8,286.3 182.0,213.9 94.7,239.8 177.2,201.4 87.9,183.8 178.8,188.1 107.9,131.0 186.4,177.0 150.2,93.5 198.3,170.8" fill="url(#speckle_a48)" stroke="none" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="44" y="54" width="96" height="68" rx="6" fill="#c8bfb5" stroke="#111111" stroke-width="2"/>
+    <path d="M 44 62 L 44 46 L 82 46 L 94 62 Z" fill="#111111"/>
+    <rect x="266" y="274" width="92" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <path d="M 266 282 L 266 268 L 302 268 L 312 282 Z" fill="#111111"/>
+    <circle cx="205" cy="198" r="38" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <text x="205" y="205" text-anchor="middle" font-family="monospace" font-size="16" font-weight="900" fill="#111111">D-O-23</text></g>
+    <rect x="56" y="56" width="472" height="496" fill="none" stroke="#111111" stroke-width="2"/>
+    <rect x="548" y="56" width="196" height="218" fill="#111111"/>
+    <circle cx="646" cy="165" r="64" fill="#17797e"/>
+    <rect x="548" y="294" width="196" height="258" fill="#ff9ea8" stroke="#111111" stroke-width="2"/>
+    <text x="646" y="424" text-anchor="middle" font-family="sans-serif" font-size="38" font-weight="900" fill="#ffffff">D-O-23</text>
+    <rect x="56" y="584" width="320" height="42" fill="#111111"/>
+    <text x="360" y="611" text-anchor="end" font-family="monospace" font-size="16" fill="#ffffff">State Diagram D-23</text>
+    <rect x="56" y="638" width="320" height="42" fill="#111111"/>
+    <text x="72" y="665" font-family="monospace" font-size="15" fill="#ffffff">Diagramma</text>
+    <rect x="56" y="704" width="320" height="236" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <rect x="56" y="704" width="320" height="236" fill="url(#dots_a48)"/>
+    <text x="216" y="836" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#111111">Point-cloud telemetry on capsule tracks.</text>
+    <rect x="400" y="584" width="344" height="356" fill="#c8bfb5" stroke="#111111" stroke-width="2"/>
+    <polyline points="434,884 476,772 518,884 560,772 602,884 644,772 686,884" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round"/></svg>

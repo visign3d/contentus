@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c98" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c98" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c98" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c98" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c98" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#ffb703"/>
+    <rect width="800" height="1000" fill="url(#grid_c98)"/>
+    <g stroke="#111111" stroke-width="1.8" stroke-linecap="round"><line x1="50" y1="64" x2="78" y2="64"/><line x1="64" y1="50" x2="64" y2="78"/></g><g stroke="#111111" stroke-width="1.8" stroke-linecap="round"><line x1="722" y1="64" x2="750" y2="64"/><line x1="736" y1="50" x2="736" y2="78"/></g>
+    <text x="400" y="78" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#111111" letter-spacing="4">OCEANIA // CTY-98</text>
+    <clipPath id="oc_c98"><circle cx="400" cy="458" r="306"/></clipPath>
+    <g clip-path="url(#oc_c98)"><g transform="translate(94 152) scale(1.53)">
+    <rect width="400" height="400" fill="#ffb703"/>
+    <circle cx="200" cy="200" r="158" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
+    <circle cx="200" cy="200" r="122" fill="none" stroke="#111111" stroke-width="1.6" stroke-dasharray="8 6"/>
+    <polygon points="200.0,82.0 210.7,174.1 283.4,116.6 225.9,189.3 318.0,200.0 225.9,210.7 283.4,283.4 210.7,225.9 200.0,318.0 189.3,225.9 116.6,283.4 174.1,210.7 82.0,200.0 174.1,189.3 116.6,116.6 189.3,174.1" fill="#ff4921" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="200" cy="200" r="34" fill="#2638ff" stroke="#111111" stroke-width="2"/>
+    <text x="200" y="68" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#111111">N</text>
+    <text x="336" y="206" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#111111">E</text>
+    <text x="200" y="346" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#111111">S</text>
+    <text x="64" y="206" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#111111">W</text></g></g>
+    <circle cx="400" cy="458" r="306" fill="none" stroke="#111111" stroke-width="3"/>
+    <circle cx="400" cy="458" r="326" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="10 8"/>
+    <rect x="64" y="854" width="672" height="102" rx="22" fill="#ff4921" stroke="#111111" stroke-width="2.2"/>
+    <text x="400" y="904" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="900" fill="#ffffff">HOBART</text>
+    <text x="400" y="938" text-anchor="middle" font-family="monospace" font-size="15" fill="#ffffff">AUSTRALIA · 42.8806° S, 147.3250° E</text></svg>

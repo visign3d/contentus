@@ -63,7 +63,7 @@ export class ContentusOrchestrator extends EventEmitter {
       },
       domains: state.domains,
       users: state.users || [],
-      contents: (state.contents || []).slice(0, 120),
+      contents: (state.contents || []).slice(0, 500),
       personalizedRecommendations: this.getPersonalizedContentForUser(state.meta.activeUserId),
       contentTypes: CONTENT_TYPES,
       contentTypeMeta: CONTENT_TYPE_META,
@@ -351,7 +351,7 @@ export class ContentusOrchestrator extends EventEmitter {
     const [domRes, usrRes, cntRes] = await Promise.all([
       this.supabase.fetchDomains(),
       this.supabase.fetchUsers(),
-      this.supabase.fetchContents(150),
+      this.supabase.fetchContents(500),
     ]);
 
     if (domRes.ok && Array.isArray(domRes.data)) {

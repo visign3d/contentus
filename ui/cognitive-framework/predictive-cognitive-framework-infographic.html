@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predictive Cognitive Framework — Interactive Infographic</title>
+  <style>
+    :root {
+      --bg: #f6f1e6;
+      --surface: #ffffff;
+      --surface-soft: #faf7f0;
+      --ink: #141414;
+      --muted: #57534e;
+      --border: #141414;
+      --border-soft: rgba(20, 20, 20, 0.16);
+      --cobalt: #2b59c3;
+      --vermilion: #e94e24;
+      --ochre: #f4c430;
+      --mint: #52c4a8;
+      --mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Mono', Consolas, monospace;
+      --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    }
+    body[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #172033;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --border: #38bdf8;
+      --border-soft: rgba(148, 175, 214, 0.22);
+      --cobalt: #60a5fa;
+      --vermilion: #fb7185;
+      --ochre: #fbbf24;
+      --mint: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      min-height: 100%;
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .preset-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+    .preset-btn:hover { transform: translateY(-1px); }
+    .preset-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    body[data-theme="dark"] .preset-btn.active {
+      background: #38bdf8;
+      color: #0b1120;
+      border-color: #38bdf8;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--surface-soft);
+      border-bottom: 1.5px solid var(--border-soft);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .panel-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Interactive Architecture SVG */
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .arch-node {
+      cursor: pointer;
+      transition: filter 0.14s ease, transform 0.14s ease;
+    }
+    .arch-node:hover {
+      filter: brightness(0.97);
+    }
+    .arch-node.selected .node-ring {
+      stroke-width: 5.5;
+      stroke: var(--vermilion);
+    }
+    @keyframes flowDown {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes flowUp {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 36; }
+    }
+    .flow-down {
+      stroke-dasharray: 8 10;
+      animation: flowDown 1.1s linear infinite;
+    }
+    .flow-up {
+      stroke-dasharray: 8 10;
+      animation: flowUp 1.1s linear infinite;
+    }
+
+    /* Selected Layer Inspector Card */
+    .layer-callout {
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .lc-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+    }
+    .lc-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .lc-copy {
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: var(--muted);
+      margin: 0;
+    }
+    .lc-formula {
+      margin-top: 3px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+
+    /* Simulator Metrics */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .metric-box {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .m-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .m-val {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .m-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .val-error { color: var(--vermilion); }
+    .val-post { color: var(--cobalt); }
+    .val-fe { color: var(--mint); }
+
+    /* Bayesian Curve Canvas */
+    .curve-box {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      padding: 8px 10px 6px;
+    }
+    .curve-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Sliders */
+    .sliders {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .slider-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .slider-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--vermilion);
+      cursor: pointer;
+    }
+
+    /* Inference Mode & Step Action */
+    .inf-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .seg {
+      display: inline-flex;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 5px 11px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    body[data-theme="dark"] .seg-btn.active {
+      background: #38bdf8;
+      color: #0b1120;
+    }
+    .step-btn {
+      border: 1.5px solid var(--vermilion);
+      background: var(--vermilion);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.14s ease, transform 0.1s ease;
+    }
+    .step-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .status-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.45;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border-left: 3.5px solid var(--cobalt);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero-bar">
+      <div class="hero-left">
+        <span class="kicker">CF-01 // INTERACTIVE COGNITIVE SIMULATOR</span>
+        <h1 class="hero-title">Predictive Cognitive Framework</h1>
+      </div>
+      <div class="presets" role="group" aria-label="Cognitive scenario presets">
+        <button type="button" class="preset-btn active" data-preset="balanced">Balanced Learning</button>
+        <button type="button" class="preset-btn" data-preset="rigid">Rigid Priors (Bias)</button>
+        <button type="button" class="preset-btn" data-preset="overload">Sensory Overload</button>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <!-- LEFT: CLICKABLE 3-LEVEL HIERARCHICAL ARCHITECTURE -->
+      <section class="panel" aria-label="Hierarchical Predictive Loop">
+        <div class="panel-head">
+          <span>Hierarchical Predictive Loop</span>
+          <span style="color:var(--muted)">Click any layer to inspect</span>
+        </div>
+        <div class="panel-body">
+          <svg class="arch-svg" viewBox="0 0 600 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive 3-level Predictive Processing diagram">
+            <defs>
+              <pattern id="bgDots" width="14" height="14" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.1" fill="currentColor" opacity="0.16"/>
+              </pattern>
+            </defs>
+            <rect x="6" y="6" width="588" height="418" rx="10" fill="url(#bgDots)" stroke="var(--border-soft)" stroke-width="1.5"/>
+
+            <!-- Side flow labels -->
+            <text x="28" y="218" text-anchor="middle" transform="rotate(-90 28 218)" font-family="var(--mono)" font-size="11" font-weight="800" fill="var(--cobalt)" letter-spacing="2">TOP-DOWN PREDICTIONS ŷ ↓</text>
+            <text x="572" y="218" text-anchor="middle" transform="rotate(90 572 218)" font-family="var(--mono)" font-size="11" font-weight="800" fill="var(--vermilion)" letter-spacing="2">PRECISION ERROR ε = y − ŷ ↑</text>
+
+            <!-- Animated flow lines L3 <-> L2 -->
+            <line id="lineDown1" x1="210" y1="118" x2="210" y2="162" stroke="var(--cobalt)" stroke-width="4" class="flow-down"/>
+            <polygon points="210,168 201,154 219,154" fill="var(--cobalt)"/>
+            <line id="lineUp1" x1="390" y1="164" x2="390" y2="122" stroke="var(--vermilion)" stroke-width="4" class="flow-up"/>
+            <polygon points="390,116 381,130 399,130" fill="var(--vermilion)"/>
+
+            <!-- Animated flow lines L2 <-> L1 -->
+            <line id="lineDown2" x1="210" y1="268" x2="210" y2="308" stroke="var(--cobalt)" stroke-width="4" class="flow-down"/>
+            <polygon points="210,314 201,300 219,300" fill="var(--cobalt)"/>
+            <line id="lineUp2" x1="390" y1="310" x2="390" y2="272" stroke="var(--vermilion)" stroke-width="4" class="flow-up"/>
+            <polygon points="390,266 381,280 399,280" fill="var(--vermilion)"/>
+
+            <!-- LEVEL 3: GENERATIVE MODEL -->
+            <g class="arch-node selected" data-layer="l3" tabindex="0" role="button" aria-label="Level 03 Generative World Model">
+              <rect class="node-ring" x="64" y="24" width="472" height="92" rx="10" fill="#f4c430" stroke="#141414" stroke-width="3"/>
+              <text x="84" y="51" font-family="var(--mono)" font-size="11" font-weight="800" fill="#141414" letter-spacing="1.2">LEVEL 03 · GENERATIVE WORLD MODEL</text>
+              <text x="84" y="80" font-family="var(--sans)" font-size="19" font-weight="800" fill="#141414">Internal Priors μ &amp; Latent Causes</text>
+              <text id="svgPriorReadout" x="84" y="102" font-family="var(--mono)" font-size="12" font-weight="700" fill="#141414">Prior μ = 35.0 · Prior Precision = 0.50</text>
+            </g>
+
+            <!-- LEVEL 2: PRECISION COMPARATOR -->
+            <g class="arch-node" data-layer="l2" tabindex="0" role="button" aria-label="Level 02 Precision-Weighted Error Comparator">
+              <rect class="node-ring" x="64" y="170" width="472" height="96" rx="10" fill="var(--surface)" stroke="#141414" stroke-width="3"/>
+              <circle cx="110" cy="218" r="24" fill="#e94e24" stroke="#141414" stroke-width="2.5"/>
+              <text x="110" y="226" text-anchor="middle" font-family="var(--sans)" font-size="22" font-weight="900" fill="#ffffff">Π</text>
+              <text x="148" y="198" font-family="var(--mono)" font-size="11" font-weight="800" fill="var(--vermilion)" letter-spacing="1.2">LEVEL 02 · ATTENTION &amp; PRECISION GAIN</text>
+              <text x="148" y="224" font-family="var(--sans)" font-size="18" font-weight="800" fill="var(--ink)">Precision-Weighted Error Comparator</text>
+              <text id="svgErrReadout" x="148" y="248" font-family="var(--mono)" font-size="12" font-weight="700" fill="var(--muted)">ε = +35.0 · Gain Π = 0.65 · Weighted ξ = +22.8</text>
+            </g>
+
+            <!-- LEVEL 1: SENSORY & ACTION INTERFACE -->
+            <g class="arch-node" data-layer="l1" tabindex="0" role="button" aria-label="Level 01 Sensory and Active Inference Interface">
+              <rect class="node-ring" x="64" y="316" width="472" height="92" rx="10" fill="#52c4a8" stroke="#141414" stroke-width="3"/>
+              <text x="84" y="343" font-family="var(--mono)" font-size="11" font-weight="800" fill="#141414" letter-spacing="1.2">LEVEL 01 · SENSORY &amp; ACTIVE INTERFACE</text>
+              <text x="84" y="372" font-family="var(--sans)" font-size="19" font-weight="800" fill="#141414">Sensory Input y &amp; Action Output a</text>
+              <text id="svgSensReadout" x="84" y="394" font-family="var(--mono)" font-size="12" font-weight="700" fill="#141414">Observation y = 70.0 · Mode: Perceptual Inference (Δμ)</text>
+            </g>
+          </svg>
+
+          <div id="layerCallout" class="layer-callout" aria-live="polite">
+            <span class="lc-tag" id="lcTag">LEVEL 03 · GENERATIVE WORLD MODEL</span>
+            <h2 class="lc-title" id="lcTitle">Internal Priors &amp; Top-Down Predictions</h2>
+            <p class="lc-copy" id="lcCopy">Higher cortical layers maintain a structured probabilistic model of hidden causes in the world, continuously projecting top-down predictions (ŷ) down to lower layers before sensory signals even arrive.</p>
+            <div class="lc-formula" id="lcFormula">Generative Model: P(s, o) = P(o | s) · P(s)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: LIVE BAYESIAN & PRECISION SIMULATOR -->
+      <section class="panel" aria-label="Live Prediction Error Simulator">
+        <div class="panel-head">
+          <span>Live Precision &amp; Bayesian Simulator</span>
+          <span style="color:var(--vermilion)">Real-Time</span>
+        </div>
+        <div class="panel-body">
+          <div class="metrics-row">
+            <div class="metric-box">
+              <span class="m-label">Prediction Error ε</span>
+              <span id="mError" class="m-val val-error">+35.0</span>
+              <span class="m-sub">y − ŷ (raw)</span>
+            </div>
+            <div class="metric-box">
+              <span class="m-label">Posterior Belief μ*</span>
+              <span id="mPost" class="m-val val-post">54.8</span>
+              <span class="m-sub">updated estimate</span>
+            </div>
+            <div class="metric-box">
+              <span class="m-label">Free Energy F</span>
+              <span id="mFreeEnergy" class="m-val val-fe">7.96</span>
+              <span class="m-sub">surprise bound</span>
+            </div>
+          </div>
+
+          <div class="curve-box">
+            <div class="curve-legend">
+              <span class="leg-item"><span class="leg-dot" style="background:var(--ochre)"></span>Prior μ</span>
+              <span class="leg-item"><span class="leg-dot" style="background:var(--mint)"></span>Sensory y</span>
+              <span class="leg-item"><span class="leg-dot" style="background:var(--cobalt)"></span>Posterior μ*</span>
+            </div>
+            <svg id="bayesSvg" viewBox="0 0 460 150" width="100%" height="145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bayesian prior, sensory likelihood, and posterior belief curves">
+              <line x1="20" y1="130" x2="440" y2="130" stroke="var(--border-soft)" stroke-width="1.5"/>
+              <path id="curvePrior" fill="rgba(244,196,48,0.22)" stroke="var(--ochre)" stroke-width="2.5"/>
+              <path id="curveSens" fill="rgba(82,196,168,0.22)" stroke="var(--mint)" stroke-width="2.5"/>
+              <path id="curvePost" fill="rgba(43,89,195,0.22)" stroke="var(--cobalt)" stroke-width="3"/>
+              <line id="markerPrior" y1="18" y2="130" stroke="var(--ochre)" stroke-dasharray="4 3" stroke-width="1.5"/>
+              <line id="markerSens" y1="18" y2="130" stroke="var(--mint)" stroke-dasharray="4 3" stroke-width="1.5"/>
+              <line id="markerPost" y1="12" y2="130" stroke="var(--cobalt)" stroke-width="2"/>
+              <text x="20" y="145" font-family="var(--mono)" font-size="9.5" fill="var(--muted)">0</text>
+              <text x="230" y="145" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--muted)">State Space (0 – 100)</text>
+              <text x="440" y="145" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--muted)">100</text>
+            </svg>
+          </div>
+
+          <div class="sliders">
+            <label class="slider-row">
+              <span class="slider-top"><span>Prior Prediction (ŷ / μ)</span><span id="lblPrior" class="slider-num">35</span></span>
+              <input id="slPrior" type="range" min="10" max="90" step="1" value="35" />
+            </label>
+            <label class="slider-row">
+              <span class="slider-top"><span>Sensory Observation (y)</span><span id="lblSens" class="slider-num">70</span></span>
+              <input id="slSens" type="range" min="10" max="90" step="1" value="70" />
+            </label>
+            <label class="slider-row">
+              <span class="slider-top"><span>Sensory Precision Gain (Π — Attention)</span><span id="lblPrec" class="slider-num">0.65</span></span>
+              <input id="slPrec" type="range" min="0.10" max="0.95" step="0.05" value="0.65" />
+            </label>
+            <label class="slider-row">
+              <span class="slider-top"><span>Prior Precision (Confidence in Prior)</span><span id="lblPriorPrec" class="slider-num">0.50</span></span>
+              <input id="slPriorPrec" type="range" min="0.10" max="0.95" step="0.05" value="0.50" />
+            </label>
+          </div>
+
+          <div class="inf-controls">
+            <div class="seg" role="group" aria-label="Inference Pathway">
+              <button type="button" class="seg-btn active" data-inf-mode="perceptual">Perceptual (Δμ)</button>
+              <button type="button" class="seg-btn" data-inf-mode="active">Active Inference (Δa)</button>
+            </div>
+            <button type="button" id="btnStepInf" class="step-btn">Step Inference →</button>
+          </div>
+
+          <div id="statusNote" class="status-note">
+            Balanced precision: incoming sensory evidence pulls belief μ toward posterior μ* while respecting prior structure.
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.get('theme') === 'dark') {
+      document.body.dataset.theme = 'dark';
+    }
+
+    const LAYERS = {
+      l3: {
+        tag: 'LEVEL 03 · GENERATIVE WORLD MODEL',
+        title: 'Internal Priors & Top-Down Predictions',
+        copy: 'Higher layers encode compressed hypotheses about hidden causes in the world and continuously project predictions (ŷ) downward. When predictions match reality, bottom-up signals are silenced — making cognition radically energy-efficient.',
+        formula: 'Generative Model: P(s, o) = P(o | s) · P(s)',
+      },
+      l2: {
+        tag: 'LEVEL 02 · ATTENTION & PRECISION GAIN (Π)',
+        title: 'Precision-Weighted Prediction Error Comparator',
+        copy: 'Attention is implemented as precision gain (Π): the estimated reliability (inverse variance) of an error channel. High Π amplifies prediction error so surprising evidence rapidly rewrites beliefs; low Π suppresses noisy channels in favor of priors.',
+        formula: 'Weighted Error: ξ = Π · (y − g(μ))   |   Kalman Gain K = Π_s / (Π_s + Π_p)',
+      },
+      l1: {
+        tag: 'LEVEL 01 · SENSORY & ACTIVE INFERENCE INTERFACE',
+        title: 'Perceptual Updating vs. Active World-Shaping',
+        copy: 'Prediction error can be minimized in two symmetric ways: change your internal model to fit incoming data (Perceptual Inference, Δμ), or act on the environment to sample or reshape observations until they match your predictions (Active Inference, Δa).',
+        formula: 'Free Energy Minimization: Δμ ∝ −∂F/∂μ   ||   Δa ∝ −∂F/∂a',
+      },
+    };
+
+    const PRESETS = {
+      balanced: { prior: 35, sens: 70, prec: 0.65, priorPrec: 0.50, mode: 'perceptual' },
+      rigid: { prior: 28, sens: 76, prec: 0.15, priorPrec: 0.92, mode: 'perceptual' },
+      overload: { prior: 38, sens: 78, prec: 0.92, priorPrec: 0.14, mode: 'perceptual' },
+    };
+
+    const state = { ...PRESETS.balanced, layer: 'l3' };
+
+    const slPrior = document.getElementById('slPrior');
+    const slSens = document.getElementById('slSens');
+    const slPrec = document.getElementById('slPrec');
+    const slPriorPrec = document.getElementById('slPriorPrec');
+
+    function gaussianPath(mean, sigma) {
+      const x0 = 20, x1 = 440, yBase = 130, maxH = 104;
+      const pts = [];
+      for (let i = 0; i <= 84; i++) {
+        const v = (i / 84) * 100;
+        const x = x0 + (v / 100) * (x1 - x0);
+        const z = (v - mean) / sigma;
+        const y = yBase - Math.exp(-0.5 * z * z) * maxH;
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      return `M ${x0},${yBase} L ${pts.join(' L ')} L ${x1},${yBase} Z`;
+    }
+
+    function xFor(v) {
+      return 20 + (v / 100) * 420;
+    }
+
+    function render() {
+      const { prior, sens, prec, priorPrec, mode } = state;
+      const err = sens - prior;
+      const kalman = prec / (prec + priorPrec);
+      const posterior = prior + kalman * err;
+      const weightedErr = prec * err;
+      const freeEnergy = 0.5 * prec * Math.pow(err / 10, 2) + 0.5 * priorPrec * Math.pow((posterior - prior) / 10, 2);
+
+      // Update slider readouts
+      document.getElementById('lblPrior').textContent = prior.toFixed(0);
+      document.getElementById('lblSens').textContent = sens.toFixed(0);
+      document.getElementById('lblPrec').textContent = prec.toFixed(2);
+      document.getElementById('lblPriorPrec').textContent = priorPrec.toFixed(2);
+
+      // Update metrics
+      document.getElementById('mError').textContent = `${err >= 0 ? '+' : ''}${err.toFixed(1)}`;
+      document.getElementById('mPost').textContent = posterior.toFixed(1);
+      document.getElementById('mFreeEnergy').textContent = freeEnergy.toFixed(2);
+
+      // Update SVG node readouts & flow pulse speed
+      document.getElementById('svgPriorReadout').textContent = `Prior μ = ${prior.toFixed(1)} · Prior Precision = ${priorPrec.toFixed(2)}`;
+      document.getElementById('svgErrReadout').textContent = `ε = ${err >= 0 ? '+' : ''}${err.toFixed(1)} · Gain Π = ${prec.toFixed(2)} · Weighted ξ = ${weightedErr >= 0 ? '+' : ''}${weightedErr.toFixed(1)}`;
+      document.getElementById('svgSensReadout').textContent = `Observation y = ${sens.toFixed(1)} · Mode: ${mode === 'perceptual' ? 'Perceptual Inference (Δμ)' : 'Active Inference (Δa)'}`;
+
+      const errStrength = Math.min(1, Math.abs(weightedErr) / 35);
+      const upDur = (1.6 - errStrength * 1.15).toFixed(2) + 's';
+      const downDur = (1.6 - priorPrec * 0.95).toFixed(2) + 's';
+      document.getElementById('lineUp1').style.animationDuration = upDur;
+      document.getElementById('lineUp2').style.animationDuration = upDur;
+      document.getElementById('lineDown1').style.animationDuration = downDur;
+      document.getElementById('lineDown2').style.animationDuration = downDur;
+
+      // Update Bayesian Gaussian curves
+      const sigPrior = Math.max(5.5, 22 - priorPrec * 15);
+      const sigSens = Math.max(5.5, 22 - prec * 15);
+      const sigPost = Math.max(4.5, 1 / Math.sqrt(1 / (sigPrior * sigPrior) + 1 / (sigSens * sigSens)));
+      document.getElementById('curvePrior').setAttribute('d', gaussianPath(prior, sigPrior));
+      document.getElementById('curveSens').setAttribute('d', gaussianPath(sens, sigSens));
+      document.getElementById('curvePost').setAttribute('d', gaussianPath(posterior, sigPost));
+
+      document.getElementById('markerPrior').setAttribute('x1', xFor(prior));
+      document.getElementById('markerPrior').setAttribute('x2', xFor(prior));
+      document.getElementById('markerSens').setAttribute('x1', xFor(sens));
+      document.getElementById('markerSens').setAttribute('x2', xFor(sens));
+      document.getElementById('markerPost').setAttribute('x1', xFor(posterior));
+      document.getElementById('markerPost').setAttribute('x2', xFor(posterior));
+
+      // Diagnostic narrative
+      const note = document.getElementById('statusNote');
+      if (Math.abs(err) < 2.5) {
+        note.textContent = 'Equilibrium reached: prediction error ε ≈ 0 and variational free energy is minimized.';
+      } else if (priorPrec >= 0.8 && prec <= 0.25) {
+        note.textContent = `Rigid-prior regime (K = ${kalman.toFixed(2)}): high prior confidence suppresses sensory error — classic confirmation bias / perceptual rigidity.`;
+      } else if (prec >= 0.8 && priorPrec <= 0.25) {
+        note.textContent = `Sensory-overload regime (K = ${kalman.toFixed(2)}): high sensory gain chases raw observation noise with weak top-down stabilization.`;
+      } else if (mode === 'active') {
+        note.textContent = `Active Inference (Δa): stepping will act on the environment to pull sensory input y toward prior prediction μ (${prior.toFixed(0)}).`;
+      } else {
+        note.textContent = `Perceptual Inference (Δμ, K = ${kalman.toFixed(2)}): stepping updates internal belief μ toward posterior μ* (${posterior.toFixed(1)}).`;
+      }
+    }
+
+    function selectLayer(key) {
+      state.layer = key;
+      const info = LAYERS[key];
+      document.querySelectorAll('.arch-node').forEach((n) => n.classList.toggle('selected', n.dataset.layer === key));
+      document.getElementById('lcTag').textContent = info.tag;
+      document.getElementById('lcTitle').textContent = info.title;
+      document.getElementById('lcCopy').textContent = info.copy;
+      document.getElementById('lcFormula').textContent = info.formula;
+    }
+
+    document.querySelectorAll('.arch-node').forEach((node) => {
+      node.addEventListener('click', () => selectLayer(node.dataset.layer));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectLayer(node.dataset.layer);
+        }
+      });
+    });
+
+    function syncSliders() {
+      slPrior.value = String(Math.round(state.prior));
+      slSens.value = String(Math.round(state.sens));
+      slPrec.value = String(state.prec);
+      slPriorPrec.value = String(state.priorPrec);
+    }
+
+    [slPrior, slSens, slPrec, slPriorPrec].forEach((el) => {
+      el.addEventListener('input', () => {
+        state.prior = Number(slPrior.value);
+        state.sens = Number(slSens.value);
+        state.prec = Number(slPrec.value);
+        state.priorPrec = Number(slPriorPrec.value);
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        render();
+      });
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        Object.assign(state, p);
+        syncSliders();
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-inf-mode]').forEach((b) => b.classList.toggle('active', b.dataset.infMode === state.mode));
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-inf-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.infMode;
+        document.querySelectorAll('[data-inf-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    document.getElementById('btnStepInf').addEventListener('click', () => {
+      const err = state.sens - state.prior;
+      const k = state.prec / (state.prec + state.priorPrec);
+      if (state.mode === 'perceptual') {
+        state.prior = Math.max(10, Math.min(90, state.prior + k * err * 0.65));
+      } else {
+        state.sens = Math.max(10, Math.min(90, state.sens - (1 - k * 0.4) * err * 0.65));
+      }
+      syncSliders();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

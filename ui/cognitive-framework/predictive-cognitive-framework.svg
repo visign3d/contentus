@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <pattern id="cfDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#141414" opacity="0.22"/>
+    </pattern>
+    <pattern id="cfCheck" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#141414"/>
+      <rect x="12" y="12" width="12" height="12" fill="#141414"/>
+    </pattern>
+  </defs>
+
+  <!-- Archival ground -->
+  <rect width="800" height="1000" fill="#f6f1e6"/>
+
+  <!-- Outer editorial frame -->
+  <rect x="28" y="28" width="744" height="944" fill="#ffffff" stroke="#141414" stroke-width="4"/>
+
+  <!-- Top header bar -->
+  <rect x="28" y="28" width="744" height="72" fill="#141414"/>
+  <text x="54" y="73" font-family="'Courier New', monospace" font-size="22" font-weight="700" fill="#f6f1e6" letter-spacing="3">CF-01 // COGNITIVE FRAMEWORK</text>
+  <rect x="652" y="44" width="96" height="40" rx="20" fill="#e94e24"/>
+  <text x="700" y="71" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="700" fill="#ffffff">ε = y−ŷ</text>
+
+  <!-- Left vertical cobalt column (Top-Down Predictions) -->
+  <rect x="52" y="124" width="112" height="540" fill="#2b59c3" stroke="#141414" stroke-width="3.5"/>
+  <text x="108" y="394" text-anchor="middle" transform="rotate(-90 108 394)" font-family="'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="4">TOP-DOWN PRIORS ŷ ↓</text>
+
+  <!-- Center hierarchical diagram stage -->
+  <rect x="184" y="124" width="432" height="540" fill="#f6f1e6" stroke="#141414" stroke-width="3.5"/>
+  <rect x="184" y="124" width="432" height="540" fill="url(#cfDots)"/>
+
+  <!-- Layer 3: Generative World Model -->
+  <rect x="218" y="156" width="364" height="114" rx="6" fill="#f4c430" stroke="#141414" stroke-width="3.5"/>
+  <text x="238" y="192" font-family="'Courier New', monospace" font-size="15" font-weight="700" fill="#141414" letter-spacing="1.5">LEVEL 03 · GENERATIVE MODEL</text>
+  <text x="238" y="226" font-family="'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="800" fill="#141414">Internal Priors &amp; Latent Causes</text>
+  <text x="238" y="252" font-family="'Courier New', monospace" font-size="14" font-weight="700" fill="#141414" opacity="0.82">P(s, o) = P(o | s) · P(s)</text>
+
+  <!-- Bidirectional predictive arrows L3 <-> L2 -->
+  <line x1="330" y1="270" x2="330" y2="334" stroke="#2b59c3" stroke-width="5"/>
+  <polygon points="330,342 318,322 342,322" fill="#2b59c3"/>
+  <line x1="470" y1="340" x2="470" y2="278" stroke="#e94e24" stroke-width="5"/>
+  <polygon points="470,270 458,290 482,290" fill="#e94e24"/>
+
+  <!-- Layer 2: Precision-Weighted Comparator -->
+  <rect x="218" y="344" width="364" height="122" rx="6" fill="#ffffff" stroke="#141414" stroke-width="3.5"/>
+  <circle cx="268" cy="405" r="30" fill="#e94e24" stroke="#141414" stroke-width="3"/>
+  <text x="268" y="415" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#ffffff">Π</text>
+  <text x="314" y="384" font-family="'Courier New', monospace" font-size="14" font-weight="700" fill="#e94e24" letter-spacing="1.2">LEVEL 02 · PRECISION GAIN</text>
+  <text x="314" y="414" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" fill="#141414">Error Comparator</text>
+  <text x="314" y="442" font-family="'Courier New', monospace" font-size="14" font-weight="700" fill="#141414">ξ = Π · (y − g(μ))</text>
+
+  <!-- Bidirectional predictive arrows L2 <-> L1 -->
+  <line x1="330" y1="466" x2="330" y2="524" stroke="#2b59c3" stroke-width="5"/>
+  <polygon points="330,532 318,512 342,512" fill="#2b59c3"/>
+  <line x1="470" y1="530" x2="470" y2="474" stroke="#e94e24" stroke-width="5"/>
+  <polygon points="470,466 458,486 482,486" fill="#e94e24"/>
+
+  <!-- Layer 1: Sensory & Action Interface -->
+  <rect x="218" y="534" width="364" height="104" rx="6" fill="#52c4a8" stroke="#141414" stroke-width="3.5"/>
+  <text x="238" y="568" font-family="'Courier New', monospace" font-size="15" font-weight="700" fill="#141414" letter-spacing="1.5">LEVEL 01 · ACTIVE INTERFACE</text>
+  <text x="238" y="602" font-family="'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="800" fill="#141414">Sensory Input y &amp; Action a</text>
+  <text x="238" y="624" font-family="'Courier New', monospace" font-size="13.5" font-weight="700" fill="#141414">PERCEPTUAL UPDATE Δμ // ACTIVE SAMPLING Δa</text>
+
+  <!-- Right vertical vermilion column (Bottom-Up Prediction Error) -->
+  <rect x="636" y="124" width="112" height="540" fill="#e94e24" stroke="#141414" stroke-width="3.5"/>
+  <text x="692" y="394" text-anchor="middle" transform="rotate(90 692 394)" font-family="'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="4">PREDICTION ERROR ε ↑</text>
+
+  <!-- Checkerboard structural divider -->
+  <rect x="52" y="684" width="696" height="24" fill="url(#cfCheck)" stroke="#141414" stroke-width="2.5"/>
+
+  <!-- Bottom Editorial Title Plate -->
+  <rect x="52" y="728" width="474" height="220" fill="#ffffff" stroke="#141414" stroke-width="3.5"/>
+  <text x="74" y="772" font-family="'Courier New', monospace" font-size="16" font-weight="700" fill="#e94e24" letter-spacing="2">HIERARCHICAL BAYESIAN COGNITION</text>
+  <text x="74" y="828" font-family="'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="900" fill="#141414" letter-spacing="-1">PREDICTIVE</text>
+  <text x="74" y="878" font-family="'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="900" fill="#141414" letter-spacing="-1">COGNITIVE</text>
+  <text x="74" y="924" font-family="'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="800" fill="#2b59c3" letter-spacing="1">FRAMEWORK</text>
+
+  <!-- Bottom-right metric & free-energy block -->
+  <rect x="546" y="728" width="202" height="220" fill="#141414" stroke="#141414" stroke-width="3.5"/>
+  <circle cx="647" cy="804" r="46" fill="none" stroke="#f4c430" stroke-width="5"/>
+  <circle cx="647" cy="804" r="24" fill="#52c4a8"/>
+  <circle cx="647" cy="804" r="8" fill="#141414"/>
+  <text x="647" y="886" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" font-weight="700" fill="#f6f1e6" letter-spacing="1.5">MINIMIZE F</text>
+  <text x="647" y="914" text-anchor="middle" font-family="'Courier New', monospace" font-size="13" font-weight="700" fill="#f4c430">ACTIVE INFERENCE</text>
+</svg>

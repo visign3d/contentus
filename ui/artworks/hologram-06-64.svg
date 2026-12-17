@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_a64" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.72"/>
+    </pattern>
+    <pattern id="dotsLg_a64" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.2" fill="#111111" opacity="0.62"/>
+    </pattern>
+    <pattern id="checker_a64" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#111111"/>
+      <rect x="16" y="16" width="16" height="16" fill="#111111"/>
+      <rect x="16" width="16" height="16" fill="#ffffff"/>
+      <rect y="16" width="16" height="16" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_a64" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <polygon points="24,52 29,48 31,55" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+      <circle cx="80" cy="80" r="1.4" fill="#111111"/>
+      <circle cx="38" cy="36" r="1.2" fill="#111111"/>
+    </pattern>
+    <pattern id="panel_a64" width="16" height="16" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#111111" stroke-width="1.2" opacity="0.35"/>
+    </pattern>
+    <pattern id="diag_a64" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="4"/>
+    </pattern>
+    <pattern id="grid_a64" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#d9eefc"/>
+    <polygon points="84.0,38.0 88.3,63.0 110.6,50.8 93.7,69.8 117.1,79.6 91.8,78.2 98.8,102.6 84.0,82.0 69.2,102.6 76.2,78.2 50.9,79.6 74.3,69.8 57.4,50.8 79.7,63.0" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="692" y="48" width="10" height="36" rx="5" fill="#a855f7" stroke="#111111" stroke-width="1.3"/><rect x="692" y="84" width="10" height="96" rx="5" fill="#fff3f3" stroke="#111111" stroke-width="1.3"/><rect x="703" y="48" width="10" height="36" rx="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/><rect x="703" y="84" width="10" height="96" rx="5" fill="#b8a9a6" stroke="#111111" stroke-width="1.3"/><rect x="714" y="48" width="10" height="36" rx="5" fill="#ff5226" stroke="#111111" stroke-width="1.3"/><rect x="714" y="84" width="10" height="96" rx="5" fill="#a855f7" stroke="#111111" stroke-width="1.3"/><rect x="725" y="48" width="10" height="36" rx="5" fill="#0f5c2e" stroke="#111111" stroke-width="1.3"/><rect x="725" y="84" width="10" height="96" rx="5" fill="#ffcf33" stroke="#111111" stroke-width="1.3"/>
+    <g stroke="#111111" stroke-width="1.8" stroke-linecap="round">
+    <line x1="702" y1="248" x2="726" y2="248"/>
+    <line x1="714" y1="236" x2="714" y2="260"/>
+  </g>
+    <clipPath id="cclip_a64"><circle cx="246" cy="236" r="184"/></clipPath>
+    <g clip-path="url(#cclip_a64)">
+      <g transform="translate(62 52) scale(0.92)">
+    <rect width="400" height="400" fill="#111111"/>
+    <circle cx="200" cy="200" r="154" fill="none" stroke="#ffcf33" stroke-width="2"/>
+    <circle cx="200" cy="200" r="112" fill="none" stroke="#ff7eb6" stroke-width="1.8" stroke-dasharray="10 6"/>
+    <circle cx="200" cy="200" r="68" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+    <ellipse cx="200" cy="200" rx="164" ry="52" transform="rotate(-28 200 200)" fill="none" stroke="#ff5226" stroke-width="2.4"/>
+    <circle cx="200" cy="200" r="26" fill="#ffcf33" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="312" cy="144" r="16" fill="#ff5226" stroke="#ffffff" stroke-width="1.8"/>
+    <circle cx="96" cy="252" r="12" fill="#a855f7" stroke="#ffffff" stroke-width="1.8"/>
+    <rect x="34" y="34" width="22" height="22" fill="#ff7eb6"/>
+    <rect x="56" y="56" width="22" height="22" fill="#ffffff"/>
+    <rect x="344" y="344" width="22" height="22" fill="#ffcf33"/></g>
+    </g>
+    <circle cx="246" cy="236" r="184" fill="none" stroke="#111111" stroke-width="2.2"/>
+    <rect x="64" y="454" width="672" height="366" rx="68" fill="#f7fbff" stroke="#111111" stroke-width="2.2"/>
+    <rect x="86" y="476" width="628" height="202" rx="48" fill="#d9eefc" stroke="#111111" stroke-width="1.8"/>
+    <circle cx="400" cy="577" r="78" fill="#f7fbff" stroke="#111111" stroke-width="1.8"/>
+    <line x1="400" y1="516" x2="400" y2="638" stroke="#111111" stroke-width="6"/>
+    <line x1="338" y1="577" x2="462" y2="577" stroke="#ff5226" stroke-width="6"/>
+    <rect x="386" y="563" width="28" height="28" fill="#ffcf33" stroke="#111111" stroke-width="1.8"/>
+    <g stroke="#111111" stroke-width="1.8" stroke-linecap="round">
+    <line x1="136" y1="626" x2="156" y2="626"/>
+    <line x1="146" y1="616" x2="146" y2="636"/>
+  </g>
+    <g stroke="#111111" stroke-width="1.8" stroke-linecap="round">
+    <line x1="644" y1="626" x2="664" y2="626"/>
+    <line x1="654" y1="616" x2="654" y2="636"/>
+  </g>
+    <rect x="88" y="694" width="624" height="48" rx="24" fill="#f7fbff" stroke="#111111" stroke-width="1.5"/><rect x="94.0" y="695.5" width="96.3" height="45" rx="22.5" fill="#ffcf33" stroke="#111111" stroke-width="1.3"/><rect x="198.8" y="695.5" width="138.9" height="45" rx="22.5" fill="#a855f7" stroke="#111111" stroke-width="1.3"/><rect x="352.7" y="695.5" width="105.1" height="45" rx="22.5" fill="#a855f7" stroke="#111111" stroke-width="1.3"/><rect x="470.4" y="695.5" width="108.5" height="45" rx="22.5" fill="#ffcf33" stroke="#111111" stroke-width="1.3"/><rect x="588.8" y="695.5" width="70.7" height="45" rx="22.5" fill="#ffcf33" stroke="#111111" stroke-width="1.3"/>
+    <rect x="88" y="750" width="624" height="48" rx="24" fill="#f7fbff" stroke="#111111" stroke-width="1.5"/><rect x="94.0" y="751.5" width="53.9" height="45" rx="22.5" fill="#ff5226" stroke="#111111" stroke-width="1.3"/><rect x="183.7" y="751.5" width="154.1" height="45" rx="22.5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/><rect x="351.0" y="751.5" width="40.4" height="45" rx="22.5" fill="#a855f7" stroke="#111111" stroke-width="1.3"/>
+    <text x="68" y="882" font-family="sans-serif" font-size="25" font-weight="900" fill="#111111">HOLOGRAM-06 — A-H-14</text>
+    <text x="68" y="916" font-family="sans-serif" font-size="22" font-weight="800" fill="#111111">SCALE CALIBRATION: CLOTH TO VIRTUAL.</text>
+    <text x="68" y="948" font-family="monospace" font-size="16" font-weight="700" fill="#111111" opacity="0.8">DIMENSION: ARCHITECTON &amp; HOLOGRAM // CONSTRUCTED SPACE</text></svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c99" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c99" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c99" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c99" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c99" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#ffffff"/>
+    <rect x="210" y="34" width="380" height="64" rx="32" fill="#111111"/>
+    <text x="400" y="74" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#50b5ff">CTY-99 · OCEANIA</text>
+    <rect x="116" y="118" width="568" height="94" fill="#f3f1ed" stroke="#111111" stroke-width="2.2"/>
+    <text x="400" y="180" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="900" fill="#111111">SUVA</text>
+    <g transform="translate(64 232) scale(1.68 1.54)">
+    <rect width="400" height="400" fill="#141414"/>
+    <rect width="400" height="120" fill="#f3f1ed" stroke="#111111" stroke-width="1.8"/>
+    <path d="M 44 398 A 156 156 0 0 1 356 398" fill="#ffd230" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 86 398 A 114 114 0 0 1 314 398" fill="#ff84c8" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 128 398 A 72 72 0 0 1 272 398" fill="#50b5ff" stroke="#111111" stroke-width="2.2"/>
+    <path d="M 168 398 A 32 32 0 0 1 232 398" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+    <circle cx="322" cy="60" r="28" fill="#50b5ff" stroke="#111111" stroke-width="2"/></g>
+    <rect x="64" y="232" width="672" height="616" fill="none" stroke="#111111" stroke-width="2.4"/>
+    <rect x="24" y="868" width="752" height="100" fill="#ffd230" stroke="#111111" stroke-width="2.2"/>
+    <text x="52" y="916" font-family="sans-serif" font-size="26" font-weight="900" fill="#ffffff">FIJI</text>
+    <text x="52" y="950" font-family="monospace" font-size="15" fill="#50b5ff">18.1416° S, 178.4419° E · WIKIPEDIA // OSM</text></svg>

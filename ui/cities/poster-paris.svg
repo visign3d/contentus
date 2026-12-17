@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_c1" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.4" fill="#111111" opacity="0.68"/>
+    </pattern>
+    <pattern id="checker_c1" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_c1" width="84" height="84" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.1" fill="#111111"/>
+      <rect x="42" y="12" width="4" height="3" transform="rotate(24 42 12)" fill="#111111"/>
+      <circle cx="72" cy="26" r="1.6" fill="#111111"/>
+      <polygon points="22,52 28,48 30,56" fill="#111111"/>
+      <circle cx="58" cy="62" r="2.4" fill="#111111"/>
+      <rect x="14" y="72" width="3.5" height="3.5" transform="rotate(-18 14 72)" fill="#111111"/>
+    </pattern>
+    <pattern id="grid_c1" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <pattern id="diag_c1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.5"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#ffd9dc"/>
+    <rect x="30" y="30" width="740" height="940" fill="#fff6f7" stroke="#111111" stroke-width="2"/>
+    <rect x="30" y="30" width="164" height="940" fill="#ffd9dc" stroke="#111111" stroke-width="2"/>
+    <rect x="52" y="58" width="120" height="14" fill="#111111"/>
+    <rect x="116" y="138" width="108" height="44" fill="#fff6f7" stroke="#111111" stroke-width="2"/>
+    <text x="170" y="166" text-anchor="middle" font-family="monospace" font-size="16" font-weight="900" fill="#111111">CTY-01</text>
+    <text x="78" y="604" transform="rotate(-90 78 604)" font-family="sans-serif" font-size="22" font-weight="900" fill="#111111">FRANCE</text>
+    <rect x="52" y="818" width="118" height="122" fill="#111111"/>
+    <circle cx="111" cy="879" r="38" fill="#ffb703"/>
+    <g transform="translate(194 30) scale(1.44 1.24)">
+    <rect width="400" height="400" fill="#ff79c6"/>
+    <circle cx="308" cy="96" r="54" fill="#ffb703" stroke="#111111" stroke-width="2"/>
+    <rect y="318" width="400" height="82" fill="#0b5d2b" stroke="#111111" stroke-width="2"/>
+    <path d="M 186 48 L 214 48 L 236 184 L 296 318 L 246 318 A 48 48 0 0 0 154 318 L 104 318 L 164 184 Z" fill="#ff4f1f" stroke="#111111" stroke-width="2.2"/>
+    <rect x="136" y="180" width="128" height="22" fill="#fff6f7" stroke="#111111" stroke-width="1.8"/>
+    <rect x="156" y="118" width="88" height="16" fill="#ffb703" stroke="#111111" stroke-width="1.8"/>
+    <line x1="200" y1="22" x2="200" y2="48" stroke="#111111" stroke-width="4"/>
+    <path d="M 0 360 Q 100 340 200 360 T 400 360" fill="none" stroke="#ffffff" stroke-width="4"/></g>
+    <rect x="194" y="30" width="576" height="496" fill="none" stroke="#111111" stroke-width="2"/>
+    <rect x="194" y="526" width="576" height="124" fill="#ffb703" stroke="#111111" stroke-width="2"/>
+    <text x="220" y="604" font-family="sans-serif" font-size="48" font-weight="900" fill="#111111">PARIS</text>
+    <rect x="194" y="650" width="364" height="196" fill="#ff79c6" stroke="#111111" stroke-width="2"/>
+    <rect x="194" y="650" width="364" height="196" fill="url(#speckle_c1)"/>
+    <text x="220" y="758" font-family="monospace" font-size="18" font-weight="900" fill="#111111">48.8567° N, 2.3522° E</text>
+    <rect x="558" y="650" width="212" height="196" fill="#111111"/>
+    <text x="664" y="762" text-anchor="middle" font-family="Georgia,serif" font-size="78" font-style="italic" fill="#fff6f7">P</text>
+    <rect x="194" y="846" width="576" height="124" fill="#fff6f7" stroke="#111111" stroke-width="2"/>
+    <text x="220" y="902" font-family="monospace" font-size="17" font-weight="900" fill="#111111">EUROPE · FRANCE</text>
+    <text x="220" y="940" font-family="monospace" font-size="14" fill="#ff4f1f">WIKIPEDIA // OPENSTREETMAP</text></svg>

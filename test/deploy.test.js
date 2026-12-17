@@ -37,6 +37,11 @@ test('Project is 100% self-contained with zero parent-directory imports and comp
       /from\s+['"]\.\.\/web-app\//,
       `Found external web-app import in ${path.relative(APP_DIR, file)}`
     );
+    assert.doesNotMatch(
+      content,
+      /https?:\/\/(www\.)?google\.com\/maps/i,
+      `Found proprietary Google Maps URL in ${path.relative(APP_DIR, file)} — use OpenStreetMap`
+    );
   }
 
   for (const required of [
@@ -198,6 +203,10 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
       ['/manifest.webmanifest', 'application/manifest+json', false],
       ['/item-images-manifest.json', 'application/json', false],
       ['/item-images/waterproof-rear-bike-pannier-bag.png', 'image/png', false],
+      ['/artworks/oculus-01-01.svg', 'image/svg+xml', false],
+      ['/cities/paris.jpg', 'image/jpeg', false],
+      ['/cities/poster-paris.svg', 'image/svg+xml', false],
+      ['/virtual-city/sama-polis-transit-ring.svg', 'image/svg+xml', false],
       ['/styles.css?v=20261216-grid3', 'text/css', true],
       ['/logo.png', 'image/png', false],
       ['/logo-mark.png', 'image/png', false],
@@ -224,6 +233,8 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     assert.match(html, /id="btnViewCompact"/);
     assert.match(html, /id="btnViewFull"/);
     assert.match(html, /id="thumbInfoDrawer"/);
+    assert.match(html, /id="rememberedUserBox"/);
+    assert.match(html, /id="btnForgetLastUser"/);
     assert.match(html, /id="btnTidPrev"/);
     assert.match(html, /id="btnTidNext"/);
     assert.match(html, /id="btnTidClose"/);
@@ -238,12 +249,17 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     assert.match(html, /id="btnGridAdd"/);
     assert.match(html, /id="btnGridEraser"/);
     assert.match(html, /id="btnGridFullscreen"/);
+    assert.match(html, /id="btnRandomizeContent"/);
+    assert.match(html, /id="contentCountInput"/);
+    assert.match(html, /id="contentCountTotal"/);
     assert.match(html, /id="btnGridScale"/);
     assert.match(html, /id="btnGridAutoCompose"/);
     assert.match(html, /id="btnGridClear"/);
     assert.match(html, /id="btnGridGuides"/);
     assert.match(html, /id="btnGridSave"/);
     assert.match(html, /id="gridEditorModal"/);
+    assert.match(html, /id="osmMapModal"/);
+    assert.match(html, /id="osmMapModalFrame"/);
 
     // Save Grid-based mode layout and verify persistence across filter updates
     const modeRes = await fetch(`${base}/api/users/mode`, {

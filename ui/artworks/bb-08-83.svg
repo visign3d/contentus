@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000"><defs>
+    <pattern id="dots_a83" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.72"/>
+    </pattern>
+    <pattern id="dotsLg_a83" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.2" fill="#111111" opacity="0.62"/>
+    </pattern>
+    <pattern id="checker_a83" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#111111"/>
+      <rect x="16" y="16" width="16" height="16" fill="#111111"/>
+      <rect x="16" width="16" height="16" fill="#ffffff"/>
+      <rect y="16" width="16" height="16" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_a83" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <polygon points="24,52 29,48 31,55" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+      <circle cx="80" cy="80" r="1.4" fill="#111111"/>
+      <circle cx="38" cy="36" r="1.2" fill="#111111"/>
+    </pattern>
+    <pattern id="panel_a83" width="16" height="16" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#111111" stroke-width="1.2" opacity="0.35"/>
+    </pattern>
+    <pattern id="diag_a83" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="4"/>
+    </pattern>
+    <pattern id="grid_a83" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111111" stroke-width="1" opacity="0.22"/>
+    </pattern>
+  </defs>
+    <rect width="800" height="1000" fill="#ffffff"/>
+    <g transform="translate(28 28) scale(1.86 1.48)">
+      <rect width="400" height="400" fill="#fde8e8"/>
+      <circle cx="200" cy="200" r="168" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+      <text x="200" y="54" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#111111">12</text>
+      <text x="352" y="206" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#111111">3</text>
+      <text x="200" y="358" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#111111">6</text>
+      <text x="48" y="206" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#111111">9</text>
+      <text x="142" y="138" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="900" fill="#111111">ORBIT</text>
+      <text x="258" y="138" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="900" fill="none" stroke="#111111" stroke-width="1.4">ORBIT</text>
+      <text x="142" y="280" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="900" fill="none" stroke="#111111" stroke-width="1.4">ORBIT</text>
+      <text x="258" y="280" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="900" fill="#111111">ORBIT</text>
+      <rect x="174" y="174" width="52" height="52" fill="#e5b8ff" stroke="#111111" stroke-width="1.8"/>
+      <line x1="200" y1="200" x2="200" y2="86" stroke="#0a6c30" stroke-width="8" stroke-linecap="round"/>
+      <line x1="200" y1="200" x2="296" y2="200" stroke="#111111" stroke-width="7" stroke-linecap="round"/>
+      <line x1="200" y1="200" x2="200" y2="296" stroke="#ff521b" stroke-width="6" stroke-linecap="round"/>
+      <rect x="188" y="188" width="24" height="24" fill="#9be242" stroke="#111111" stroke-width="1.8"/></g>
+    <rect x="28" y="28" width="744" height="592" fill="none" stroke="#111111" stroke-width="2.4"/>
+    <rect x="0" y="644" width="276" height="62" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+    <rect x="276" y="644" width="184" height="62" fill="#0a6c30" stroke="#111111" stroke-width="1.8"/>
+    <rect x="460" y="644" width="340" height="62" fill="#ff521b" stroke="#111111" stroke-width="1.8"/>
+    <text x="20" y="684" font-family="sans-serif" font-size="24" font-weight="900" fill="#ffffff">ORBIT ✳</text>
+    <text x="294" y="684" font-family="sans-serif" font-size="24" font-weight="900" fill="#ffffff">B-P-08</text>
+    <text x="780" y="684" text-anchor="end" font-family="sans-serif" font-size="24" font-weight="900" fill="#ffffff">✳ PNEUMA &amp; BOL</text>
+    <rect x="0" y="706" width="140" height="92" fill="#0a6c30" stroke="#111111" stroke-width="1.8"/>
+    <rect x="140" y="706" width="230" height="92" fill="#baa9a6" stroke="#111111" stroke-width="1.8"/>
+    <rect x="140" y="706" width="230" height="92" fill="url(#speckle_a83)"/>
+    <rect x="370" y="706" width="210" height="92" fill="#fde8e8" stroke="#111111" stroke-width="1.8"/>
+    <path d="M 404 798 A 72 72 0 0 1 548 798" fill="#ff521b" stroke="#111111" stroke-width="2"/>
+    <path d="M 426 798 A 50 50 0 0 1 526 798" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <rect x="580" y="706" width="220" height="92" fill="url(#checker_a83)" stroke="#111111" stroke-width="1.8"/>
+    <rect x="0" y="814" width="800" height="124" fill="#0a6c30" stroke="#111111" stroke-width="2"/>
+    <polygon points="18,876 112,828 242,828 274,854 310,828 492,828 526,854 558,828 690,828 782,876 690,924 558,924 526,898 492,924 310,924 274,898 242,924 112,924" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+    <rect x="0" y="938" width="800" height="62" fill="#9be242"/>
+    <text x="400" y="978" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#ffffff" letter-spacing="2">BB-08 ✳ ATMOSPHERIC HORIZON BENEATH PALE ORB.</text></svg>
