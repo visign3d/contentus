@@ -100,6 +100,10 @@ export async function createContentusVisualizerApp(overrides = {}) {
         return null;
       }
     }
+    if (!sess.expiresAt || Date.now() >= sess.expiresAt) {
+      sessions.delete(sid);
+      return null;
+    }
     return { sid, ...sess };
   }
 
@@ -129,7 +133,12 @@ export async function createContentusVisualizerApp(overrides = {}) {
 
     return {
       ...dash,
-      personalizedRecommendations,
+      meta: { ...dash.meta, activeUserId: currentUser?.id || null },
+      users: currentUser ? [currentUser] : [],
+      suggestions: [],
+      creations: [],
+      feedbackLog: [],
+      personalizedRecommendations: currentUser ? personalizedRecommendations : dash.contents,
       auth: {
         configured: auth.isConfigured(),
         authenticated: Boolean(session && currentUser),
@@ -146,7 +155,7 @@ export async function createContentusVisualizerApp(overrides = {}) {
         config.nodeEnv === 'production' ||
         String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https';
 
-      res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
+      if (req.headers.origin === `${isSecureRequest ? 'https' : 'http'}://${req.headers.host}`) res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
       res.setHeader('Access-Control-Allow-Credentials', 'true');
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
       res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -168,6 +177,15 @@ export async function createContentusVisualizerApp(overrides = {}) {
           authConfigured: auth.isConfigured(),
           supabase: orchestrator.supabase.getStatus(),
         });
+      }
+
+      if (req.method === 'POST' && req.headers.origin &&
+          req.headers.origin !== `${isSecureRequest ? 'https' : 'http'}://${req.headers.host}`) {
+        return json(res, 403, { error: 'Cross-origin requests are forbidden' });
+      }
+      if (req.method === 'POST' && ['/api/users/mode', '/api/users/filters', '/api/users/grid', '/api/contents/interact'].includes(p)) {
+        const session = await resolveSession(req);
+        if (!session) return json(res, 401, { error: 'Sign in required' });
       }
 
       // --- REAL SUPABASE AUTH ENDPOINTS ---
@@ -267,32 +285,20 @@ export async function createContentusVisualizerApp(overrides = {}) {
       // --- VISUALIZER STATE & DATA ENDPOINTS ---
       if (req.method === 'GET' && p === '/api/state') {
         await store.reload();
-        await syncFromSupabase({ force: url.searchParams.get('refresh') === '1' });
+        await syncFromSupabase();
         const session = await resolveSession(req);
         return json(res, 200, buildAuthState(session));
       }
 
-      if (req.method === 'POST' && p === '/api/supabase/load') {
-        await store.reload();
-        const session = await resolveSession(req);
-        const report = (await syncFromSupabase({ force: true })) || {
-          configured: false,
-          error: 'Supabase credentials not configured',
-        };
-        return json(res, 200, { report, state: buildAuthState(session) });
-      }
 
-      if (req.method === 'POST' && p === '/api/domains/sync') {
-        await store.reload();
-        const session = await resolveSession(req);
-        return json(res, 200, { ok: true, state: buildAuthState(session) });
-      }
+
+
 
       if (req.method === 'POST' && p === '/api/users/mode') {
         await store.reload();
         const session = await resolveSession(req);
         const body = await readBody(req);
-        const targetUserId = session?.userId || body.userId;
+        const targetUserId = session.userId;
         const user = await orchestrator.setUserVisualizationMode(targetUserId, body.mode);
         if (session && user?.authUid) {
           await auth.upsertUserProfile(user, session.accessToken).catch(() => {});
@@ -304,7 +310,7 @@ export async function createContentusVisualizerApp(overrides = {}) {
         await store.reload();
         const session = await resolveSession(req);
         const body = await readBody(req);
-        const targetUserId = session?.userId || body.userId;
+        const targetUserId = session.userId;
         const user = await orchestrator.saveUserFilterSettings(targetUserId, body.filterSettings || body);
         if (session && user?.authUid) {
           await auth.upsertUserProfile(user, session.accessToken).catch(() => {});
@@ -316,7 +322,7 @@ export async function createContentusVisualizerApp(overrides = {}) {
         await store.reload();
         const session = await resolveSession(req);
         const body = await readBody(req);
-        const targetUserId = session?.userId || body.userId;
+        const targetUserId = session.userId;
         const user = await orchestrator.saveUserGridLayout(targetUserId, body.gridLayout || body);
         if (session && user?.authUid) {
           await auth.upsertUserProfile(user, session.accessToken).catch(() => {});
@@ -330,7 +336,7 @@ export async function createContentusVisualizerApp(overrides = {}) {
         const body = await readBody(req);
         const result = await orchestrator.interactWithContent({
           ...body,
-          userId: session?.userId || body.userId,
+          userId: session.userId,
         });
         if (session && result.user?.authUid) {
           await auth.upsertUserProfile(result.user, session.accessToken).catch(() => {});
@@ -338,28 +344,11 @@ export async function createContentusVisualizerApp(overrides = {}) {
         return json(res, 200, { result, state: buildAuthState(session) });
       }
 
-      if (req.method === 'POST' && p === '/api/contents/delete') {
-        await store.reload();
-        const session = await resolveSession(req);
-        const body = await readBody(req);
-        const removed = await orchestrator.deleteContentItem(body.contentId);
-        return json(res, 200, { removed, state: buildAuthState(session) });
-      }
 
-      if (req.method === 'POST' && p === '/api/suggest') {
-        await store.reload();
-        const session = await resolveSession(req);
-        const body = await readBody(req);
-        const suggestions = await orchestrator.suggest(body);
-        return json(res, 200, { suggestions, state: buildAuthState(session) });
-      }
 
-      if (req.method === 'POST' && p === '/api/evolve') {
-        await store.reload();
-        const session = await resolveSession(req);
-        const evolution = await orchestrator.evolveBoth({ reason: 'contentus_app_advanced_evolve' });
-        return json(res, 200, { evolution, state: buildAuthState(session) });
-      }
+
+
+
 
       if (p.startsWith('/api/')) {
         return json(res, 404, { error: `Unknown API route: ${req.method} ${p}` });

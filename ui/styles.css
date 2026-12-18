@@ -3518,3 +3518,16 @@ body[data-theme="dark"] .cmd-suggest-item.active .cmd-s-enter {
   .swiss-canvas-viewport { overflow: visible; grid-template-rows: var(--g-ruler-top) auto; padding: 6px 8px 18px 4px; }
   .ge-kind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Playable library thumbnails */
+.gi-play-btn { position:absolute; inset:auto 5px 4px auto; z-index:8; width:24px; height:24px; display:grid; place-items:center; padding:4px; border:1px solid #ffffff80; border-radius:4px; background:#15151bd9; color:#fff; cursor:pointer; pointer-events:auto; }
+.gi-play-btn svg { width:100%; height:100%; }
+.gi-play-btn:hover { background:#15151b; }
+.gi-play-btn:focus-visible { outline:3px solid #ff6a42; outline-offset:4px; }
+.tid-media-player { display:block; width:100%; border:0; margin-bottom:16px; }
+iframe.tid-media-player, video.tid-media-player { aspect-ratio:16/9; background:#111; }
+
+.grid-item:has(.gi-play-btn) .gi-tt-foot,
+.grid-item[data-view-mode="thumbnail"]:has(.gi-play-btn) .gi-content-body,
+.grid-item[data-view-mode="thumbnail"]:has(.gi-play-btn) .gi-showcase-plate,
+.grid-item[data-view-mode="thumbnail"]:has(.gi-play-btn) .gi-bleed-overlay { padding-right:36px; min-height:32px; }

@@ -11,7 +11,15 @@ current-news
 cognitive-framework
 cities-travel
 artwork
-quantum-gardening
 model-theory
 food
 virtual-city
+items
+music
+persons
+image
+text
+number
+event
+place
+video

@@ -328,15 +328,7 @@ function activeUser() {
   if (state?.auth?.authenticated && state.auth.user) {
     return state.auth.user;
   }
-  const remembered = getRememberedUser();
-  if (remembered) {
-    const matched = state?.users?.find(
-      (u) => (remembered.id && u.id === remembered.id) || (u.email && u.email.toLowerCase() === remembered.email.toLowerCase())
-    );
-    if (matched) return matched;
-    if (remembered.id) return remembered;
-  }
-  return state?.users?.find((u) => u.id === state.meta?.activeUserId) || state?.users?.[0] || null;
+  return null;
 }
 
 function domainById(id) {
@@ -744,18 +736,13 @@ async function refreshFromSupabase() {
   btn?.classList.add('spinning');
   if (btn) btn.disabled = true;
   try {
-    const res = await api('/api/supabase/load', {});
-    state = res.state;
+    state = await api('/api/state');
     try { localStorage.setItem(OFFLINE_STATE_KEY, JSON.stringify(state)); } catch {}
     updateOfflineIndicator(false);
     if (keepFiltersOn && activeFilterCount() > 0) applyFiltersToGrid();
     else render();
     precacheStateImages(state);
-    toast(
-      res.report?.error
-        ? `Supabase: ${res.report.error} (showing cache)`
-        : `Refreshed ${res.report?.pulledDomains ?? state.domains.length} domains & ${res.report?.pulledContents ?? state.contents.length} items ✓`
-    );
+    toast(`Refreshed ${state.domains.length} domains & ${state.contents.length} items ✓`);
   } catch (err) {
     updateOfflineIndicator(true);
     checkConnectivity();

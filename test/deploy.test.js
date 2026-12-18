@@ -133,6 +133,11 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
   const memoryPath = path.join(tmpDir, 'memory.json');
 
   const { server, startupSync } = await createContentusVisualizerApp({
+    authClient: {
+      isConfigured: () => true,
+      signIn: async () => ({ ok: true, profile: { id: 'test_user', authUid: 'test_user', role: 'explorer', filterSettings: {} }, session: { accessToken: 'test', expiresAt: Date.now() + 3600000 } }),
+      upsertUserProfile: async () => ({ ok: true }),
+    },
     port: 0,
     memoryPath,
     uploadsDir: path.join(tmpDir, 'uploads'),
@@ -256,17 +261,21 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
     assert.match(html, /id="osmMapModal"/);
     assert.match(html, /id="osmMapModalFrame"/);
 
+    const login = await fetch(`${base}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    assert.equal(login.status, 200);
+    const cookie = login.headers.get('set-cookie').split(';')[0];
+
     // Save Grid-based mode layout and verify persistence across filter updates
     const modeRes = await fetch(`${base}/api/users/mode`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
       body: JSON.stringify({ mode: 'grid' }),
     }).then((r) => r.json());
     assert.equal(modeRes.user.preferredMode, 'grid');
 
     const gridRes = await fetch(`${base}/api/users/grid`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
       body: JSON.stringify({
         gridLayout: {
           theme: 'editorial',
@@ -285,7 +294,7 @@ test('Standalone app boots cleanly, auto-syncs from Supabase, serves UI/logo ass
 
     const filterRes = await fetch(`${base}/api/users/filters`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
       body: JSON.stringify({ filterSettings: { domainId: 'dom_linear_type_theory', sortBy: 'newest' } }),
     }).then((r) => r.json());
     assert.equal(filterRes.user.filterSettings.gridLayout.items.length, 2, 'Saving filters must preserve saved gridLayout');

@@ -78,5 +78,10 @@ fly deploy
 - `GET /` — Content Visualizer UI (starts in Simple Mode, toggleable to Advanced Mode)
 - `GET /api/health` — Readiness/health JSON (`ok`, `domains`, `contents`, `supabase`)
 - `GET /api/state` — Hydrated visualizer state
-- `POST /api/supabase/load` — Pull latest domains, users, and contents from Supabase
 - `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` — Supabase Auth endpoints
+
+## Access controls
+
+Visitors can view public content. Saving preferences and interacting with content require a signed-in session and always act on that session's user. Public state excludes user profiles and private engine activity; signed-in state includes only the current user's profile. Remembered browser identity does not grant access.
+
+Administrator operations are available only in the creator app (`npm run start:creator`). The visualizer exposes no deletion, suggestion, evolution, or explicit synchronization endpoints. Content refresh uses the public state endpoint and its automatic sync cache. Cross-origin POST requests are rejected.

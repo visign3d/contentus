@@ -1378,7 +1378,28 @@ export function createGridModeController({
     return ['thumbnail', 'compact', 'full'].includes(layout.viewDensity) ? layout.viewDensity : 'full';
   }
 
-  function renderItemInner(item, { preview = false } = {}) {
+  function playableMedia(c) {
+    if (!c) return null;
+    const p = c.payload || {};
+    if (c.type === 'youtube_video_url') {
+      const id = p.videoId || (p.youtubeUrl || c.sourceUrl || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/)?.[1];
+      return /^[A-Za-z0-9_-]{11}$/.test(id || '') ? { kind: 'youtube', url: 'https://www.youtube.com/embed/' + id } : null;
+    }
+    const kind = c.type === 'audio_url' ? 'audio' : c.type === 'video_url' ? 'video' : null;
+    const url = kind === 'audio' ? p.audioUrl || c.sourceUrl : kind === 'video' ? p.videoUrl || c.sourceUrl : '';
+    if (!url) return null;
+    try { if (!['http:', 'https:'].includes(new URL(url, location.origin).protocol)) return null; } catch { return null; }
+    return { kind, url };
+  }
+
+  function renderItemInner(item, options = {}) {
+    const html = renderItemBody(item, options);
+    const c = item.kind === 'content' && (getState()?.contents || []).find(c => c.id === item.contentId);
+    if (!playableMedia(c) || options.preview) return html;
+    return html + `<button type="button" class="gi-play-btn" data-play-content="${esc(c.id)}" aria-label="Play ${esc(c.title)}" title="Play ${esc(c.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>`;
+  }
+
+  function renderItemBody(item, { preview = false } = {}) {
     const state = getState();
     const user = getActiveUser();
     const props = item.props || {};
@@ -2632,7 +2653,12 @@ export function createGridModeController({
         tidQuality.classList.remove('hidden');
       }
 
+      const media = playableMedia(c);
+      const player = !media ? '' : media.kind === 'youtube'
+        ? `<iframe class="tid-media-player" src="${esc(media.url)}" title="Play ${esc(c.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+        : `<${media.kind} class="tid-media-player" src="${esc(media.url)}" controls preload="none" ${media.kind === 'video' ? 'playsinline' : ''} aria-label="${esc(c.title)}"></${media.kind}>`;
       tidBody.innerHTML = `
+        ${player}
         ${
           img
             ? `<div class="tid-stage ${isArtwork ? 'is-artwork' : ''} ${isCity ? 'is-city' : ''}" data-tid-lightbox="${esc(img)}" data-tid-caption="${esc(c.title)}" title="Click to zoom">
@@ -2786,6 +2812,8 @@ export function createGridModeController({
   function closeThumbInfo() {
     if (!thumbInfoDrawer) return;
     activeInfoItemId = null;
+    tidBody?.querySelectorAll('audio, video').forEach(media => media.pause());
+    if (tidBody) tidBody.innerHTML = '';
     thumbInfoDrawer.classList.add('hidden');
     stage.classList.remove('drawer-open');
     itemsLayer.querySelectorAll('.grid-item.thumb-active').forEach((el) => el.classList.remove('thumb-active'));
@@ -2852,6 +2880,22 @@ export function createGridModeController({
   });
 
   itemsLayer.addEventListener('click', (e) => {
+    const playButton = e.target.closest('[data-play-content]');
+    if (playButton) {
+      e.preventDefault();
+      e.stopPropagation();
+      openThumbInfo(playButton.dataset.playContent);
+      const media = playableMedia((getState()?.contents || []).find(c => c.id === playButton.dataset.playContent));
+      if (media?.kind === 'youtube') {
+        const frame = tidBody?.querySelector('.tid-media-player');
+        if (frame) frame.src = media.url + '?autoplay=1';
+      } else {
+        tidBody?.querySelector('audio, video')?.play().catch(() => {});
+      }
+      tidBody?.querySelector('.tid-media-player')?.focus();
+      return;
+    }
+
     const osmBtn = e.target.closest('[data-open-osm]');
     if (osmBtn) {
       e.stopPropagation();
