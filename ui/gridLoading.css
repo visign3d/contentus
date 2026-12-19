@@ -1,0 +1,51 @@
+/* Material 3 Expressive morphing loading indicator, adapted to the app palette.
+   Reference: https://developer.android.com/develop/ui/compose/components/loading-indicator */
+.swiss-canvas-viewport { position: relative; }
+.grid-loading-cover, .grid-tile-loading {
+  --gl-primary: var(--md-sys-color-primary, #147b79);
+  color: #262722;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #f5f2ea;
+  pointer-events: none;
+}
+.grid-loading-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  min-height: 120px;
+  background: rgba(245, 242, 234, .97);
+}
+.grid-tile-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--item-bg, #f5f2ea);
+  color: var(--item-fg, #262722);
+}
+.gl-vector {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  animation: gl-expressive-rotate 4.666s linear infinite;
+}
+.grid-tile-loading .gl-vector { width: 32px; height: 32px; }
+.gl-indicator {
+  fill: var(--gl-primary);
+  animation: gl-expressive-morph 4.666s cubic-bezier(.2, 0, .1, 1) infinite;
+}
+.gl-label { font: 400 14px/20px var(--sans, system-ui); letter-spacing: .25px; }
+body[data-theme="dark"] .grid-loading-cover,
+body[data-theme="dark"] .grid-tile-loading {
+  --gl-primary: var(--md-sys-color-primary, #80d5cd);
+  background: #13172b;
+  color: #e7e4dc;
+}
+@keyframes gl-expressive-rotate { to { transform: rotate(1080deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .gl-vector, .gl-indicator { animation: none; }
+}

@@ -1,8 +1,10 @@
-import { createGridModeController } from './gridMode.js?v=20261216-grid3';
-import { createCommandSystem } from './commandSystem.js?v=20261219-cmd2';
+import { createGridModeController } from './gridMode.js?v=20261219-images1';
+import { createCommandSystem } from './commandSystem.js?v=20261219-cmd3';
 import { createGamepadController } from './gamepadController.js?v=20261219-gp3';
 import { getDomainTheme, renderDomainIconSvg } from './domainTheme.js?v=20261217-dt1';
-import { createContentPlayer } from './contentPlayer.js?v=20261219-player4';
+import { createContentPlayer } from './contentPlayer.js?v=20261219-player8';
+import { createGridLoadingIndicator } from './gridLoading.js?v=20261219-loading3';
+import { primaryContentImage } from './contentImages.js';
 
 const OFFLINE_STATE_KEY = 'contentus_app_offline_state_v1';
 const FILTERS_STORAGE_KEY = 'contentus_app_filters_v2';
@@ -20,6 +22,7 @@ let excludedDomains = new Set(); // domains hidden via `hide domain <name>`
 let selectedCategories = new Set(); // empty = All Item Categories
 let selectedTypes = new Set(); // empty = All Content Types
 let searchText = '';
+let searchTitleOnly = false;
 let savedOnly = false;
 let sortBy = 'recommended';
 let contentCountLimit = null; // null = show all matching items; positive integer = cap visible items
@@ -52,6 +55,7 @@ function loadPersistedFilters() {
     if (Array.isArray(p.categories)) selectedCategories = new Set(p.categories.filter(Boolean));
     if (Array.isArray(p.types)) selectedTypes = new Set(p.types.filter(Boolean));
     if (typeof p.search === 'string') searchText = p.search;
+    searchTitleOnly = p.searchTitleOnly === true;
     if (typeof p.savedOnly === 'boolean') savedOnly = p.savedOnly;
     if (['recommended', 'newest', 'quality', 'popular', 'random'].includes(p.sortBy)) sortBy = p.sortBy;
     if (Number.isInteger(p.contentCountLimit) && p.contentCountLimit >= 0) contentCountLimit = p.contentCountLimit;
@@ -74,6 +78,7 @@ function persistFiltersLocal() {
         categories: [...selectedCategories],
         types: [...selectedTypes],
         search: searchText,
+        searchTitleOnly,
         savedOnly,
         sortBy,
         contentCountLimit,
@@ -186,7 +191,7 @@ function precacheStateImages(curState) {
   const urls = [];
   for (const c of curState.contents) {
     const p = c.payload || {};
-    for (const candidate of [p.localImageUrl, p.imageUrl, p.thumbnailUrl, c.type === 'image_url' ? c.sourceUrl : null]) {
+    for (const candidate of [primaryContentImage(c), p.localImageUrl, p.imageUrl, p.thumbnailUrl, c.type === 'image_url' ? c.sourceUrl : null]) {
       if (candidate && (/^https?:\/\//i.test(candidate) || candidate.startsWith('/'))) urls.push(candidate);
     }
   }
@@ -397,7 +402,7 @@ function getFilteredContents({ ignorePause = false, ignoreLimit = false } = {}) 
     if (selectedTypes.size > 0 && !selectedTypes.has(c.type)) return false;
     if (savedOnly && user && !(user.savedContentIds || []).includes(c.id)) return false;
     if (q) {
-      const hay = `${c.title} ${c.summary} ${(c.tags || []).join(' ')} ${JSON.stringify(c.payload || {})}`.toLowerCase();
+      const hay = searchTitleOnly ? String(c.title || '').toLowerCase() : `${c.title} ${c.summary} ${(c.tags || []).join(' ')} ${JSON.stringify(c.payload || {})}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -702,6 +707,10 @@ async function load() {
   gridController.render();
   renderFiltersPopover();
 
+  const loading = createGridLoadingIndicator();
+  const viewport = $('#gridViewport');
+  viewport?.append(loading);
+  viewport?.setAttribute('aria-busy', 'true');
   try {
     state = await api('/api/state');
     try { localStorage.setItem(OFFLINE_STATE_KEY, JSON.stringify(state)); } catch {}
@@ -716,6 +725,8 @@ async function load() {
       }
     } catch {}
   }
+  loading.remove();
+  viewport?.removeAttribute('aria-busy');
   if (!state) return;
 
   // Prune any stale domain IDs no longer present in state
@@ -833,6 +844,7 @@ $('#btnRandomizeContent')?.addEventListener('click', randomizeContent);
 
 $('#cfSearchInput')?.addEventListener('input', (e) => {
   searchText = e.target.value;
+  searchTitleOnly = false;
   clearTimeout(searchDebounceTimer);
   searchDebounceTimer = setTimeout(() => applyFiltersToGrid(), 150);
 });
@@ -918,7 +930,7 @@ window.contentusFilters = {
     if (Array.isArray(cfg.domains)) selectedDomains = new Set(cfg.domains);
     if (Array.isArray(cfg.categories)) selectedCategories = new Set(cfg.categories);
     if (Array.isArray(cfg.types)) selectedTypes = new Set(cfg.types);
-    if (typeof cfg.search === 'string') searchText = cfg.search;
+    if (typeof cfg.search === 'string') { searchText = cfg.search; searchTitleOnly = cfg.searchTitleOnly === true; }
     if (typeof cfg.savedOnly === 'boolean') savedOnly = cfg.savedOnly;
     if (typeof cfg.sortBy === 'string') sortBy = cfg.sortBy;
     applyFiltersToGrid();
@@ -930,6 +942,7 @@ window.contentusFilters = {
     categories: [...selectedCategories],
     types: [...selectedTypes],
     search: searchText,
+    searchTitleOnly,
     savedOnly,
     sortBy,
     activeCount: activeFilterCount(),
@@ -1250,8 +1263,9 @@ const commandSystem = createCommandSystem({
     keepFiltersOn = true;
     applyFiltersToGrid();
   },
-  setSearchQuery: (q) => {
+  setSearchQuery: (q, { titleOnly = false } = {}) => {
     searchText = q;
+    searchTitleOnly = titleOnly;
     if ($('#cfSearchInput')) $('#cfSearchInput').value = q;
     if (q) keepFiltersOn = true;
     applyFiltersToGrid();

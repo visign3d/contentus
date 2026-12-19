@@ -1,4 +1,6 @@
 import { DEFAULT_SETUP, normalizeSetup, contentKind, durationPolicy, shuffled } from './contentPlayerModel.js';
+import { contentClipboardText } from './contentClipboard.js';
+import { primaryContentImage } from './contentImages.js';
 
 const KEY = 'contentus_player_setup_v1';
 const OVERRIDES_KEY = 'contentus_player_cards_v1';
@@ -24,12 +26,19 @@ export function createContentPlayer({ getContents, getCurrentView, getFiltered, 
   player.setAttribute('aria-label', 'Content Player');
   player.innerHTML = `<div class="cp-head"><strong id="cp-position"></strong><button type="button" data-action="settings" aria-label="Player settings">⚙</button><button type="button" data-action="close" aria-label="Close player">×</button></div><div class="cp-stage"></div><div class="cp-controls"><button data-action="previous" aria-label="Previous content">|◀</button><button data-action="pause">Pause</button><button data-action="stop">Stop</button><button data-action="next" aria-label="Next content">▶|</button><button data-action="fullscreen" aria-label="Toggle fullscreen">⛶</button></div><progress max="1" value="0" aria-label="Content progress"></progress><div class="cp-status" role="status" aria-live="polite"></div>`;
   document.body.append(settings, player);
+  const copyButton = document.createElement('button');
+  copyButton.type = 'button';
+  copyButton.dataset.action = 'copy';
+  copyButton.title = 'Copy all content text';
+  copyButton.setAttribute('aria-label', 'Copy all content text');
+  copyButton.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>';
+  player.querySelector('[data-action="settings"]').before(copyButton);
   const stage = player.querySelector('.cp-stage'), status = player.querySelector('.cp-status');
   const button = document.createElement('button');
   button.type = 'button'; button.className = 'appbar-icon-btn'; button.textContent = '▶';
-  button.title = 'Content Player Setup'; button.setAttribute('aria-label', 'Content Player Setup');
+  button.title = 'Play content'; button.setAttribute('aria-label', 'Play content');
   document.querySelector('.app-bar-actions')?.prepend(button);
-  button.onclick = openSettings;
+  button.onclick = start;
   function persist(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { toast('Unable to save player settings on this device.'); return false; } }
   function field(key, label, max = 86400) { return `<label>${label}<input type="number" min="0" max="${max}" step="1" name="${key}" value="${draft[key]}"></label>`; }
   function openSettings() {
@@ -110,9 +119,9 @@ export function createContentPlayer({ getContents, getCurrentView, getFiltered, 
       source = Array.isArray(ids) ? ids.map(id => getContents().find(c => c.id === id)).filter(Boolean) : [];
     }
     queue = structuredClone(source); unavailable = new Set(); index = 0; paused = false;
-    if (!queue.length) { phase = 'stopped'; toast('No contents in the selected source.'); return false; }
-    if (session.shuffle) queue = shuffled(queue);
     if (!player.open) player.showModal();
+    if (!queue.length) { stop('No contents in the selected source. Use ⚙ to choose another source.'); return false; }
+    if (session.shuffle) queue = shuffled(queue);
     if (session.fullscreen) fullscreen();
     wait(session.initialDelaySeconds, display, 'Starting'); update();
     return true;
@@ -148,6 +157,10 @@ export function createContentPlayer({ getContents, getCurrentView, getFiltered, 
     const policy = durationPolicy(c, session, override);
     stage.style.animation = session.transition === 'fade' ? `cp-fade ${session.transitionDurationMilliseconds}ms ease` : 'none';
     const heading = document.createElement('h2'); heading.textContent = c.title || 'Untitled'; stage.append(heading);
+    const primary = primaryContentImage(c);
+    if (primary && kind !== 'image') {
+      const poster = document.createElement('img'); poster.src = primary; poster.alt = c.title || ''; stage.append(poster);
+    }
     let readyCalled = false;
     const ready = () => {
       if (generation !== token || readyCalled) return;
@@ -190,7 +203,7 @@ export function createContentPlayer({ getContents, getCurrentView, getFiltered, 
       media.onplay = () => { if (generation === token && paused) setPaused(false); };
       if (!paused) media.play().catch(() => { if (generation === token) { clearTimeout(loadTimer); showStatus('Press Play on the media to begin'); } });
     } else if (kind === 'image') {
-      const url = safeUrl(p.imageUrl || c.imageUrl || c.sourceUrl || ''); if (!url) return error();
+      const url = safeUrl(primary || p.localImageUrl || p.imageUrl || c.imageUrl || c.sourceUrl || ''); if (!url) return error();
       const image = document.createElement('img'); image.alt = c.title || ''; image.onload = ready; image.onerror = error; image.src = url; stage.append(image);
     } else if (['webpage','document','interactive'].includes(kind) && (p.infographicUrl || p.documentUrl || c.sourceUrl)) {
       const url = safeUrl(p.infographicUrl || p.documentUrl || c.sourceUrl); if (!url) return error();
@@ -221,6 +234,7 @@ export function createContentPlayer({ getContents, getCurrentView, getFiltered, 
     youtubeCommand(value ? 'pauseVideo' : 'playVideo'); update();
   }
   function update() {
+    copyButton.disabled = !queue[index] || phase === 'stopped';
     player.querySelector('#cp-position').textContent = queue.length ? `Content ${index + 1} / ${queue.length}` : 'Content Player';
     player.querySelector('[data-action=pause]').textContent = paused || phase === 'stopped' ? 'Play' : 'Pause';
     player.querySelector('progress').value = total ? Math.max(0, Math.min(1, 1 - remaining / total)) : media?.duration ? media.currentTime / media.duration : 0;
@@ -234,9 +248,27 @@ export function createContentPlayer({ getContents, getCurrentView, getFiltered, 
     update();
   }, 100);
   async function fullscreen() { try { if (document.fullscreenElement) await document.exitFullscreen(); else await player.requestFullscreen(); } catch { toast('Fullscreen is unavailable.'); } }
+  async function copyContent() {
+    const text = contentClipboardText(queue[index]);
+    if (!text) return toast('This content has no text to copy.');
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+      else {
+        const field = document.createElement('textarea');
+        field.value = text; field.readOnly = true;
+        field.style.cssText = 'position:fixed;left:-10000px;top:0';
+        const previousFocus = document.activeElement;
+        player.append(field);
+        try { field.select(); if (!document.execCommand('copy')) throw new Error('Clipboard unavailable'); }
+        finally { field.remove(); previousFocus?.focus(); }
+      }
+      toast('All content text copied.');
+    } catch { toast('Unable to copy text. Check clipboard permission and try again.'); }
+  }
   player.addEventListener('click', event => {
     const action = event.target.closest('[data-action]')?.dataset.action;
     if (action === 'settings') openSettings();
+    if (action === 'copy') copyContent();
     if (action === 'close') player.close();
     if (action === 'stop') stop();
     if (action === 'previous') advance(-1);

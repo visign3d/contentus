@@ -25,3 +25,34 @@ test('play content is suggested, starts playback, and reports empty sources', as
     for (const [key, descriptor] of saved) { if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key]; }
   }
 });
+
+test('search content pipe searches names and preserves ordinary search and aliases', async () => {
+  const keys = ['document', 'window', 'localStorage'];
+  const saved = new Map(keys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: { getElementById: () => null, addEventListener() {} } });
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: {} });
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => null, setItem() {} } });
+  const searches = [];
+  try {
+    const system = createCommandSystem({
+      getState: () => ({ contents: [{ title: 'New Atlantis' }, { title: 'Porto', summary: 'Atlantis' }] }),
+      domainName: () => '',
+      setSearchQuery: (...args) => searches.push(args),
+    });
+    assert.deepEqual(system.getSuggestions('search content | atl').map(s => s.insertText), ['search content | New Atlantis']);
+    assert.equal((await system.execute('search content | New Atlantis')).ok, true);
+    assert.deepEqual(searches.at(-1), ['New Atlantis', { titleOnly: true }]);
+    assert.equal((await system.execute('/SEARCH CONTENT|Porto')).ok, true);
+    assert.deepEqual(searches.at(-1), ['Porto', { titleOnly: true }]);
+    assert.equal((await system.execute('search content | ')).ok, false);
+    assert.equal(searches.length, 2);
+    await system.execute('search Atlantis');
+    assert.deepEqual(searches.at(-1), ['Atlantis']);
+    await system.execute('find content | Porto');
+    assert.deepEqual(searches.at(-1), ['Porto', { titleOnly: true }]);
+    await system.execute('search');
+    assert.deepEqual(searches.at(-1), ['']);
+  } finally {
+    for (const [key, descriptor] of saved) { if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key]; }
+  }
+});

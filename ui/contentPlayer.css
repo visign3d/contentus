@@ -1,3 +1,43 @@
 .cp-dialog{border:1px solid #bbb8ae;border-radius:12px;background:#f5f3ee;color:#25251f;padding:24px;width:min(640px,92vw);max-height:90vh;box-sizing:border-box;box-shadow:0 20px 90px #0005;font:14px/1.5 system-ui}.cp-dialog::backdrop{background:#161810aa}.cp-dialog h2{margin:0 0 16px}.cp-dialog label{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:9px 0}.cp-dialog input,.cp-dialog select,.cp-dialog button{font:inherit;color:inherit}.cp-dialog input[type=number]{width:90px}.cp-dialog button{cursor:pointer;border:1px solid #bbb8ae;border-radius:6px;padding:8px 12px;background:#fff}.cp-head,.cp-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.cp-head{margin-bottom:14px}.cp-head h2{margin:0}.cp-options{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.cp-choices{max-height:180px;overflow:auto;border:1px solid #ccc;padding:8px}.cp-choices label{justify-content:flex-start}.cp-stage{min-height:180px;max-height:62vh;overflow:auto;margin:16px 0}.cp-stage img,.cp-stage video,.cp-stage iframe{display:block;width:100%;max-height:53vh;object-fit:contain}.cp-stage iframe{height:48vh;border:0}.cp-stage audio{width:100%}.cp-stage p{white-space:pre-wrap}.cp-dialog progress{width:100%;margin-top:12px}.cp-dialog:fullscreen{width:100%;height:100%;max-height:none;border:0;border-radius:0}.cp-dialog:fullscreen .cp-stage{max-height:75vh}.cp-status{min-height:24px}.cp-error{color:#a12727}@keyframes cp-fade{from{opacity:0}to{opacity:1}}@media(max-width:520px){.cp-options{grid-template-columns:1fr}.cp-dialog{padding:16px}}@media(prefers-reduced-motion:reduce){.cp-stage{animation:none!important}}
 
 .cp-dialog .cp-gp-focus{outline:3px solid #087cbd;outline-offset:3px}
+
+/* Dialog controls must not inherit the shared dark input background. */
+.cp-dialog {
+  --cp-surface: #f5f3ee;
+  --cp-field: #ffffff;
+  --cp-text: #25251f;
+  --cp-muted: #67685f;
+  --cp-border: #b6b6aa;
+  --cp-accent: #147b79;
+  color-scheme: light;
+  background: var(--cp-surface);
+  color: var(--cp-text);
+  border-color: var(--cp-border);
+}
+body[data-theme="dark"] .cp-dialog {
+  --cp-surface: #13172b;
+  --cp-field: #1d2438;
+  --cp-text: #eef3fa;
+  --cp-muted: #a7b3c8;
+  --cp-border: #566176;
+  --cp-accent: #80d5cd;
+  color-scheme: dark;
+}
+.cp-dialog input,
+.cp-dialog select,
+.cp-dialog button,
+.cp-dialog select option {
+  background: var(--cp-field);
+  color: var(--cp-text);
+  border-color: var(--cp-border);
+}
+.cp-dialog input::placeholder { color: var(--cp-muted); opacity: 1; }
+.cp-dialog input[type="checkbox"],
+.cp-dialog progress { accent-color: var(--cp-accent); }
+.cp-dialog fieldset,
+.cp-dialog .cp-choices { border: 1px solid var(--cp-border); border-radius: 8px; }
+.cp-dialog small { color: var(--cp-muted); }
+.cp-dialog a { color: var(--cp-accent); }
+.cp-dialog :is(input, select, button, summary, a):focus-visible,
+.cp-dialog .cp-gp-focus { outline: 2px solid var(--cp-accent); outline-offset: 3px; }

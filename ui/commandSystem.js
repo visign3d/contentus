@@ -442,14 +442,23 @@ export function createCommandSystem(ctx) {
   register({
     name: 'search',
     aliases: ['find', 'q'],
-    syntax: 'search <query>',
+    syntax: 'search content | <content_name> / search <query>',
     category: 'Filter',
-    description: 'Search titles, summaries, tags, and notes (empty clears search)',
+    description: 'Find content by name with search content | name; search query searches all text',
     completeArgs(partial) {
       const contents = ctx.getState()?.contents || [];
       const q = norm(partial);
+      const byName = String(partial || '').match(/^content(?:\s*\|\s*(.*))?$/i);
+      if (byName) {
+        const query = norm(byName[1]);
+        return contents
+          .filter(c => norm(c.title).includes(query))
+          .slice(0, 8)
+          .map(c => ({ value: `content | ${c.title}`, label: c.title, displayPrefix: 'search content | ', detail: 'Find content by name', executeOnClick: true }));
+      }
       if (!q) {
         return [
+          { value: 'content | ', label: 'content | name', detail: 'Find content by name', executeOnClick: false },
           { value: 'Flipper Zero', label: 'Flipper Zero', detail: 'Item · Hardware multi-tool' },
           { value: 'Tokyo', label: 'Tokyo', detail: 'City · Asia' },
           { value: 'Oculus', label: 'Oculus', detail: 'Artwork · Dimension' },
@@ -468,6 +477,13 @@ export function createCommandSystem(ctx) {
     },
     run(arg) {
       const text = String(arg || '').trim();
+      const byName = text.match(/^content\s*\|\s*(.*)$/i);
+      if (byName) {
+        const name = byName[1].trim();
+        if (!name) return { ok: false, message: 'Usage: search content | content_name' };
+        ctx.setSearchQuery(name, { titleOnly: true });
+        return { ok: true, message: `Find content by name → "${name}"`, close: true };
+      }
       ctx.setSearchQuery(text);
       return {
         ok: true,

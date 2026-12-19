@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node index.js",
-    "test": "node --test test/deploy.test.js test/content-player.test.js test/gamepad-player.test.js test/play-command.test.js",
+    "test": "node --test test/deploy.test.js test/content-player.test.js test/gamepad-player.test.js test/play-command.test.js test/content-clipboard.test.js test/content-images.test.js",
     "sb:login": "npx --yes supabase login",
     "sb:link": "npx --yes supabase link --project-ref gumdaltwtnuujukqkeqb",
     "sb:push": "npx --yes supabase db push --remote",

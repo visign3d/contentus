@@ -1,4 +1,6 @@
 import { getDomainTheme, renderDomainIconSvg } from './domainTheme.js?v=20261217-dt1';
+import { watchGridImages } from './gridLoading.js?v=20261219-loading3';
+import { primaryContentImage } from './contentImages.js';
 
 const PALETTE = [
   { id: 'blush_paper', label: 'Warm Blush', bg: '#f7e6de', fg: '#18181b', accent: '#c84b31' },
@@ -569,6 +571,8 @@ export function createGridModeController({
   });
 
   function resolveContentImage(c) {
+    const primary = primaryContentImage(c);
+    if (primary) return { src: primary, fallback: c.payload?.imageUrl || '', isTransparent: false };
     const manifestFile = cutoutManifest.idToFile?.[c.id];
     const localUrl = c.payload?.localImageUrl || (manifestFile ? `/item-images/${manifestFile}` : '');
     const remoteUrl = c.payload?.imageUrl || c.payload?.thumbnailUrl || c.payload?.svgDataUri || '';
@@ -1929,6 +1933,8 @@ export function createGridModeController({
       itemsLayer.innerHTML = renderedItems.map((it) => renderItemCard(it, { placement: placements.get(it.id) })).join('');
     }
 
+    watchGridImages(itemsLayer);
+
     // Refresh open Thumbnail Info Drawer (e.g., after Like/Save or filter change)
     if (activeInfoItemId) {
       renderThumbInfoDrawer();
@@ -2596,10 +2602,11 @@ export function createGridModeController({
       const isArtwork = c.domainId === 'dom_artwork';
       const isCity = c.domainId === 'dom_cities_travel' || c.type === 'travel_destination';
       // For cities, show the real Wikipedia photograph inside the Info Drawer while grid cards show the editorial vector poster
-      const img = isCity && (c.payload?.photoLocalUrl || c.payload?.photoUrl)
+      const primary = primaryContentImage(c);
+      const img = primary || (isCity && (c.payload?.photoLocalUrl || c.payload?.photoUrl)
         ? (c.payload.photoLocalUrl || c.payload.photoUrl)
-        : cardImg;
-      const fallbackImg = isCity && c.payload?.photoLocalUrl && c.payload?.photoUrl
+        : cardImg);
+      const fallbackImg = primary ? cardFallback : isCity && c.payload?.photoLocalUrl && c.payload?.photoUrl
         ? c.payload.photoUrl
         : cardFallback;
       const onErrAttr = fallbackImg ? ` onerror="this.onerror=null;this.src='${esc(fallbackImg)}'"` : '';
