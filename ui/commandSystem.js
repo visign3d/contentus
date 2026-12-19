@@ -179,6 +179,21 @@ export function createCommandSystem(ctx) {
   // =========================================================================
 
   register({
+    name: 'play',
+    syntax: 'play content',
+    category: 'Player',
+    description: 'Start playing the content using saved player settings',
+    completeArgs(partial) {
+      return rankOptions(partial, [{ value: 'content', label: 'content', detail: 'Start playing the content', executeOnClick: true }]);
+    },
+    run(arg) {
+      if (norm(arg) !== 'content') return { ok: false, message: 'Usage: play content' };
+      if (!ctx.playContent || ctx.playContent() === false) return { ok: false, message: 'No contents in the selected player source.' };
+      return { ok: true, close: true };
+    },
+  });
+
+  register({
     name: 'show',
     aliases: [],
     syntax: 'show <all|none|n|title|domain <name>>',

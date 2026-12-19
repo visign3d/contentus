@@ -11,6 +11,10 @@
  *   5  RB         - Next View Density (Thumb -> Compact -> Full)
  *   8  View (⧉)   - Toggle Fullscreen
  *   9  Menu (≡)   - Toggle Dark / Light theme
+ *   10 L3        - Open Content Player Setup
+ *   Player open: Left Stick navigates controls, L3 focuses Play/Pause,
+ *                A activates focused control, B Close, X Stop, Y/Menu Settings,
+ *                LB/RB or D-Pad Left/Right Previous/Next, View Fullscreen.
  *   12 D-Pad Up   - Navigate up / previous suggestion
  *   13 D-Pad Down - Navigate down / next suggestion
  *   14 D-Pad Left - Navigate left / previous item in Details Panel
@@ -35,6 +39,7 @@ export function createGamepadController(ctx) {
   let prevButtons = [];
   // Directional repeat timers
   let heldDir = null;
+  let heldSource = null;
   let nextRepeatAt = 0;
 
   const badgeEl = document.getElementById('gamepadBadge');
@@ -130,7 +135,8 @@ export function createGamepadController(ctx) {
     return Boolean(el && !el.classList.contains('hidden'));
   }
 
-  function handleDirection(dir) {
+  function handleDirection(dir, source = 'dpad') {
+    if (ctx.playerDirection?.(dir, source)) return;
     // 1. If Command Line dropdown is open, navigate suggestions
     if (ctx.isCommandOpen?.()) {
       const input = document.getElementById('cmdInput');
@@ -164,6 +170,7 @@ export function createGamepadController(ctx) {
   }
 
   function handleButtonPress(btnIdx) {
+    if (ctx.playerButton?.(btnIdx)) return;
     switch (btnIdx) {
       case 0: {
         // A — Confirm / Open / Launch
@@ -275,7 +282,7 @@ export function createGamepadController(ctx) {
     badgeEl.classList.toggle('hidden', !connected);
     if (connected) {
       const shortName = /xbox/i.test(label) ? 'Xbox Controller' : (label || 'Gamepad');
-      badgeEl.title = `${shortName} connected — D-Pad/Stick: Navigate · A: Open · B: Back · LB/RB: View · X: Randomize · Y: Command · Menu: Theme · View: Fullscreen`;
+      badgeEl.title = `${shortName} connected — D-Pad/Stick: Navigate · A: Open · B: Back · LB/RB: View · X: Randomize · Y: Command · Menu: Theme · View: Fullscreen · L3: Player`;
       badgeEl.setAttribute('aria-label', `${shortName} connected`);
     }
   }
@@ -320,29 +327,40 @@ export function createGamepadController(ctx) {
     const ax0 = gp.axes?.[0] ?? 0;
     const ax1 = gp.axes?.[1] ?? 0;
     let dir = null;
-    if (buttons[12]?.pressed || ax1 < -DEADZONE) dir = 'up';
-    else if (buttons[13]?.pressed || ax1 > DEADZONE) dir = 'down';
-    else if (buttons[14]?.pressed || ax0 < -DEADZONE) dir = 'left';
-    else if (buttons[15]?.pressed || ax0 > DEADZONE) dir = 'right';
+    let source = 'dpad';
+    if (buttons[12]?.pressed) dir = 'up';
+    else if (buttons[13]?.pressed) dir = 'down';
+    else if (buttons[14]?.pressed) dir = 'left';
+    else if (buttons[15]?.pressed) dir = 'right';
+    else {
+      source = 'stick';
+      if (Math.max(Math.abs(ax0), Math.abs(ax1)) > DEADZONE) {
+        dir = Math.abs(ax0) > Math.abs(ax1) ? (ax0 > 0 ? 'right' : 'left') : (ax1 > 0 ? 'down' : 'up');
+      }
+    }
 
     if (dir) {
-      if (dir !== heldDir) {
+      if (dir !== heldDir || source !== heldSource) {
         heldDir = dir;
-        handleDirection(dir);
+        heldSource = source;
+        handleDirection(dir, source);
         nextRepeatAt = now + STICK_REPEAT_INITIAL_MS;
       } else if (now >= nextRepeatAt) {
-        handleDirection(dir);
+        handleDirection(dir, source);
         nextRepeatAt = now + STICK_REPEAT_RATE_MS;
       }
     } else {
       heldDir = null;
+      heldSource = null;
     }
 
     // 3. Right Stick smooth vertical scroll (axis 3)
     const ry = gp.axes?.[3] ?? 0;
     if (Math.abs(ry) > DEADZONE) {
       const delta = Math.sign(ry) * Math.pow((Math.abs(ry) - DEADZONE) / (1 - DEADZONE), 1.4) * SCROLL_SPEED_PX;
-      if (isModalVisible('thumbInfoDrawer') && !isModalVisible('infographicModal')) {
+      if (ctx.playerScroll?.(delta)) {
+        // The player owns scrolling while either of its dialogs is open.
+      } else if (isModalVisible('thumbInfoDrawer') && !isModalVisible('infographicModal')) {
         document.getElementById('tidBody')?.scrollBy(0, delta);
       } else {
         viewportEl?.scrollBy(0, delta);
@@ -364,6 +382,7 @@ export function createGamepadController(ctx) {
     }
     prevButtons = [];
     heldDir = null;
+    heldSource = null;
   }
 
   function onConnected(gp) {

@@ -1,7 +1,8 @@
 import { createGridModeController } from './gridMode.js?v=20261216-grid3';
-import { createCommandSystem } from './commandSystem.js?v=20261216-cmd1';
-import { createGamepadController } from './gamepadController.js?v=20261217-gp1';
+import { createCommandSystem } from './commandSystem.js?v=20261219-cmd2';
+import { createGamepadController } from './gamepadController.js?v=20261219-gp3';
 import { getDomainTheme, renderDomainIconSvg } from './domainTheme.js?v=20261217-dt1';
+import { createContentPlayer } from './contentPlayer.js?v=20261219-player4';
 
 const OFFLINE_STATE_KEY = 'contentus_app_offline_state_v1';
 const FILTERS_STORAGE_KEY = 'contentus_app_filters_v2';
@@ -1172,6 +1173,7 @@ $('#lightbox')?.addEventListener('click', (e) => {
 
 // Command System + Floating Command Line with Auto-Suggestion (Ctrl+K or /)
 const commandSystem = createCommandSystem({
+  playContent: () => contentPlayer.play(),
   getState: () => state,
   domainName: (id) => (state?.domains || []).find((d) => d.id === id)?.name || id,
   getCategories: () => {
@@ -1313,8 +1315,18 @@ const commandSystem = createCommandSystem({
   toast,
 });
 
+const contentPlayer = createContentPlayer({
+  getContents: () => state?.contents || [],
+  getCurrentView: () => getFilteredContents(),
+  getFiltered: () => getFilteredContents({ ignorePause: true, ignoreLimit: true }),
+  toast,
+});
+
 // Xbox / Standard Gamepad Controller Support (Web Gamepad API)
 const gamepadController = createGamepadController({
+  playerButton: (index) => contentPlayer.handleGamepadButton(index),
+  playerDirection: (direction, source) => contentPlayer.handleGamepadDirection(direction, source),
+  playerScroll: (delta) => contentPlayer.handleGamepadScroll(delta),
   openTileInfo: (itemId) => gridController.openThumbInfo(itemId),
   getViewDensity: () => gridController.getViewDensity(),
   setViewDensity: (density) => gridController.setViewDensity(density),
