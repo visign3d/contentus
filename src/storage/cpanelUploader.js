@@ -14,13 +14,13 @@ import crypto from 'node:crypto';
 export class CpanelUploader {
   constructor(config = {}) {
     this.uploadsDir = config.uploadsDir;
-    this.uploadUrl = config.cpanelUploadUrl || process.env.CPANEL_UPLOAD_URL || 'https://samaversum.com';
+    this.uploadUrl = config.cpanelUploadUrl || process.env.CPANEL_UPLOAD_URL || 'https://samaversum.com/uploads/upload.php';
     this.authToken = config.cpanelAuthToken || process.env.CPANEL_AUTH_TOKEN || '';
-    this.remoteDir = config.cpanelDir || process.env.CPANEL_DIR || '/public_html/uploads';
+    this.remoteDir = config.cpanelDir || process.env.CPANEL_DIR || '/public_html/uploads/contentus';
     this.publicBaseUrl = (
       config.cpanelPublicBaseUrl ||
       process.env.CPANEL_PUBLIC_BASE_URL ||
-      'https://samaversum.com/uploads'
+      'https://samaversum.com/uploads/contentus'
     ).replace(/\/$/, '');
   }
 
@@ -76,13 +76,18 @@ export class CpanelUploader {
     if (pushToCpanel && this.authToken) {
       remote.attempted = true;
       try {
+        const normalizedSubdir = String(this.remoteDir || '')
+          .replace(/^\/?public_html\/uploads(?:\/contentus)?\/?/i, '')
+          .replace(/^\/+|\/+$/g, '');
         const form = new FormData();
         form.append('dir', this.remoteDir);
+        form.append('subdir', normalizedSubdir === 'contentus' ? '' : normalizedSubdir);
+        form.append('filename', uniqueName);
         form.append('file-1', new Blob([fileBuf], { type: mimeType }), uniqueName);
 
-        const authHeader = this.authToken.toLowerCase().startsWith('cpanel ')
+        const authHeader = /^(?:bearer|cpanel)\s+/i.test(this.authToken)
           ? this.authToken
-          : `cpanel ${this.authToken}`;
+          : `Bearer ${this.authToken}`;
 
         const res = await fetch(this.uploadUrl, {
           method: 'POST',
@@ -90,11 +95,14 @@ export class CpanelUploader {
           body: form,
         });
 
-        if (!res.ok) {
-          remote.error = `cPanel HTTP ${res.status}`;
+        let payload = null;
+        try { payload = await res.json(); } catch {}
+
+        if (!res.ok || (payload && payload.ok === false)) {
+          remote.error = payload?.error || `cPanel HTTP ${res.status}`;
         } else {
           remote.ok = true;
-          remote.url = `${this.publicBaseUrl}/${encodeURIComponent(uniqueName)}`;
+          remote.url = payload?.url || `${this.publicBaseUrl}/${encodeURIComponent(uniqueName)}`;
         }
       } catch (err) {
         remote.error = err.message || 'cpanel_upload_failed';

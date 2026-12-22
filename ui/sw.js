@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'contentus-app-shell-v15';
+const SHELL_CACHE = 'contentus-app-shell-v16';
 const DATA_CACHE = 'contentus-app-data-v2';
 const MEDIA_CACHE = 'contentus-app-media-v1';
 const MAX_MEDIA_ENTRIES = 80;
@@ -6,15 +6,15 @@ const MAX_MEDIA_ENTRIES = 80;
 const SHELL_ASSETS = [
   '/',
   '/help',
-  '/styles.css?v=20261216-grid3',
-  '/app.js?v=20261219-search1',
-  '/gridMode.js?v=20261219-images1',
+  '/styles.css?v=20261222-hover1',
+  '/app.js?v=20261222-hover1',
+  '/gridMode.js?v=20261222-hover1',
   '/contentImages.js',
   '/gridLoading.js?v=20261219-loading3',
   '/gridLoading.css?v=20261219-loading3',
   '/contentPlayer.js?v=20261219-player8',
   '/contentClipboard.js',
-  '/commandSystem.js?v=20261219-cmd3',
+  '/commandSystem.js?v=20261222-hover1',
   '/gamepadController.js?v=20261219-gp3',
   '/contentPlayerModel.js',
   '/contentPlayer.css?v=20261219-player5',

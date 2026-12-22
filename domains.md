@@ -23,3 +23,5 @@ number
 event
 place
 video
+virtual-id
+architecton

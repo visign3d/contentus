@@ -24,7 +24,7 @@ export function normalizeSetup(input = {}) {
   return out;
 }
 export function contentKind(c) {
-  return ({ image_url: 'image', youtube_video_url: 'video', video_url: 'video', audio_url: 'audio', twitter_link: 'webpage', news: 'text', travel_destination: 'text', infographic: 'interactive' })[c.type] || (Object.hasOwn(DEFAULT_SETUP.contentDurations, c.type) ? c.type : 'text');
+  return ({ image_url: 'image', virtual_id: 'image', youtube_video_url: 'video', video_url: 'video', audio_url: 'audio', twitter_link: 'webpage', news: 'text', travel_destination: 'text', infographic: 'interactive', model_3d: 'interactive' })[c.type] || (Object.hasOwn(DEFAULT_SETUP.contentDurations, c.type) ? c.type : 'text');
 }
 export function durationPolicy(c, setup, override = c.playerSetup) {
   const kind = contentKind(c);

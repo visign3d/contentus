@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { renderVirtualIdSvgDataUri } from './virtualIdArt.js';
 
 export const CONTENT_TYPES = [
   'text',
@@ -9,6 +10,8 @@ export const CONTENT_TYPES = [
   'travel_destination',
   'audio_url',
   'infographic',
+  'virtual_id',
+  'model_3d',
 ];
 
 export const CONTENT_TYPE_META = {
@@ -20,6 +23,8 @@ export const CONTENT_TYPE_META = {
   travel_destination: { label: 'Travel Destination', icon: '◎', color: '#34d399', description: 'City, place, urban morphology & sensory field guide' },
   audio_url: { label: 'Audio URL', icon: '♪', color: '#f472b6', description: 'Audio track, soundscape, podcast, or voice memo URL' },
   infographic: { label: 'Infographic', icon: '▦', color: '#22d3ee', description: 'Structured visual infographic with stats, steps & exportable SVG' },
+  virtual_id: { label: 'Virtual ID', icon: '⬡', color: '#38bdf8', description: 'Virtual identity card with private secret ID, public ID, name, and image' },
+  model_3d: { label: '3D Model', icon: '⬢', color: '#f59e0b', description: 'Interactive 3D GLB model with optional parametric architectural metadata' },
 };
 
 export const VISUALIZATION_MODES = ['simple', 'grid'];
@@ -57,13 +62,28 @@ export function extractTwitterMeta(url) {
 }
 
 /**
+ * Strip private Creator-only fields (such as virtual_id secretId) before serving publicly in Visualizer.
+ */
+export function stripPrivateContentFields(content) {
+  if (!content || typeof content !== 'object') return content;
+  if (content.type !== 'virtual_id' || !content.payload || typeof content.payload !== 'object') {
+    return content;
+  }
+  if (!('secretId' in content.payload) && !('secret_id' in content.payload)) {
+    return content;
+  }
+  const { secretId: _s1, secret_id: _s2, ...publicPayload } = content.payload;
+  return { ...content, payload: publicPayload };
+}
+
+/**
  * Normalize and validate a Content model instance across all 7 content types.
  */
 export function createContentModel(input = {}) {
   const now = new Date().toISOString();
   const type = CONTENT_TYPES.includes(input.type) ? input.type : 'text';
   const rawPayload = input.payload || {};
-  const sourceUrl = String(input.sourceUrl || rawPayload.url || rawPayload.imageUrl || rawPayload.youtubeUrl || rawPayload.twitterUrl || rawPayload.articleUrl || rawPayload.audioUrl || '').trim();
+  const sourceUrl = String(input.sourceUrl || rawPayload.url || rawPayload.image || rawPayload.imageUrl || rawPayload.youtubeUrl || rawPayload.twitterUrl || rawPayload.articleUrl || rawPayload.audioUrl || '').trim();
 
   let payload = {};
   switch (type) {
@@ -193,6 +213,38 @@ export function createContentModel(input = {}) {
         steps,
         imageUrl: String(rawPayload.imageUrl || sourceUrl || ''),
         svgDataUri: rawPayload.svgDataUri || renderInfographicSvgDataUri({ headline, subtitle, stats, steps, accentColor }),
+      };
+      break;
+    }
+
+    case 'virtual_id': {
+      const name = String(rawPayload.name || input.name || input.title || '').trim();
+      const publicId = String(rawPayload.publicId ?? rawPayload.public_id ?? input.publicId ?? '').trim();
+      const secretId = String(rawPayload.secretId ?? rawPayload.secret_id ?? input.secretId ?? '').trim();
+      const imageSalt = String(rawPayload.imageSalt ?? input.imageSalt ?? '').trim();
+      const rawImage = String(rawPayload.image || rawPayload.imageUrl || input.image || sourceUrl || '').trim();
+      const image = rawImage || renderVirtualIdSvgDataUri({ publicId, name, salt: imageSalt });
+      payload = {
+        ...(secretId ? { secretId } : {}),
+        publicId,
+        name,
+        image,
+        imageUrl: image,
+        ...(imageSalt ? { imageSalt } : {}),
+      };
+      break;
+    }
+
+    case 'model_3d': {
+      const modelUrl = String(rawPayload.modelUrl || rawPayload.glbUrl || sourceUrl || '').trim();
+      const thumbnailUrl = String(rawPayload.thumbnailUrl || rawPayload.imageUrl || '').trim();
+      payload = {
+        modelUrl,
+        format: String(rawPayload.format || 'glb'),
+        elementType: String(rawPayload.elementType || ''),
+        params: rawPayload.params && typeof rawPayload.params === 'object' ? rawPayload.params : {},
+        ...(thumbnailUrl ? { thumbnailUrl, imageUrl: thumbnailUrl } : {}),
+        notes: String(rawPayload.notes || input.summary || ''),
       };
       break;
     }

@@ -11,9 +11,10 @@ const IMAGES = [
   ['cnt_item_0813', 'Sand Hourglass Visual Timer (15 & 30 Min)', '0813-sand-hourglass-visual-timer-15-30-min.jpg'],
   ['cnt_city_0024', 'Porto', 'porto-portugal-city-infographic.jpg'],
 ];
+const CPANEL_CONTENT_IMAGES_BASE = 'https://samaversum.com/uploads/contentus/content-images';
 const normalize = title => String(title || '').trim().toLowerCase().replace(/\s+/g, ' ');
-const byId = new Map(IMAGES.map(([id, , file]) => [id, `/content-images/${file}`]));
-const byTitle = new Map(IMAGES.map(([, title, file]) => [normalize(title), `/content-images/${file}`]));
+const byId = new Map(IMAGES.map(([id, , file]) => [id, `${CPANEL_CONTENT_IMAGES_BASE}/${file}`]));
+const byTitle = new Map(IMAGES.map(([, title, file]) => [normalize(title), `${CPANEL_CONTENT_IMAGES_BASE}/${file}`]));
 export function primaryContentImage(content) {
   return byId.get(content?.id) || byTitle.get(normalize(content?.title)) || '';
 }

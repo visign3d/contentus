@@ -17,6 +17,27 @@ const PALETTE = [
 
 const GAP_PX = { xs: 4, s: 8, m: 12, l: 16 };
 
+function build3dViewerUrl(c) {
+  const p = c?.payload || {};
+  const q = new URLSearchParams();
+  if (p.elementType) q.set('element', String(p.elementType));
+  if (p.params && typeof p.params === 'object' && Object.keys(p.params).length) {
+    q.set('params', JSON.stringify(p.params));
+  }
+  const src = p.modelUrl || c?.sourceUrl || '';
+  if (src) q.set('src', String(src));
+  return `/3d-viewer.html?${q.toString()}`;
+}
+
+function isModel3dContent(c) {
+  const p = c?.payload || {};
+  return Boolean(
+    c?.type === 'model_3d' ||
+    p.elementType ||
+    /\.glb(?:$|\?)/i.test(String(p.modelUrl || c?.sourceUrl || ''))
+  );
+}
+
 const esc = (s) =>
   String(s ?? '')
     .replaceAll('&', '&amp;')
@@ -570,13 +591,16 @@ export function createGridModeController({
     if (e.target === infographicModal) closeInAppInfographic();
   });
 
+  const CPANEL_CONTENTUS_BASE = 'https://samaversum.com/uploads/contentus';
+
   function resolveContentImage(c) {
     const primary = primaryContentImage(c);
     if (primary) return { src: primary, fallback: c.payload?.imageUrl || '', isTransparent: false };
     const manifestFile = cutoutManifest.idToFile?.[c.id];
     const localUrl = c.payload?.localImageUrl || (manifestFile ? `/item-images/${manifestFile}` : '');
-    const remoteUrl = c.payload?.imageUrl || c.payload?.thumbnailUrl || c.payload?.svgDataUri || '';
-    const src = localUrl || remoteUrl;
+    const hostedFromManifest = manifestFile ? `${CPANEL_CONTENTUS_BASE}/item-images/${manifestFile}` : '';
+    const remoteUrl = c.payload?.imageUrl || hostedFromManifest || c.payload?.thumbnailUrl || c.payload?.svgDataUri || '';
+    const src = remoteUrl || localUrl;
     const isTransparent = Boolean(
       c.payload?.hasAlpha ||
       c.domainId === 'dom_items' ||
@@ -584,7 +608,7 @@ export function createGridModeController({
       String(src).includes('/item-images/') ||
       String(src).includes('/transparent/')
     );
-    return { src, fallback: remoteUrl && remoteUrl !== src ? remoteUrl : '', isTransparent };
+    return { src, fallback: localUrl && localUrl !== src ? localUrl : '', isTransparent };
   }
 
   // Live animation state for procedural VIDEO + ALPHA tiles
@@ -1485,7 +1509,7 @@ export function createGridModeController({
                 <button type="button" class="gi-mini-btn" data-act="like" data-id="${esc(c.id)}">${liked ? '♥' : '♡'} ${c.metrics?.likes ?? 0}</button>
                 <button type="button" class="gi-mini-btn" data-act="save" data-id="${esc(c.id)}">${saved ? '★' : '☆'} ${c.metrics?.saves ?? 0}</button>
               </div>
-              ${extUrl ? `<a class="gi-mini-btn" href="${esc(extUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
+              ${isModel3dContent(c) ? `<button type="button" class="gi-mini-btn" data-open-3d="${esc(c.id)}">Open 3D ↗</button>` : extUrl ? `<a class="gi-mini-btn" href="${esc(extUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
             </div>
           </div>`;
       }
@@ -1546,7 +1570,7 @@ export function createGridModeController({
             </div>
             <div style="display:flex; gap:4px; align-items:center;">
               ${wikiUrl ? `<a class="gi-mini-btn" href="${esc(wikiUrl)}" target="_blank" rel="noopener">Wiki ↗</a>` : ''}
-              ${cityCoords ? `<button type="button" class="gi-mini-btn" data-open-osm="${esc(c.id)}">Map</button>` : !wikiUrl && extUrl ? `<a class="gi-mini-btn" href="${esc(extUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
+              ${isModel3dContent(c) ? `<button type="button" class="gi-mini-btn" data-open-3d="${esc(c.id)}">Open 3D ↗</button>` : cityCoords ? `<button type="button" class="gi-mini-btn" data-open-osm="${esc(c.id)}">Map</button>` : !wikiUrl && extUrl ? `<a class="gi-mini-btn" href="${esc(extUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
             </div>
           </div>
         </div>`;
@@ -2601,6 +2625,7 @@ export function createGridModeController({
       const { src: cardImg, fallback: cardFallback } = resolveContentImage(c);
       const isArtwork = c.domainId === 'dom_artwork';
       const isCity = c.domainId === 'dom_cities_travel' || c.type === 'travel_destination';
+      const isVirtualId = c.type === 'virtual_id';
       // For cities, show the real Wikipedia photograph inside the Info Drawer while grid cards show the editorial vector poster
       const primary = primaryContentImage(c);
       const img = primary || (isCity && (c.payload?.photoLocalUrl || c.payload?.photoUrl)
@@ -2613,15 +2638,18 @@ export function createGridModeController({
       const categoryLabel = c.payload?.category || dom?.name || c.domainId;
       const material =
         c.payload?.material ||
+        (isVirtualId && c.payload?.name ? `NAME · ${c.payload.name}` : '') ||
         (isArtwork ? [c.payload?.medium, c.payload?.palette].filter(Boolean).join(' · ') : '') ||
         (isCity ? [c.payload?.country, c.payload?.region].filter(Boolean).join(' · ') : '') ||
         c.payload?.sections?.find((s) => /material/i.test(s.beat || ''))?.copy ||
         '';
-      const editionLine = isArtwork
-        ? [c.payload?.archiveRef, c.payload?.surfaceLayer, c.payload?.dimensionsMm ? `${c.payload.dimensionsMm} mm` : ''].filter(Boolean).join(' · ') || c.payload?.edition || ''
-        : isCity && c.payload?.coordinates
-          ? c.payload.coordinates
-          : '';
+      const editionLine = isVirtualId
+        ? (c.payload?.publicId ? `PUBLIC ID · ${c.payload.publicId}` : '')
+        : isArtwork
+          ? [c.payload?.archiveRef, c.payload?.surfaceLayer, c.payload?.dimensionsMm ? `${c.payload.dimensionsMm} mm` : ''].filter(Boolean).join(' · ') || c.payload?.edition || ''
+          : isCity && c.payload?.coordinates
+            ? c.payload.coordinates
+            : '';
       const sections = Array.isArray(c.payload?.sections) ? c.payload.sections : [];
       const tags = Array.isArray(c.tags) ? c.tags : [];
       const liked = user?.likedContentIds?.includes(c.id);
@@ -2690,6 +2718,23 @@ export function createGridModeController({
             : ''
         }
         ${
+          isModel3dContent(c)
+            ? `<div class="tid-map-card">
+                <div class="tid-map-head">
+                  <span>INTERACTIVE 3D PROCEDURAL VIEWER</span>
+                  <button type="button" class="tid-map-expand-btn" data-open-3d="${esc(c.id)}">Full Screen ↗</button>
+                </div>
+                <iframe
+                  class="tid-map-iframe"
+                  style="height:320px"
+                  src="${esc(build3dViewerUrl(c))}"
+                  title="3D procedural view of ${esc(c.title)}"
+                  loading="lazy"
+                ></iframe>
+              </div>`
+            : ''
+        }
+        ${
           isCity && osm.embedUrl
             ? `<div class="tid-map-card">
                 <div class="tid-map-head">
@@ -2734,7 +2779,7 @@ export function createGridModeController({
           <div style="display:flex; gap:6px; align-items:center;">
             ${infographicUrl ? `<button type="button" class="tid-act-btn primary-link" data-open-infographic="${esc(c.id)}">Infographic →</button>` : ''}
             ${wikiUrl ? `<a class="tid-act-btn primary-link" href="${esc(wikiUrl)}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ''}
-            ${isCity && osm.coords ? `<button type="button" class="tid-act-btn" data-open-osm="${esc(c.id)}">Map</button>` : !wikiUrl && !infographicUrl && extUrl ? `<a class="tid-act-btn" href="${esc(extUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
+            ${isModel3dContent(c) ? `<button type="button" class="tid-act-btn primary-link" data-open-3d="${esc(c.id)}">Open 3D Viewer →</button>` : isCity && osm.coords ? `<button type="button" class="tid-act-btn" data-open-osm="${esc(c.id)}">Map</button>` : !wikiUrl && !infographicUrl && extUrl ? `<a class="tid-act-btn" href="${esc(extUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ''}
           </div>
         </div>`;
       return;
@@ -2838,6 +2883,19 @@ export function createGridModeController({
   btnTidPrev?.addEventListener('click', () => stepThumbInfo(-1));
   btnTidNext?.addEventListener('click', () => stepThumbInfo(1));
   tidBody?.addEventListener('click', (e) => {
+    const open3dBtn = e.target.closest('[data-open-3d]');
+    if (open3dBtn) {
+      e.stopPropagation();
+      const c = (getState()?.contents || []).find((x) => x.id === open3dBtn.dataset.open3d);
+      if (c && isModel3dContent(c)) {
+        openInAppInfographic({
+          title: c.title,
+          subtitle: `${domainById(c.domainId)?.name || 'procedural-3d'} · Procedural 3D Viewer`,
+          url: build3dViewerUrl(c),
+        });
+      }
+      return;
+    }
     const infoBtn = e.target.closest('[data-open-infographic]');
     if (infoBtn) {
       e.stopPropagation();
@@ -2851,6 +2909,7 @@ export function createGridModeController({
       }
       return;
     }
+
     const osmBtn = e.target.closest('[data-open-osm]');
     if (osmBtn) {
       e.stopPropagation();
@@ -2900,6 +2959,20 @@ export function createGridModeController({
         tidBody?.querySelector('audio, video')?.play().catch(() => {});
       }
       tidBody?.querySelector('.tid-media-player')?.focus();
+      return;
+    }
+
+    const open3dBtn = e.target.closest('[data-open-3d]');
+    if (open3dBtn) {
+      e.stopPropagation();
+      const c = (getState()?.contents || []).find((x) => x.id === open3dBtn.dataset.open3d);
+      if (c && isModel3dContent(c)) {
+        openInAppInfographic({
+          title: c.title,
+          subtitle: `${domainById(c.domainId)?.name || 'procedural-3d'} · Procedural 3D Viewer`,
+          url: build3dViewerUrl(c),
+        });
+      }
       return;
     }
 
@@ -2972,6 +3045,27 @@ export function createGridModeController({
     const itemEl = e.target.closest('[data-item-id]');
     if (!itemEl) return;
     const id = itemEl.dataset.itemId;
+
+      const layoutItem = renderedItems.find((it) => it.id === id) || layout.items.find((it) => it.id === id);
+      const linkedContentId = layoutItem?.props?.contentId || id;
+      const linkedContent = (getState()?.contents || []).find((x) => x.id === linkedContentId);
+
+      // In View mode, clicking any procedural-3d / model_3d card or thumbnail opens the Three.js Procedural 3D Viewer directly
+      if (
+        widgetMode === 'view' &&
+        linkedContent &&
+        isModel3dContent(linkedContent) &&
+        !e.target.closest('button, a, input')
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        openInAppInfographic({
+          title: linkedContent.title,
+          subtitle: `${domainById(linkedContent.domainId)?.name || 'procedural-3d'} · Procedural 3D Viewer`,
+          url: build3dViewerUrl(linkedContent),
+        });
+        return;
+      }
 
     // In View mode, clicking any Thumbnail or Compact mosaic widget opens the right-side Info Drawer
     if (

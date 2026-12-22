@@ -8,6 +8,7 @@ import { MemoryStore } from './src/store/memoryStore.js';
 import { LLMBridge } from './src/llm/llmBridge.js';
 import { ContentusOrchestrator } from './src/engines/orchestrator.js';
 import { loadSupabaseCredentials } from './src/store/supabaseClient.js';
+import { stripPrivateContentFields } from './src/models/schemas.js';
 import { SupabaseAuthClient } from './supabaseAuth.js';
 
 const SESSION_COOKIE = 'contentus_sid';
@@ -29,6 +30,8 @@ const MIME_MAP = {
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.glb': 'model/gltf-binary',
+  '.gltf': 'model/gltf+json',
 };
 
 export async function createContentusVisualizerApp(overrides = {}) {
@@ -131,14 +134,18 @@ export async function createContentusVisualizerApp(overrides = {}) {
       ? orchestrator.getPersonalizedContentForUser(currentUser.id)
       : dash.personalizedRecommendations;
 
+    const publicContents = (dash.contents || []).map(stripPrivateContentFields);
+    const publicRecommendations = (currentUser ? personalizedRecommendations : dash.contents || []).map(stripPrivateContentFields);
+
     return {
       ...dash,
+      contents: publicContents,
       meta: { ...dash.meta, activeUserId: currentUser?.id || null },
       users: currentUser ? [currentUser] : [],
       suggestions: [],
       creations: [],
       feedbackLog: [],
-      personalizedRecommendations: currentUser ? personalizedRecommendations : dash.contents,
+      personalizedRecommendations: publicRecommendations,
       auth: {
         configured: auth.isConfigured(),
         authenticated: Boolean(session && currentUser),
@@ -368,6 +375,7 @@ export async function createContentusVisualizerApp(overrides = {}) {
       const target =
         p === '/' ? '/index.html' :
         (p === '/help' || p === '/help/') ? '/help.html' :
+        (p === '/3d-viewer' || p === '/3d-viewer/') ? '/3d-viewer.html' :
         p;
       const full = path.resolve(UI_DIR, `.${target}`);
       if (!full.startsWith(UI_DIR)) {

@@ -1,6 +1,22 @@
 import fs from 'node:fs/promises';
 
 const KNOWN_PROFILES = {
+  'architecton': {
+    id: 'dom_architecton',
+    name: 'Architecton',
+    tagline: 'Architectural spaces, experimental housing, and biophilic urban futures',
+    audience: 'Architects, spatial designers, urbanists, and speculative architecture enthusiasts',
+    voice: 'Visually precise, spatially grounded, imaginative, and concrete',
+    pillars: [
+      { id: 'pil_architecton_spaces', name: 'Spatial Composition', focus: 'Apartment layouts, floor plans, circulation, and human-scale living spaces' },
+      { id: 'pil_architecton_facades', name: 'Facades & Structure', focus: 'Massing, material rhythm, brutalist forms, and structural expression' },
+      { id: 'pil_architecton_biophilia', name: 'Biophilic Urbanism', focus: 'Integrated planting, green roofs, daylight, and relationships between buildings and nature' },
+      { id: 'pil_architecton_futures', name: 'Speculative Cities', focus: 'Experimental housing, modular neighborhoods, and imagined urban systems' },
+    ],
+    platforms: ['carousel', 'instagram_reel', 'x_thread', 'newsletter'],
+    keywords: ['architecture', 'apartment', 'floor plan', 'facade', 'brutalism', 'biophilic urbanism', 'speculative city'],
+    constraints: ['Ground each concept in a specific spatial or visual detail', 'Distinguish speculative renders from built projects', 'Do not invent engineering performance or sustainability claims'],
+  },
   'samaversum': {
     id: 'dom_samaversum',
     name: 'Samaversum — Art Project',

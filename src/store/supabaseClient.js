@@ -124,7 +124,7 @@ export class SupabaseClient {
   async fetchDomains() {
     const res = await this.#request('GET', 'domains?select=*&order=name.asc');
     if (!res.ok || !Array.isArray(res.data)) return res;
-    return { ok: true, data: res.data };
+    return { ok: true, data: res.data.map(fromDbDomain) };
   }
 
   async upsertDomain(domain) {
@@ -146,6 +146,14 @@ export class SupabaseClient {
   }
 }
 
+function fromDbDomain(d) {
+  return {
+    ...d,
+    iconUrl: d.icon_url || d.iconUrl || '',
+    imageUrl: d.image_url || d.imageUrl || '',
+  };
+}
+
 function toDbDomain(d) {
   return {
     id: d.id,
@@ -159,6 +167,8 @@ function toDbDomain(d) {
     constraints: d.constraints || [],
     ...(d.icon ? { icon: d.icon } : {}),
     ...(d.color ? { color: d.color } : {}),
+    icon_url: d.iconUrl || d.icon_url || null,
+    image_url: d.imageUrl || d.image_url || null,
     updated_at: new Date().toISOString(),
   };
 }

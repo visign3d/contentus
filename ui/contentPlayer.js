@@ -205,6 +205,15 @@ export function createContentPlayer({ getContents, getCurrentView, getFiltered, 
     } else if (kind === 'image') {
       const url = safeUrl(primary || p.localImageUrl || p.imageUrl || c.imageUrl || c.sourceUrl || ''); if (!url) return error();
       const image = document.createElement('img'); image.alt = c.title || ''; image.onload = ready; image.onerror = error; image.src = url; stage.append(image);
+    } else if (c.type === 'model_3d' || p.elementType || /\.glb(?:$|\?)/i.test(String(p.modelUrl || c.sourceUrl || ''))) {
+      const q = new URLSearchParams();
+      if (p.elementType) q.set('element', String(p.elementType));
+      if (p.params && typeof p.params === 'object') q.set('params', JSON.stringify(p.params));
+      const modelUrl = safeUrl(p.modelUrl || c.sourceUrl || '');
+      if (modelUrl) q.set('src', modelUrl);
+      if (!q.toString()) return error();
+      const viewerUrl = `/3d-viewer.html?${q.toString()}`;
+      const frame = document.createElement('iframe'); frame.title = c.title || '3D Model'; frame.src = viewerUrl; frame.onload = ready; frame.onerror = error; stage.append(frame);
     } else if (['webpage','document','interactive'].includes(kind) && (p.infographicUrl || p.documentUrl || c.sourceUrl)) {
       const url = safeUrl(p.infographicUrl || p.documentUrl || c.sourceUrl); if (!url) return error();
       const frame = document.createElement('iframe'); frame.title = c.title || 'Content'; frame.sandbox = 'allow-scripts allow-forms'; frame.referrerPolicy = 'no-referrer'; frame.src = url; frame.onload = ready; frame.onerror = error; stage.append(frame);

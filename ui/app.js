@@ -1,5 +1,5 @@
-import { createGridModeController } from './gridMode.js?v=20261219-images1';
-import { createCommandSystem } from './commandSystem.js?v=20261219-cmd3';
+import { createGridModeController } from './gridMode.js?v=20261222-hover1';
+import { createCommandSystem } from './commandSystem.js?v=20261222-hover1';
 import { createGamepadController } from './gamepadController.js?v=20261219-gp3';
 import { getDomainTheme, renderDomainIconSvg } from './domainTheme.js?v=20261217-dt1';
 import { createContentPlayer } from './contentPlayer.js?v=20261219-player8';
@@ -28,6 +28,7 @@ let sortBy = 'recommended';
 let contentCountLimit = null; // null = show all matching items; positive integer = cap visible items
 let showTitles = true; // toggled via `show title` / `hide title`
 let showDomainIcons = true; // toggled via `show domain icon` / `hide domain icon`
+let showHoverInfo = 'auto'; // 'auto' | true | false — toggled via `show hover` / `hide hover`
 let randomOrderMap = new Map(); // contentId -> shuffled index when sortBy === 'random'
 let searchDebounceTimer = null;
 
@@ -61,6 +62,7 @@ function loadPersistedFilters() {
     if (Number.isInteger(p.contentCountLimit) && p.contentCountLimit >= 0) contentCountLimit = p.contentCountLimit;
     if (typeof p.showTitles === 'boolean') showTitles = p.showTitles;
     if (typeof p.showDomainIcons === 'boolean') showDomainIcons = p.showDomainIcons;
+    if (typeof p.showHoverInfo === 'boolean' || p.showHoverInfo === 'auto') showHoverInfo = p.showHoverInfo;
     applyTitleVisibility();
   } catch {
     // ignore corrupt storage
@@ -84,6 +86,7 @@ function persistFiltersLocal() {
         contentCountLimit,
         showTitles,
         showDomainIcons,
+        showHoverInfo,
       })
     );
   } catch {
@@ -96,6 +99,7 @@ function applyTitleVisibility() {
   if (stage) {
     stage.dataset.showTitles = String(showTitles);
     stage.dataset.showDomainIcons = String(showDomainIcons);
+    stage.dataset.showHoverInfo = String(showHoverInfo);
   }
 }
 
@@ -1254,6 +1258,11 @@ const commandSystem = createCommandSystem({
   },
   setShowDomainIcons: (visible) => {
     showDomainIcons = Boolean(visible);
+    applyTitleVisibility();
+    persistFiltersLocal();
+  },
+  setShowHoverInfo: (visible) => {
+    showHoverInfo = Boolean(visible);
     applyTitleVisibility();
     persistFiltersLocal();
   },

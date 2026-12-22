@@ -196,9 +196,9 @@ export function createCommandSystem(ctx) {
   register({
     name: 'show',
     aliases: [],
-    syntax: 'show <all|none|n|title|domain <name>>',
+    syntax: 'show <all|none|n|title|hover|domain <name>>',
     category: 'Filter',
-    description: 'Show all tiles, none (0), n tiles, content titles, or filter by domain',
+    description: 'Show all tiles, none (0), n tiles, titles, hover widget info, or a domain',
     completeArgs(partial) {
       const raw = String(partial ?? '');
       // Auto domain name suggestion activates ONLY if the "domain" keyword is typed + space
@@ -212,6 +212,8 @@ export function createCommandSystem(ctx) {
         { value: 'all', label: 'all', detail: 'Show all tiles (clear limits & filters)', executeOnClick: true },
         { value: 'none', label: 'none', detail: 'Hide all tiles (show 0 tiles)', executeOnClick: true },
         { value: 'title', label: 'title', detail: 'Show content titles on cards & thumbnails', executeOnClick: true },
+        { value: 'hover', label: 'hover', detail: 'Show on-hover widget info (span badge, controls & resize handles)', executeOnClick: true },
+        { value: 'widget info', label: 'widget info', detail: 'Alias for "show hover" — show on-hover widget overlays', executeOnClick: true },
         { value: 'domain ', label: 'domain', detail: 'Show a specific domain (type "domain " for domain suggestions)', executeOnClick: false },
       ];
       if (/^\d+$/.test(trimmed)) {
@@ -249,6 +251,10 @@ export function createCommandSystem(ctx) {
         ctx.setShowTitles(true);
         return { ok: true, message: 'Showing content titles', close: true };
       }
+      if (['hover', 'hover info', 'hover-info', 'widget info', 'widget-info', 'widget'].includes(q)) {
+        ctx.setShowHoverInfo?.(true);
+        return { ok: true, message: 'Showing on-hover widget info', close: true };
+      }
       if (/^\d+$/.test(q)) {
         const n = Math.min(500, parseInt(q, 10));
         if (n <= 0) {
@@ -285,9 +291,9 @@ export function createCommandSystem(ctx) {
   register({
     name: 'hide',
     aliases: [],
-    syntax: 'hide <title|domain <name>>',
+    syntax: 'hide <title|hover|domain <name>>',
     category: 'Filter',
-    description: 'Hide content titles or hide all tiles from a domain',
+    description: 'Hide content titles, hover widget info, or all tiles from a domain',
     completeArgs(partial) {
       const raw = String(partial ?? '');
       // Auto domain name suggestion activates ONLY if the "domain" keyword is typed + space
@@ -300,6 +306,18 @@ export function createCommandSystem(ctx) {
           value: 'title',
           label: 'title',
           detail: 'Hide content titles on cards & thumbnails',
+          executeOnClick: true,
+        },
+        {
+          value: 'hover',
+          label: 'hover',
+          detail: 'Hide on-hover widget info (span badge, controls & resize handles)',
+          executeOnClick: true,
+        },
+        {
+          value: 'widget info',
+          label: 'widget info',
+          detail: 'Alias for "hide hover" — hide on-hover widget overlays',
           executeOnClick: true,
         },
         {
@@ -317,9 +335,13 @@ export function createCommandSystem(ctx) {
         ctx.setShowTitles(false);
         return { ok: true, message: 'Hidden content titles', close: true };
       }
+      if (['hover', 'hover info', 'hover-info', 'widget info', 'widget-info', 'widget'].includes(q)) {
+        ctx.setShowHoverInfo?.(false);
+        return { ok: true, message: 'Hidden on-hover widget info', close: true };
+      }
       const domMatch = raw.match(/^domain(?:\s+(.*))?$/i);
       if (!domMatch) {
-        return { ok: false, message: 'Usage: hide title | hide domain <name>' };
+        return { ok: false, message: 'Usage: hide title | hide hover | hide domain <name>' };
       }
       const domArg = (domMatch[1] || '').trim();
       if (!domArg) {

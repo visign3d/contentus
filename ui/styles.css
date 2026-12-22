@@ -663,9 +663,9 @@ select, input, textarea {
 .swiss-grid-shell[data-widget-mode="view"] .grid-item:active {
   cursor: default;
 }
-.swiss-grid-shell[data-widget-mode="view"] .gi-controls,
-.swiss-grid-shell[data-widget-mode="view"] .gi-span-badge,
-.swiss-grid-shell[data-widget-mode="view"] .gi-handles {
+.swiss-grid-shell[data-widget-mode="view"]:not([data-show-hover-info="true"]) .gi-controls,
+.swiss-grid-shell[data-widget-mode="view"]:not([data-show-hover-info="true"]) .gi-span-badge,
+.swiss-grid-shell[data-widget-mode="view"]:not([data-show-hover-info="true"]) .gi-handles {
   display: none !important;
 }
 
@@ -2618,6 +2618,13 @@ body[data-theme="dark"] .osm-modal-actions .tid-icon-btn {
 .swiss-grid-shell[data-show-domain-icons="false"] .gi-specimen-head .dom-inline-icon,
 .swiss-grid-shell[data-show-domain-icons="false"] .gi-content-bar-left .dom-icon-svg,
 .swiss-grid-shell[data-show-domain-icons="false"] .gi-text-thumb .dom-inline-icon {
+  display: none !important;
+}
+
+/* Global `hide hover` / `show hover` command toggle */
+.swiss-grid-shell[data-show-hover-info="false"] .gi-span-badge,
+.swiss-grid-shell[data-show-hover-info="false"] .gi-controls,
+.swiss-grid-shell[data-show-hover-info="false"] .gi-handles {
   display: none !important;
 }
 

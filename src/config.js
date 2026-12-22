@@ -59,10 +59,10 @@ export function createConfig(overrides = {}) {
     supabaseSyncTtlMs: Number(
       overrides.supabaseSyncTtlMs ?? process.env.SUPABASE_SYNC_TTL_MS ?? 15000
     ),
-    cpanelUploadUrl: overrides.cpanelUploadUrl ?? process.env.CPANEL_UPLOAD_URL ?? 'https://samaversum.com',
+    cpanelUploadUrl: overrides.cpanelUploadUrl ?? process.env.CPANEL_UPLOAD_URL ?? 'https://samaversum.com/uploads/upload.php',
     cpanelAuthToken: overrides.cpanelAuthToken ?? process.env.CPANEL_AUTH_TOKEN ?? '',
-    cpanelDir: overrides.cpanelDir ?? process.env.CPANEL_DIR ?? '/public_html/uploads',
-    cpanelPublicBaseUrl: overrides.cpanelPublicBaseUrl ?? process.env.CPANEL_PUBLIC_BASE_URL ?? 'https://samaversum.com/uploads',
+    cpanelDir: overrides.cpanelDir ?? process.env.CPANEL_DIR ?? '/public_html/uploads/contentus',
+    cpanelPublicBaseUrl: overrides.cpanelPublicBaseUrl ?? process.env.CPANEL_PUBLIC_BASE_URL ?? 'https://samaversum.com/uploads/contentus',
     llmProvider: overrides.llmProvider ?? process.env.LLM_PROVIDER ?? 'auto',
     geminiApiKey: overrides.geminiApiKey ?? process.env.GEMINI_API_KEY ?? '',
     geminiModel: overrides.geminiModel ?? process.env.GEMINI_MODEL ?? 'gemini-2.5-flash',
