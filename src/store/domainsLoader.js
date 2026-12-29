@@ -1,6 +1,22 @@
 import fs from 'node:fs/promises';
 
 const KNOWN_PROFILES = {
+  'robotics': {
+    id: 'dom_robotics',
+    name: 'Robotics',
+    tagline: 'Embodied intelligence, autonomous machines, biomimetic locomotion, aerial swarms & robotic studios',
+    audience: 'Robotics engineers, autonomous-systems builders, industrial designers, and embodied-AI enthusiasts',
+    voice: 'Mechanically precise, spatially clear, kinetic, grounded in real actuators and sensor geometry',
+    pillars: [
+      { id: 'pil_robotics_humanoid', name: 'Humanoids & Exoskeletons', focus: 'Bipedal locomotion, articulated manipulators, balance control, and heavy enhanced humanoid frames' },
+      { id: 'pil_robotics_quadruped', name: 'Quadrupeds & Biomimetics', focus: 'Agile robot dogs, heavy carrier mules, undulating underwater fish-robots, and bio-inspired kinematics' },
+      { id: 'pil_robotics_aerial', name: 'Autonomous Aerial & Drone Stations', focus: 'Micro-drones, heavy-lift multirotors, 1m³ automated docking stations, and continuous flight-volume oversight' },
+      { id: 'pil_robotics_creative', name: 'Companion & Creative Robotics', focus: 'Desk-scale social robots, 6-DOF robotic painting arms, and expressive human-robot interaction' },
+    ],
+    platforms: ['instagram_reel', 'youtube_short', 'carousel', 'x_thread', 'newsletter'],
+    keywords: ['robotics', 'humanoid', 'quadruped', 'autonomous drone', 'drone station', 'biomimetic', 'procedural 3d'],
+    constraints: ['Ground every concept in concrete mechanical joints, sensors, or flight-envelope geometry', 'Keep openings crisp under 14 words'],
+  },
   'architecton': {
     id: 'dom_architecton',
     name: 'Architecton',
@@ -114,6 +130,22 @@ const KNOWN_PROFILES = {
     platforms: ['carousel', 'x_thread', 'newsletter', 'instagram_reel', 'tiktok'],
     keywords: ['cognitive framework', 'mental models', 'epistemology', 'systems thinking', 'perception', 'decision making'],
     constraints: ['Turn every framework into a memorable visual schematic or concrete test', 'Avoid generic self-help clichés'],
+  },
+  'cognitive-test': {
+    id: 'dom_cognitive_test',
+    name: 'Cognitive Test',
+    tagline: 'Logic & pattern puzzles, working-memory probes, attention traps, and cognitive bias diagnostics',
+    audience: 'Curious problem-solvers, psychologists, learners, engineers, and minds testing their own reasoning',
+    voice: 'Crisp, playful yet rigorous, diagnostic, revealing the hidden mechanics of human reasoning',
+    pillars: [
+      { id: 'pil_ct_logic_patterns', name: 'Logic & Pattern Recognition', focus: 'Fluid intelligence, matrix reasoning, deductive sequences, and structural abstraction puzzles' },
+      { id: 'pil_ct_working_memory', name: 'Working Memory & Mental Rotation', focus: 'Span limits, N-back recall, spatial manipulation, and cognitive load thresholds' },
+      { id: 'pil_ct_attention', name: 'Attention & Executive Control', focus: 'Interference tasks, Stroop-style inhibition, task-switching costs, and selective focus' },
+      { id: 'pil_ct_bias_traps', name: 'Cognitive Bias & Intuition Traps', focus: 'Base-rate neglect, CRT riddles, framing illusions, and System 1 vs. System 2 collisions' },
+    ],
+    platforms: ['carousel', 'x_thread', 'newsletter', 'instagram_reel', 'tiktok'],
+    keywords: ['cognitive test', 'logic puzzles', 'pattern recognition', 'working memory', 'attention', 'cognitive bias', 'reasoning'],
+    constraints: ['Include a concrete self-test prompt or puzzle before revealing the mechanism', 'Separate intuitive trap answers from the underlying cognitive principle', 'Keep prompts self-contained and solvable without external tools'],
   },
   'cities-travel': {
     id: 'dom_cities_travel',

@@ -134,11 +134,16 @@ export async function createContentusVisualizerApp(overrides = {}) {
       ? orchestrator.getPersonalizedContentForUser(currentUser.id)
       : dash.personalizedRecommendations;
 
-    const publicContents = (dash.contents || []).map(stripPrivateContentFields);
-    const publicRecommendations = (currentUser ? personalizedRecommendations : dash.contents || []).map(stripPrivateContentFields);
+    const privateDomainIds = new Set((dash.domains || []).filter((d) => d.private).map((d) => d.id));
+    const publicDomains = (dash.domains || []).filter((d) => !d.private);
+    const isPublicContent = (c) => !c.domainId || !privateDomainIds.has(c.domainId);
+
+    const publicContents = (dash.contents || []).filter(isPublicContent).map(stripPrivateContentFields);
+    const publicRecommendations = (currentUser ? personalizedRecommendations : dash.contents || []).filter(isPublicContent).map(stripPrivateContentFields);
 
     return {
       ...dash,
+      domains: publicDomains,
       contents: publicContents,
       meta: { ...dash.meta, activeUserId: currentUser?.id || null },
       users: currentUser ? [currentUser] : [],

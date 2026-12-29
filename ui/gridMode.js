@@ -1,6 +1,7 @@
 import { getDomainTheme, renderDomainIconSvg } from './domainTheme.js?v=20261217-dt1';
 import { watchGridImages } from './gridLoading.js?v=20261219-loading3';
 import { primaryContentImage } from './contentImages.js';
+import { t as i18nT } from './i18n.js?v=20261224-lang1';
 
 const PALETTE = [
   { id: 'blush_paper', label: 'Warm Blush', bg: '#f7e6de', fg: '#18181b', accent: '#c84b31' },
@@ -1880,7 +1881,7 @@ export function createGridModeController({
     if (countBadge) countBadge.textContent = `${layout.items.length} Element${layout.items.length === 1 ? '' : 's'}`;
     if (btnTheme) btnTheme.textContent = layout.theme === 'dark' ? '☾ Dark' : '☀ Editorial';
     if (btnGuides) {
-      btnGuides.textContent = layout.showCrosshairs ? 'Guides: ON' : 'Guides: OFF';
+      btnGuides.textContent = i18nT(layout.showCrosshairs ? 'toolbar.guidesOn' : 'toolbar.guidesOff');
       btnGuides.classList.toggle('active', layout.showCrosshairs);
       btnGuides.setAttribute('aria-pressed', String(layout.showCrosshairs));
     }
@@ -2886,7 +2887,8 @@ export function createGridModeController({
     const open3dBtn = e.target.closest('[data-open-3d]');
     if (open3dBtn) {
       e.stopPropagation();
-      const c = (getState()?.contents || []).find((x) => x.id === open3dBtn.dataset.open3d);
+      const targetId = open3dBtn.getAttribute('data-open-3d');
+      const c = (getState()?.contents || []).find((x) => x.id === targetId);
       if (c && isModel3dContent(c)) {
         openInAppInfographic({
           title: c.title,
@@ -2965,7 +2967,8 @@ export function createGridModeController({
     const open3dBtn = e.target.closest('[data-open-3d]');
     if (open3dBtn) {
       e.stopPropagation();
-      const c = (getState()?.contents || []).find((x) => x.id === open3dBtn.dataset.open3d);
+      const targetId = open3dBtn.getAttribute('data-open-3d');
+      const c = (getState()?.contents || []).find((x) => x.id === targetId);
       if (c && isModel3dContent(c)) {
         openInAppInfographic({
           title: c.title,

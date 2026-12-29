@@ -1,5 +1,6 @@
 import { createGridModeController } from './gridMode.js?v=20261222-hover1';
-import { createCommandSystem } from './commandSystem.js?v=20261222-hover1';
+import { createCommandSystem } from './commandSystem.js?v=20261224-lang1';
+import { applyVisualizerTranslations, getLanguage, localizeState, setLanguage, t as i18nT } from './i18n.js?v=20261224-lang1';
 import { createGamepadController } from './gamepadController.js?v=20261219-gp3';
 import { getDomainTheme, renderDomainIconSvg } from './domainTheme.js?v=20261217-dt1';
 import { createContentPlayer } from './contentPlayer.js?v=20261219-player8';
@@ -12,7 +13,12 @@ const LAST_USER_KEY = 'contentus_app_last_user_v1';
 const USER_AVATAR_KEY_PREFIX = 'contentus_app_user_avatar_';
 const DEFAULT_AVATAR_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="8" r="4"></circle></svg>`;
 
+let rawState = null;
 let state = null;
+function setAppState(next) {
+  rawState = next || null;
+  state = localizeState(rawState, getLanguage());
+}
 let pendingAvatarDataUrl = '';
 
 // Multi-select combinable Content Filters state
@@ -437,7 +443,7 @@ const gridController = createGridModeController({
   api,
   toast,
   onStateUpdated: (nextState) => {
-    if (nextState) state = nextState;
+    if (nextState) setAppState(nextState);
   },
   onOpenLightbox: openLightbox,
 });
@@ -545,7 +551,7 @@ function renderFiltersPopover() {
     keepBtn.setAttribute('aria-pressed', String(keepFiltersOn));
   }
   if (keepLbl) {
-    keepLbl.textContent = keepFiltersOn ? 'Filters: ON' : 'Filters: OFF';
+    keepLbl.textContent = i18nT(keepFiltersOn ? 'filters.on' : 'filters.off');
   }
 
   renderActiveChips();
@@ -716,14 +722,14 @@ async function load() {
   viewport?.append(loading);
   viewport?.setAttribute('aria-busy', 'true');
   try {
-    state = await api('/api/state');
-    try { localStorage.setItem(OFFLINE_STATE_KEY, JSON.stringify(state)); } catch {}
+    setAppState(await api('/api/state'));
+    try { localStorage.setItem(OFFLINE_STATE_KEY, JSON.stringify(rawState)); } catch {}
     updateOfflineIndicator(false);
   } catch {
     try {
       const cached = localStorage.getItem(OFFLINE_STATE_KEY);
       if (cached) {
-        state = JSON.parse(cached);
+        setAppState(JSON.parse(cached));
         updateOfflineIndicator(true);
         checkConnectivity();
       }
@@ -752,8 +758,8 @@ async function refreshFromSupabase() {
   btn?.classList.add('spinning');
   if (btn) btn.disabled = true;
   try {
-    state = await api('/api/state');
-    try { localStorage.setItem(OFFLINE_STATE_KEY, JSON.stringify(state)); } catch {}
+    setAppState(await api('/api/state'));
+    try { localStorage.setItem(OFFLINE_STATE_KEY, JSON.stringify(rawState)); } catch {}
     updateOfflineIndicator(false);
     if (keepFiltersOn && activeFilterCount() > 0) applyFiltersToGrid();
     else render();
@@ -900,7 +906,7 @@ $('#btnCfSave')?.addEventListener('click', async () => {
         keepFiltersOn,
       },
     });
-    state = res.state;
+    setAppState(res.state);
     toast(`Saved filter combination for ${res.user.displayName} ✓`);
   } catch (err) {
     toast(`Saved locally (cloud sync skipped: ${err.message})`);
@@ -1099,7 +1105,7 @@ $('#authBar')?.addEventListener('click', async (e) => {
     const prevUser = state?.auth?.authenticated ? state.auth.user : null;
     if (prevUser) saveRememberedUser(prevUser);
     const res = await api('/api/auth/logout', {});
-    state = res.state;
+    setAppState(res.state);
     gridController.resetForUser();
     gridController.setWidgetMode('view');
     render();
@@ -1115,7 +1121,7 @@ $('#loginForm')?.addEventListener('submit', async (e) => {
   try {
     const fd = new FormData(e.target);
     const res = await api('/api/auth/login', Object.fromEntries(fd.entries()));
-    state = res.state;
+    setAppState(res.state);
     saveRememberedUser(res.user);
     e.target.reset();
     $('#authModal').classList.add('hidden');
@@ -1153,7 +1159,7 @@ $('#registerForm')?.addEventListener('submit', async (e) => {
       showAuthBanner(res.message, true);
       return;
     }
-    state = res.state;
+    setAppState(res.state);
     e.target.reset();
     $('#authModal').classList.add('hidden');
     gridController.resetForUser();
@@ -1175,7 +1181,7 @@ document.addEventListener('click', async (e) => {
         contentId: actBtn.dataset.id,
         action: actBtn.dataset.act,
       });
-      state = res.state;
+      setAppState(res.state);
       render();
     } catch (err) {
       toast(err.message);
@@ -1218,6 +1224,17 @@ const commandSystem = createCommandSystem({
     } else {
       excludedDomains.clear();
     }
+    if (contentCountLimit === 0) {
+      contentCountLimit = null;
+      if ($('#contentCountInput')) $('#contentCountInput').value = '';
+    }
+    keepFiltersOn = true;
+    applyFiltersToGrid();
+  },
+  addDomainFilter: (domainId) => {
+    if (!domainId) return;
+    excludedDomains.delete(domainId);
+    selectedDomains.add(domainId);
     if (contentCountLimit === 0) {
       contentCountLimit = null;
       if ($('#contentCountInput')) $('#contentCountInput').value = '';
@@ -1335,6 +1352,16 @@ const commandSystem = createCommandSystem({
   },
   refreshFromSupabase: () => refreshFromSupabase(),
   openLogin: () => openAuthModal('login'),
+  getLanguage: () => getLanguage(),
+  setLanguage: (lang) => {
+    const applied = setLanguage(lang);
+    if (applied && rawState) {
+      state = localizeState(rawState, applied);
+      if (keepFiltersOn && activeFilterCount() > 0) applyFiltersToGrid();
+      else render();
+    }
+    return applied;
+  },
   toast,
 });
 
@@ -1362,5 +1389,6 @@ const gamepadController = createGamepadController({
   toast,
 });
 
+applyVisualizerTranslations(document);
 registerServiceWorker();
 load();

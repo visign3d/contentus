@@ -7,6 +7,7 @@ export const DOMAIN_THEMES = {
   dom_artwork:             { icon: 'frame',    color: '#e94e24' }, // Signal Vermilion
   dom_cities_travel:       { icon: 'compass',  color: '#2563eb' }, // Ocean Cobalt
   dom_cognitive_framework: { icon: 'neural',   color: '#6366f1' }, // Royal Indigo
+  dom_cognitive_test:      { icon: 'gauge',    color: '#10b981' }, // Diagnostic Emerald
   dom_current_news:        { icon: 'signal',   color: '#dc2626' }, // Broadcast Crimson
   dom_food:                { icon: 'bowl',     color: '#d97706' }, // Saffron Amber
   dom_items:               { icon: 'cube',     color: '#c2410c' }, // Terracotta Ochre
@@ -14,6 +15,7 @@ export const DOMAIN_THEMES = {
   dom_model_theory:        { icon: 'lattice',  color: '#7c3aed' }, // Deep Violet
   dom_movies:              { icon: 'film',     color: '#db2777' }, // Cinema Magenta
   dom_quantum_gardening:   { icon: 'sprout',   color: '#16a34a' }, // Bio Emerald
+  dom_robotics:            { icon: 'robot',    color: '#0ea5e9' }, // Actuator Cyan
   dom_samaversum:          { icon: 'oculus',   color: '#b45309' }, // Archival Gold
   dom_type_theory:         { icon: 'lambda',   color: '#0284c7' }, // Sapphire Blue
   dom_virtual_city:        { icon: 'hex_city', color: '#0891b2' }, // Maritime Cyan
@@ -26,6 +28,8 @@ const ICON_PATHS = {
   compass: `<circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/>`,
   // Cognitive Framework — Neural Loop Node
   neural: `<circle cx="12" cy="5.5" r="2.3"/><circle cx="6" cy="17" r="2.3"/><circle cx="18" cy="17" r="2.3"/><path d="M10.7 7.5 7.3 15"/><path d="M13.3 7.5 16.7 15"/><path d="M8.3 17h7.4"/>`,
+  // Cognitive Test — Diagnostic Gauge Dial
+  gauge: `<path d="M4.5 16.5a8.5 8.5 0 1 1 15 0"/><path d="M12 14l4-4.5"/><circle cx="12" cy="14" r="1.8"/><line x1="7" y1="19" x2="17" y2="19"/>`,
   // Current News — Signal Pulse
   signal: `<path d="M4.9 19.1A10 10 0 0 1 4.9 4.9"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>`,
   // Food — Botanical Bowl
@@ -40,6 +44,8 @@ const ICON_PATHS = {
   film: `<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="3" y1="9" x2="7" y2="9"/><line x1="3" y1="15" x2="7" y2="15"/><line x1="17" y1="9" x2="21" y2="9"/><line x1="17" y1="15" x2="21" y2="15"/>`,
   // Quantum Gardening — Orbital Sprout
   sprout: `<path d="M12 21v-9"/><path d="M12 12C12 7.5 15.5 5 20 5c0 4.5-2.5 7-8 7Z"/><path d="M12 14C12 10 8.5 8 4 8c0 4 2.5 6 8 6Z"/><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/>`,
+  // Robotics — Articulated Actuator Visor
+  robot: `<rect x="4" y="7" width="16" height="12" rx="3"/><line x1="12" y1="3" x2="12" y2="7"/><circle cx="12" cy="3" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="13" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.4" fill="currentColor" stroke="none"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/>`,
   // Samaversum — Oculus Portal
   oculus: `<path d="M2.5 12s3.8-6.5 9.5-6.5S21.5 12 21.5 12s-3.8 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>`,
   // Type Theory — Lambda Proof (λ)

@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createArchitecturalMaterials } from '/3d-viewer/materials.js';
 import { ELEMENT_CATALOG, getDefaultParams } from '/3d-viewer/generators.js';
+import { createThreeGamepadController } from '/3d-viewer/gamepad3d.js';
 
 const root = document.getElementById('viewerRoot');
 const statusEl = document.getElementById('viewerStatus');
@@ -15,6 +16,7 @@ const btnToggleParams = document.getElementById('btnToggleParams');
 const btnResetParams = document.getElementById('btnResetParams');
 const paramsPanel = document.getElementById('paramsPanel');
 const paramsBody = document.getElementById('paramsBody');
+const gamepadChip = document.getElementById('viewerGamepadChip');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -211,6 +213,41 @@ btnResetParams?.addEventListener('click', () => {
   rebuildProcedural({ refit: true });
 });
 
+// Notify parent player when user interacts with the 3D scene or parameter controls
+let interactionEndTimer = null;
+function notifyParentInteraction(state) {
+  if (window.parent === window) return;
+  try {
+    window.parent.postMessage({ type: 'contentus-3d-interaction', state }, '*');
+  } catch {}
+}
+function markInteractionPulse(endDelayMs = 250) {
+  clearTimeout(interactionEndTimer);
+  notifyParentInteraction('active');
+  interactionEndTimer = setTimeout(() => notifyParentInteraction('ended'), endDelayMs);
+}
+controls.addEventListener('start', () => {
+  clearTimeout(interactionEndTimer);
+  notifyParentInteraction('active');
+});
+controls.addEventListener('end', () => {
+  clearTimeout(interactionEndTimer);
+  notifyParentInteraction('ended');
+});
+renderer.domElement.addEventListener('wheel', () => markInteractionPulse(350), { passive: true });
+paramsPanel?.addEventListener('pointerdown', () => {
+  clearTimeout(interactionEndTimer);
+  notifyParentInteraction('active');
+});
+paramsPanel?.addEventListener('input', () => markInteractionPulse(350));
+paramsPanel?.addEventListener('change', () => {
+  clearTimeout(interactionEndTimer);
+  notifyParentInteraction('ended');
+});
+for (const btn of [btnReset, btnOrbit, btnWire, btnTex, btnToggleParams, btnResetParams].filter(Boolean)) {
+  btn.addEventListener('click', () => markInteractionPulse(250));
+}
+
 function safeModelUrl(raw) {
   if (!raw) return '';
   try {
@@ -274,9 +311,81 @@ if (elParam && ELEMENT_CATALOG[elParam]) {
   statusEl.textContent = 'No 3D procedural element or GLB URL provided.';
 }
 
-function animate() {
+function isViewerGamepadActive() {
+  if (document.hidden) return false;
+  if (window.self === window.top) return true;
+  try {
+    const fe = window.frameElement;
+    const parentDoc = window.parent?.document;
+    if (parentDoc) {
+      const fsEl = parentDoc.fullscreenElement;
+      const widget = fe?.closest?.('[data-widget]');
+      if (fsEl && fsEl !== widget && !fsEl.contains(fe)) return false;
+      const enteredWidget = parentDoc.querySelector?.('[data-widget].creator-gp-entered');
+      if (enteredWidget && enteredWidget !== widget) return false;
+      const activeEl = parentDoc.activeElement;
+      if (activeEl?.tagName === 'IFRAME' && activeEl !== fe) return false;
+      if (widget) {
+        const isFs = fsEl === widget || Boolean(fsEl && fsEl.contains(fe));
+        const isEntered = widget.classList.contains('creator-gp-entered');
+        const isFocusedFrame = activeEl === fe;
+        return Boolean(isFs || isEntered || isFocusedFrame);
+      }
+      if (fe?.classList.contains('tid-map-iframe')) return activeEl === fe;
+      if (fe?.id === 'infographicModalFrame') {
+        const modal = parentDoc.getElementById('infographicModal');
+        return Boolean(modal && !modal.classList.contains('hidden'));
+      }
+    }
+    if (fe?.classList.contains('tid-map-iframe') && !document.hasFocus()) return false;
+  } catch {
+    if (!document.hasFocus()) return false;
+  }
+  return true;
+}
+
+const gamepad = createThreeGamepadController({
+  THREE,
+  camera,
+  controls,
+  getSliders: () => (paramsBody ? [...paramsBody.querySelectorAll('input[type="range"]')] : []),
+  isActive: isViewerGamepadActive,
+  onToggleWireframe: () => btnWire.click(),
+  onTogglePbr: () => { if (!btnTex.hidden) btnTex.click(); },
+  onToggleParams: () => { if (!btnToggleParams.hidden) btnToggleParams.click(); },
+  onOpenParams: () => {
+    if (!btnToggleParams.hidden && paramsPanel.hidden) {
+      paramsPanel.hidden = false;
+      btnToggleParams.setAttribute('aria-pressed', 'true');
+    }
+  },
+  onToggleAutoRotate: () => btnOrbit.click(),
+  onAutoRotateInterrupted: () => btnOrbit.setAttribute('aria-pressed', 'false'),
+  onResetView: () => btnReset.click(),
+  onResetParams: () => { if (activeElementId) btnResetParams?.click(); },
+  onConnectionChange: (connected, label) => {
+    if (!gamepadChip) return;
+    gamepadChip.hidden = !connected;
+    if (connected) {
+      const shortName = /xbox/i.test(label) ? 'Xbox' : 'Controller';
+      gamepadChip.innerHTML = `<b>🎮 ${shortName}</b> · LS Orbit · RS Pan · LT/RT Zoom · D-Pad Params · X Wire · Y PBR · LB Params · RB Orbit · R3 Reset`;
+    }
+  },
+});
+
+let lastFrameMs = performance.now();
+function animate(now) {
   requestAnimationFrame(animate);
+  const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameMs) / 1000));
+  lastFrameMs = now;
+  gamepad.update(now);
   controls.update();
+  if (currentModel?.userData?.updateAnimation) {
+    currentModel.userData.updateAnimation(now * 0.001, dt);
+  }
+  if (currentModel?.userData?.updateCameraVisibility) {
+    currentModel.userData.updateCameraVisibility(camera);
+  }
   renderer.render(scene, camera);
 }
-animate();
+requestAnimationFrame(animate);

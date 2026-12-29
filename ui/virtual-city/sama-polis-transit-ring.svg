@@ -1,1 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect width="800" height="800" fill="#0d1117"/><line x1="40" y1="0" x2="40" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="40" x2="800" y2="40" stroke="#1e293b" stroke-width="0.8"/><line x1="80" y1="0" x2="80" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="80" x2="800" y2="80" stroke="#1e293b" stroke-width="0.8"/><line x1="120" y1="0" x2="120" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="120" x2="800" y2="120" stroke="#1e293b" stroke-width="0.8"/><line x1="160" y1="0" x2="160" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="160" x2="800" y2="160" stroke="#1e293b" stroke-width="0.8"/><line x1="200" y1="0" x2="200" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="200" x2="800" y2="200" stroke="#1e293b" stroke-width="0.8"/><line x1="240" y1="0" x2="240" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="240" x2="800" y2="240" stroke="#1e293b" stroke-width="0.8"/><line x1="280" y1="0" x2="280" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="280" x2="800" y2="280" stroke="#1e293b" stroke-width="0.8"/><line x1="320" y1="0" x2="320" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="320" x2="800" y2="320" stroke="#1e293b" stroke-width="0.8"/><line x1="360" y1="0" x2="360" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="360" x2="800" y2="360" stroke="#1e293b" stroke-width="0.8"/><line x1="400" y1="0" x2="400" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="400" x2="800" y2="400" stroke="#1e293b" stroke-width="0.8"/><line x1="440" y1="0" x2="440" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="440" x2="800" y2="440" stroke="#1e293b" stroke-width="0.8"/><line x1="480" y1="0" x2="480" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="480" x2="800" y2="480" stroke="#1e293b" stroke-width="0.8"/><line x1="520" y1="0" x2="520" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="520" x2="800" y2="520" stroke="#1e293b" stroke-width="0.8"/><line x1="560" y1="0" x2="560" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="560" x2="800" y2="560" stroke="#1e293b" stroke-width="0.8"/><line x1="600" y1="0" x2="600" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="600" x2="800" y2="600" stroke="#1e293b" stroke-width="0.8"/><line x1="640" y1="0" x2="640" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="640" x2="800" y2="640" stroke="#1e293b" stroke-width="0.8"/><line x1="680" y1="0" x2="680" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="680" x2="800" y2="680" stroke="#1e293b" stroke-width="0.8"/><line x1="720" y1="0" x2="720" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="720" x2="800" y2="720" stroke="#1e293b" stroke-width="0.8"/><line x1="760" y1="0" x2="760" y2="800" stroke="#1e293b" stroke-width="0.8"/><line x1="0" y1="760" x2="800" y2="760" stroke="#1e293b" stroke-width="0.8"/><circle cx="400" cy="400" r="92" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="none" opacity="0.88"/><circle cx="400" cy="400" r="165" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="none" opacity="0.88"/><circle cx="400" cy="400" r="240" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="none" opacity="0.88"/><circle cx="400" cy="400" r="315" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="8 6" opacity="0.88"/><line x1="400" y1="400" x2="755.0" y2="400.0" stroke="#334155" stroke-width="1.4"/><circle cx="492.0" cy="400.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="565.0" cy="400.0" r="6.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="640.0" cy="400.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="715.0" cy="400.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="707.4" y2="577.5" stroke="#334155" stroke-width="1.4"/><circle cx="542.9" cy="482.5" r="6.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="607.8" cy="520.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="577.5" y2="707.4" stroke="#334155" stroke-width="1.4"/><circle cx="446.0" cy="479.7" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="482.5" cy="542.9" r="6.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="557.5" cy="672.8" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="400.0" y2="755.0" stroke="#334155" stroke-width="1.4"/><circle cx="400.0" cy="492.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="400.0" cy="715.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="222.5" y2="707.4" stroke="#334155" stroke-width="1.4"/><circle cx="354.0" cy="479.7" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="317.5" cy="542.9" r="6.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="92.6" y2="577.5" stroke="#334155" stroke-width="1.4"/><circle cx="320.3" cy="446.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="192.2" cy="520.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="127.2" cy="557.5" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="45.0" y2="400.0" stroke="#334155" stroke-width="1.4"/><circle cx="308.0" cy="400.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="235.0" cy="400.0" r="6.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="85.0" cy="400.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="92.6" y2="222.5" stroke="#334155" stroke-width="1.4"/><circle cx="320.3" cy="354.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="257.1" cy="317.5" r="6.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="192.2" cy="280.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="127.2" cy="242.5" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="222.5" y2="92.6" stroke="#334155" stroke-width="1.4"/><circle cx="354.0" cy="320.3" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="317.5" cy="257.1" r="6.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="280.0" cy="192.2" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="242.5" cy="127.2" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="400.0" y2="45.0" stroke="#334155" stroke-width="1.4"/><circle cx="400.0" cy="308.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="400.0" cy="235.0" r="6.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="400.0" cy="160.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="400.0" cy="85.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="577.5" y2="92.6" stroke="#334155" stroke-width="1.4"/><circle cx="446.0" cy="320.3" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="482.5" cy="257.1" r="6.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><line x1="400" y1="400" x2="707.4" y2="222.5" stroke="#334155" stroke-width="1.4"/><circle cx="479.7" cy="354.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="607.8" cy="280.0" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="672.8" cy="242.5" r="4.5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.2"/><circle cx="400" cy="400" r="36" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><circle cx="400" cy="400" r="11" fill="#e11d48"/><text x="48" y="64" fill="#94a3b8" font-family="monospace" font-size="14" letter-spacing="2">SAMA-POLIS // TRANSIT RING 01</text><text x="48" y="756" fill="#64748b" font-family="monospace" font-size="13">NODES: 48 · HEADWAY: 90s · MORPHOLOGY: RADIAL-4</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <pattern id="dots_vc01" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.65"/>
+    </pattern>
+    <pattern id="speckle_vc01" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <polygon points="24,52 29,48 31,55" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+      <circle cx="80" cy="80" r="1.4" fill="#111111"/>
+    </pattern>
+    <clipPath id="cclip_vc01">
+      <circle cx="250" cy="240" r="186"/>
+    </clipPath>
+  </defs>
+
+  <!-- Archival paper ground -->
+  <rect width="800" height="1000" fill="#f4f1ea"/>
+
+  <!-- Top-left 14-point starburst -->
+  <polygon points="84,38 88.3,63 110.6,50.8 93.7,69.8 117.1,79.6 91.8,78.2 98.8,102.6 84,82 69.2,102.6 76.2,78.2 50.9,79.6 74.3,69.8 57.4,50.8 79.7,63" fill="#ffffff" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Top-right vertical marker capsules -->
+  <rect x="688" y="48" width="11" height="38" rx="5.5" fill="#ff70c8" stroke="#111111" stroke-width="1.4"/>
+  <rect x="688" y="86" width="11" height="96" rx="5.5" fill="#fff3f3" stroke="#111111" stroke-width="1.4"/>
+  <rect x="701" y="48" width="11" height="38" rx="5.5" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+  <rect x="701" y="86" width="11" height="96" rx="5.5" fill="#119da4" stroke="#111111" stroke-width="1.4"/>
+  <rect x="714" y="48" width="11" height="38" rx="5.5" fill="#233dff" stroke="#111111" stroke-width="1.4"/>
+  <rect x="714" y="86" width="11" height="96" rx="5.5" fill="#ff70c8" stroke="#111111" stroke-width="1.4"/>
+  <rect x="727" y="48" width="11" height="38" rx="5.5" fill="#ff3b30" stroke="#111111" stroke-width="1.4"/>
+  <rect x="727" y="86" width="11" height="96" rx="5.5" fill="#ffbe0b" stroke="#111111" stroke-width="1.4"/>
+
+  <!-- Plus crosshair -->
+  <g stroke="#111111" stroke-width="2" stroke-linecap="round">
+    <line x1="702" y1="248" x2="726" y2="248"/>
+    <line x1="714" y1="236" x2="714" y2="260"/>
+  </g>
+
+  <!-- Right-side mini ring badge -->
+  <rect x="468" y="54" width="194" height="156" rx="28" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+  <rect x="484" y="70" width="162" height="44" rx="22" fill="#111111"/>
+  <text x="565" y="99" text-anchor="middle" font-family="monospace" font-size="22" font-weight="800" fill="#ffbe0b">VC-01</text>
+  <text x="565" y="148" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#111111">RADIAL-4</text>
+  <text x="565" y="176" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#119da4">HEADWAY 90s</text>
+
+  <!-- Right-side secondary geometric block -->
+  <rect x="468" y="228" width="194" height="196" rx="28" fill="#ffbe0b" stroke="#111111" stroke-width="2.2"/>
+  <rect x="468" y="228" width="194" height="98" rx="28" fill="url(#speckle_vc01)"/>
+  <circle cx="565" cy="326" r="56" fill="#233dff" stroke="#111111" stroke-width="2.2"/>
+  <circle cx="565" cy="326" r="32" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <circle cx="565" cy="326" r="12" fill="#ff3b30" stroke="#111111" stroke-width="1.8"/>
+
+  <!-- Hero Circular Clipped Radial Transit Map -->
+  <g clip-path="url(#cclip_vc01)">
+    <rect x="64" y="54" width="372" height="372" fill="#119da4"/>
+    <rect x="64" y="54" width="372" height="122" fill="#ffbe0b" stroke="#111111" stroke-width="2"/>
+    <rect x="64" y="54" width="372" height="122" fill="url(#speckle_vc01)"/>
+    <!-- Radial spokes -->
+    <g stroke="#111111" stroke-width="2.2">
+      <line x1="250" y1="74" x2="250" y2="406"/>
+      <line x1="84" y1="240" x2="416" y2="240"/>
+      <line x1="132" y1="122" x2="368" y2="358"/>
+      <line x1="368" y1="122" x2="132" y2="358"/>
+    </g>
+    <!-- Concentric transit rings -->
+    <circle cx="250" cy="240" r="146" fill="none" stroke="#ffffff" stroke-width="7"/>
+    <circle cx="250" cy="240" r="146" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="12 8"/>
+    <circle cx="250" cy="240" r="106" fill="none" stroke="#ff3b30" stroke-width="11"/>
+    <circle cx="250" cy="240" r="106" fill="none" stroke="#111111" stroke-width="1.8"/>
+    <circle cx="250" cy="240" r="68" fill="none" stroke="#233dff" stroke-width="11"/>
+    <circle cx="250" cy="240" r="68" fill="none" stroke="#111111" stroke-width="1.8"/>
+    <!-- Central hub -->
+    <circle cx="250" cy="240" r="30" fill="#ffbe0b" stroke="#111111" stroke-width="2.4"/>
+    <circle cx="250" cy="240" r="12" fill="#111111"/>
+    <!-- Station nodes -->
+    <g fill="#ffffff" stroke="#111111" stroke-width="2.4">
+      <circle cx="250" cy="134" r="9"/>
+      <circle cx="356" cy="240" r="9"/>
+      <circle cx="250" cy="346" r="9"/>
+      <circle cx="144" cy="240" r="9"/>
+      <circle cx="325" cy="165" r="8"/>
+      <circle cx="175" cy="315" r="8"/>
+      <circle cx="175" cy="165" r="8"/>
+      <circle cx="325" cy="315" r="8"/>
+      <circle cx="250" cy="172" r="7" fill="#ff70c8"/>
+      <circle cx="318" cy="240" r="7" fill="#ff70c8"/>
+      <circle cx="250" cy="308" r="7" fill="#ff70c8"/>
+      <circle cx="182" cy="240" r="7" fill="#ff70c8"/>
+    </g>
+  </g>
+  <circle cx="250" cy="240" r="186" fill="none" stroke="#111111" stroke-width="2.6"/>
+
+  <!-- Middle Rounded Capsule Console -->
+  <rect x="64" y="454" width="672" height="366" rx="68" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
+  <rect x="86" y="476" width="628" height="202" rx="48" fill="#f4f1ea" stroke="#111111" stroke-width="1.8"/>
+  <rect x="86" y="476" width="628" height="202" rx="48" fill="url(#dots_vc01)"/>
+
+  <!-- Schematic Ring Diagram inside Capsule -->
+  <circle cx="400" cy="577" r="78" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <circle cx="400" cy="577" r="52" fill="none" stroke="#119da4" stroke-width="6"/>
+  <line x1="400" y1="512" x2="400" y2="642" stroke="#111111" stroke-width="5"/>
+  <line x1="335" y1="577" x2="465" y2="577" stroke="#233dff" stroke-width="5"/>
+  <rect x="386" y="563" width="28" height="28" fill="#ffbe0b" stroke="#111111" stroke-width="2"/>
+
+  <!-- Left & right telemetry crosshairs -->
+  <g stroke="#111111" stroke-width="2" stroke-linecap="round">
+    <line x1="136" y1="577" x2="156" y2="577"/>
+    <line x1="146" y1="567" x2="146" y2="587"/>
+    <line x1="644" y1="577" x2="664" y2="577"/>
+    <line x1="654" y1="567" x2="654" y2="587"/>
+  </g>
+  <text x="196" y="582" font-family="monospace" font-size="15" font-weight="800" fill="#111111">48 NODES</text>
+  <text x="518" y="582" font-family="monospace" font-size="15" font-weight="800" fill="#111111">12 MIN LOOP</text>
+
+  <!-- Pill slider track 1 -->
+  <rect x="88" y="694" width="624" height="48" rx="24" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <rect x="94" y="696" width="128" height="44" rx="22" fill="#ff3b30" stroke="#111111" stroke-width="1.4"/>
+  <rect x="242" y="696" width="154" height="44" rx="22" fill="#ffbe0b" stroke="#111111" stroke-width="1.4"/>
+  <rect x="418" y="696" width="166" height="44" rx="22" fill="#ff3b30" stroke="#111111" stroke-width="1.4"/>
+  <rect x="606" y="696" width="100" height="44" rx="22" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+
+  <!-- Pill slider track 2 -->
+  <rect x="88" y="750" width="624" height="48" rx="24" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <rect x="94" y="752" width="174" height="44" rx="22" fill="#119da4" stroke="#111111" stroke-width="1.4"/>
+  <rect x="284" y="752" width="132" height="44" rx="22" fill="#ff70c8" stroke="#111111" stroke-width="1.4"/>
+  <rect x="434" y="752" width="160" height="44" rx="22" fill="#233dff" stroke="#111111" stroke-width="1.4"/>
+  <rect x="610" y="752" width="96" height="44" rx="22" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+
+  <!-- Bottom Editorial Title Plate -->
+  <text x="68" y="882" font-family="sans-serif" font-size="28" font-weight="900" fill="#111111">SAMA-POLIS — TRANSIT RING 01</text>
+  <text x="68" y="916" font-family="sans-serif" font-size="20" font-weight="800" fill="#111111">CONCENTRIC 4M-AGENT CROSS-TOWN LOOP.</text>
+  <text x="68" y="948" font-family="monospace" font-size="16" font-weight="700" fill="#111111" opacity="0.82">VIRTUAL CITY // PROCEDURAL MORPHOLOGY &amp; ZONING</text>
+</svg>

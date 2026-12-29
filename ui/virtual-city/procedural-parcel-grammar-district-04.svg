@@ -1,1 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect width="800" height="800" fill="#f7f4ec"/><rect x="60.0" y="100.0" width="111.8" height="140.8" fill="#f0e9dc" stroke="#18181b" stroke-width="1.2"/><rect x="60.0" y="243.8" width="111.8" height="78.8" fill="#3b5998" stroke="#18181b" stroke-width="1.2"/><rect x="177.8" y="100.0" width="124.2" height="133.6" fill="#1f2937" stroke="#18181b" stroke-width="1.2"/><rect x="177.8" y="236.6" width="124.2" height="86.1" fill="#2d4b42" stroke="#18181b" stroke-width="1.2"/><rect x="308.0" y="100.0" width="77.6" height="94.8" fill="#d8cfc0" stroke="#18181b" stroke-width="1.2"/><rect x="388.5" y="100.0" width="66.3" height="94.8" fill="#2d4b42" stroke="#18181b" stroke-width="1.2"/><rect x="308.0" y="200.8" width="81.9" height="121.8" fill="#3b5998" stroke="#18181b" stroke-width="1.2"/><rect x="392.8" y="200.8" width="62.0" height="121.8" fill="#2d4b42" stroke="#18181b" stroke-width="1.2"/><rect x="60.0" y="332.6" width="93.8" height="148.8" fill="#2d4b42" stroke="#18181b" stroke-width="1.2"/><rect x="156.8" y="332.6" width="86.4" height="148.8" fill="#d8cfc0" stroke="#18181b" stroke-width="1.2"/><rect x="60.0" y="487.5" width="183.2" height="97.2" fill="#1f2937" stroke="#18181b" stroke-width="1.2"/><rect x="60.0" y="587.7" width="183.2" height="112.3" fill="#f0e9dc" stroke="#18181b" stroke-width="1.2"/><rect x="249.2" y="332.6" width="73.9" height="192.3" fill="#f0e9dc" stroke="#18181b" stroke-width="1.2"/><rect x="326.1" y="332.6" width="128.8" height="192.3" fill="#2d4b42" stroke="#18181b" stroke-width="1.2"/><rect x="249.2" y="530.9" width="91.4" height="169.1" fill="#c84b31" stroke="#18181b" stroke-width="1.2"/><rect x="343.6" y="530.9" width="111.3" height="169.1" fill="#d8cfc0" stroke="#18181b" stroke-width="1.2"/><rect x="464.8" y="100.0" width="54.1" height="96.3" fill="#c84b31" stroke="#18181b" stroke-width="1.2"/><rect x="522.0" y="100.0" width="45.3" height="96.3" fill="#f0e9dc" stroke="#18181b" stroke-width="1.2"/><rect x="464.8" y="202.3" width="102.4" height="71.2" fill="#e6dfd1" stroke="#18181b" stroke-width="1.2"/><rect x="464.8" y="276.4" width="102.4" height="39.6" fill="#e6dfd1" stroke="#18181b" stroke-width="1.2"/><rect x="573.2" y="100.0" width="75.1" height="128.4" fill="#1f2937" stroke="#18181b" stroke-width="1.2"/><rect x="651.3" y="100.0" width="88.7" height="128.4" fill="#c84b31" stroke="#18181b" stroke-width="1.2"/><rect x="573.2" y="234.4" width="80.8" height="81.7" fill="#e6dfd1" stroke="#18181b" stroke-width="1.2"/><rect x="657.0" y="234.4" width="83.0" height="81.7" fill="#f0e9dc" stroke="#18181b" stroke-width="1.2"/><rect x="464.8" y="326.1" width="137.1" height="83.1" fill="#c84b31" stroke="#18181b" stroke-width="1.2"/><rect x="464.8" y="412.1" width="137.1" height="96.4" fill="#1f2937" stroke="#18181b" stroke-width="1.2"/><rect x="607.9" y="326.1" width="132.1" height="101.7" fill="#d8cfc0" stroke="#18181b" stroke-width="1.2"/><rect x="607.9" y="430.8" width="132.1" height="77.7" fill="#3b5998" stroke="#18181b" stroke-width="1.2"/><rect x="464.8" y="514.5" width="100.3" height="101.3" fill="#3b5998" stroke="#18181b" stroke-width="1.2"/><rect x="464.8" y="618.8" width="100.3" height="81.2" fill="#1f2937" stroke="#18181b" stroke-width="1.2"/><rect x="571.2" y="514.5" width="168.8" height="76.9" fill="#e6dfd1" stroke="#18181b" stroke-width="1.2"/><rect x="571.2" y="594.4" width="168.8" height="105.6" fill="#d8cfc0" stroke="#18181b" stroke-width="1.2"/><text x="60" y="64" fill="#18181b" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2">PROCEDURAL PARCEL GRAMMAR // BSP DISTRICT 04</text><text x="60" y="756" fill="#57534e" font-family="monospace" font-size="13">PARCELS: 32 · CIVIC GREEN: 18% · WALKABILITY: 94/100</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <pattern id="dots_vc05" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.72"/>
+    </pattern>
+    <pattern id="checker_vc05" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#111111"/>
+      <rect x="14" y="14" width="14" height="14" fill="#111111"/>
+      <rect x="14" width="14" height="14" fill="#ffffff"/>
+      <rect y="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <pattern id="diag_vc05" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#111111" stroke-width="3.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Soft mint-cream ground -->
+  <rect width="800" height="1000" fill="#ebf7ef"/>
+
+  <!-- Top-left Constrained Binary Parcel Split Map -->
+  <g stroke="#111111" stroke-width="2.4">
+    <!-- Outer map frame -->
+    <rect x="24" y="24" width="488" height="576" fill="#ffffff"/>
+    <!-- BSP Partition 1: Top-left block -->
+    <rect x="44" y="44" width="214" height="164" fill="#ffca28"/>
+    <rect x="44" y="44" width="104" height="86" fill="#ff4d29"/>
+    <rect x="148" y="44" width="110" height="86" fill="#ffffff"/>
+    <rect x="148" y="130" width="110" height="78" fill="url(#dots_vc05)"/>
+
+    <!-- BSP Partition 2: Top-right block -->
+    <rect x="274" y="44" width="218" height="238" fill="#233dff"/>
+    <rect x="274" y="44" width="122" height="128" fill="#9be242"/>
+    <rect x="396" y="44" width="96" height="128" fill="#ff70c8"/>
+    <rect x="274" y="172" width="218" height="110" fill="#ffffff"/>
+    <circle cx="383" cy="227" r="36" fill="#233dff"/>
+    <circle cx="383" cy="227" r="14" fill="#ffca28"/>
+
+    <!-- BSP Partition 3: Mid-left block -->
+    <rect x="44" y="224" width="214" height="190" fill="#ffffff"/>
+    <rect x="44" y="224" width="132" height="112" fill="#119da4"/>
+    <rect x="176" y="224" width="82" height="190" fill="url(#checker_vc05)"/>
+    <rect x="44" y="336" width="132" height="78" fill="#ffca28"/>
+
+    <!-- BSP Partition 4: Bottom-left block -->
+    <rect x="44" y="430" width="214" height="150" fill="#ff70c8"/>
+    <rect x="44" y="430" width="96" height="150" fill="#111111"/>
+    <rect x="140" y="502" width="118" height="78" fill="#ffffff"/>
+
+    <!-- BSP Partition 5: Bottom-right block -->
+    <rect x="274" y="298" width="218" height="282" fill="#9be242"/>
+    <rect x="274" y="298" width="108" height="148" fill="#ff4d29"/>
+    <rect x="382" y="298" width="110" height="148" fill="#ffffff"/>
+    <rect x="382" y="298" width="110" height="148" fill="url(#dots_vc05)"/>
+    <rect x="274" y="446" width="218" height="134" fill="#233dff"/>
+    <rect x="310" y="476" width="146" height="74" rx="37" fill="#ffffff"/>
+  </g>
+  <text x="383" y="520" text-anchor="middle" font-family="monospace" font-size="17" font-weight="800" fill="#111111">BSP-04</text>
+
+  <!-- Top-right Cobalt Spine -->
+  <rect x="528" y="24" width="248" height="576" fill="#233dff" stroke="#111111" stroke-width="2.4"/>
+  <rect x="528" y="24" width="248" height="260" fill="url(#dots_vc05)"/>
+  <text x="652" y="164" text-anchor="middle" font-family="sans-serif" font-size="52" font-weight="900" fill="#ffffff">VC-05</text>
+  <text x="652" y="232" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="900" fill="none" stroke="#ffffff" stroke-width="1.8">DIST-04</text>
+
+  <!-- Vertical pill meter inside cobalt spine -->
+  <rect x="614" y="308" width="76" height="244" rx="38" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+  <rect x="626" y="324" width="52" height="68" rx="26" fill="#ffca28" stroke="#111111" stroke-width="1.8"/>
+  <rect x="626" y="404" width="52" height="56" rx="26" fill="#ff4d29" stroke="#111111" stroke-width="1.8"/>
+  <rect x="626" y="472" width="52" height="64" rx="26" fill="#9be242" stroke="#111111" stroke-width="1.8"/>
+
+  <!-- Bottom-left Marigold Title Block -->
+  <rect x="24" y="616" width="364" height="360" fill="#ffca28" stroke="#111111" stroke-width="2.4"/>
+  <text x="48" y="688" font-family="sans-serif" font-size="38" font-weight="900" fill="#111111">PARCEL</text>
+  <text x="48" y="734" font-family="sans-serif" font-size="38" font-weight="900" fill="#111111">GRAMMAR</text>
+  <text x="48" y="778" font-family="monospace" font-size="16" font-weight="800" fill="#111111">DISTRICT 04 // BINARY SPLIT</text>
+  <text x="48" y="902" font-family="monospace" font-size="14" font-weight="700" fill="#111111">Constrained organic urbanism.</text>
+  <text x="48" y="932" font-family="monospace" font-size="14" font-weight="700" fill="#111111">Virtual City · Procedural Zoning</text>
+
+  <!-- Bottom-right Diagonal Hatch + Rounded Capsule Seal -->
+  <rect x="404" y="616" width="372" height="360" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
+  <rect x="404" y="616" width="372" height="360" fill="url(#diag_vc05)"/>
+  <rect x="444" y="676" width="292" height="240" rx="56" fill="#ffffff" stroke="#111111" stroke-width="2.6"/>
+  <!-- Mini split grammar icon + starburst -->
+  <rect x="478" y="716" width="104" height="160" fill="#9be242" stroke="#111111" stroke-width="2.2"/>
+  <rect x="594" y="716" width="108" height="74" fill="#233dff" stroke="#111111" stroke-width="2.2"/>
+  <rect x="594" y="802" width="108" height="74" fill="#ff4d29" stroke="#111111" stroke-width="2.2"/>
+  <polygon points="530,750 536,784 566,766 546,794 580,796 546,804 566,832 536,812 530,846 524,812 494,832 514,804 480,796 514,794 494,766 524,784" fill="#ffca28" stroke="#111111" stroke-width="1.6"/>
+</svg>

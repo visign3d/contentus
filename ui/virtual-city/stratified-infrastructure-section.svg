@@ -1,1 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect width="800" height="800" fill="#141820"/><rect x="52" y="120" width="696" height="145" fill="#1e293b" stroke="#475569" stroke-width="1.4"/><text x="72" y="146" fill="#94a3b8" font-family="monospace" font-size="12" letter-spacing="1.5">L+3 SKYBRIDGE & SOLAR CANOPY</text><rect x="52" y="275" width="696" height="155" fill="#263142" stroke="#475569" stroke-width="1.4"/><text x="72" y="301" fill="#94a3b8" font-family="monospace" font-size="12" letter-spacing="1.5">L+1 PEDESTRIAN ARCADE & PLAZA</text><rect x="52" y="440" width="696" height="130" fill="#1b2433" stroke="#475569" stroke-width="1.4"/><text x="72" y="466" fill="#94a3b8" font-family="monospace" font-size="12" letter-spacing="1.5">L-1 AUTOMATED FREIGHT & METRO</text><rect x="52" y="580" width="696" height="120" fill="#0f172a" stroke="#475569" stroke-width="1.4"/><text x="72" y="606" fill="#94a3b8" font-family="monospace" font-size="12" letter-spacing="1.5">L-2 THERMAL AQUEDUCT & FIBER</text><rect x="110" y="120" width="16" height="580" fill="#cbd5e1" opacity="0.22"/><path d="M 126 430 A 50 50 0 0 1 226 430" fill="none" stroke="#f59e0b" stroke-width="2.4"/><rect x="226" y="120" width="16" height="580" fill="#cbd5e1" opacity="0.22"/><path d="M 242 430 A 50 50 0 0 1 342 430" fill="none" stroke="#f59e0b" stroke-width="2.4"/><rect x="342" y="120" width="16" height="580" fill="#cbd5e1" opacity="0.22"/><path d="M 358 430 A 50 50 0 0 1 458 430" fill="none" stroke="#f59e0b" stroke-width="2.4"/><rect x="458" y="120" width="16" height="580" fill="#cbd5e1" opacity="0.22"/><path d="M 474 430 A 50 50 0 0 1 574 430" fill="none" stroke="#f59e0b" stroke-width="2.4"/><rect x="574" y="120" width="16" height="580" fill="#cbd5e1" opacity="0.22"/><path d="M 590 430 A 50 50 0 0 1 690 430" fill="none" stroke="#f59e0b" stroke-width="2.4"/><rect x="690" y="120" width="16" height="580" fill="#cbd5e1" opacity="0.22"/><path d="M 706 430 A 50 50 0 0 1 806 430" fill="none" stroke="#f59e0b" stroke-width="2.4"/><rect x="210" y="492" width="190" height="36" rx="18" fill="#38bdf8" stroke="#f8fafc" stroke-width="2"/><line x1="60" y1="646" x2="740" y2="646" stroke="#22d3ee" stroke-width="8" opacity="0.75"/><text x="52" y="64" fill="#f8fafc" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2">STRATIFIED INFRASTRUCTURE // SECTION A-A</text><text x="52" y="756" fill="#64748b" font-family="monospace" font-size="13">VERTICAL SEPARATION: 4 LAYERS · ZERO SURFACE CONGESTION</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <pattern id="dots_vc06" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.45" fill="#111111" opacity="0.65"/>
+    </pattern>
+    <pattern id="checker_vc06" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#111111"/>
+      <rect x="12" y="12" width="12" height="12" fill="#111111"/>
+      <rect x="12" width="12" height="12" fill="#ffffff"/>
+      <rect y="12" width="12" height="12" fill="#ffffff"/>
+    </pattern>
+    <pattern id="speckle_vc06" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="2.2" fill="#111111"/>
+      <rect x="44" y="10" width="4" height="3" transform="rotate(24 44 10)" fill="#111111"/>
+      <circle cx="74" cy="28" r="1.6" fill="#111111"/>
+      <circle cx="60" cy="62" r="2.6" fill="#111111"/>
+      <rect x="14" y="76" width="3.5" height="3.5" transform="rotate(-18 14 76)" fill="#111111"/>
+    </pattern>
+  </defs>
+
+  <!-- Warm blush ground + archival sheet + corner pips -->
+  <rect width="800" height="1000" fill="#fde8e8"/>
+  <rect x="32" y="32" width="736" height="936" fill="#fcfaff" stroke="#111111" stroke-width="2"/>
+  <rect x="24" y="24" width="16" height="16" fill="#111111"/>
+  <rect x="760" y="24" width="16" height="16" fill="#111111"/>
+  <rect x="24" y="960" width="16" height="16" fill="#111111"/>
+  <rect x="760" y="960" width="16" height="16" fill="#111111"/>
+
+  <!-- Top Header Strip -->
+  <rect x="56" y="56" width="236" height="44" fill="#111111"/>
+  <text x="174" y="84" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#ffffff">SECTION A-A</text>
+
+  <!-- 4 Stratum Color Pills -->
+  <rect x="310" y="56" width="434" height="44" rx="22" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+  <rect x="318" y="61" width="96" height="34" rx="17" fill="#9be242" stroke="#111111" stroke-width="1.4"/>
+  <rect x="424" y="61" width="96" height="34" rx="17" fill="#ffca28" stroke="#111111" stroke-width="1.4"/>
+  <rect x="530" y="61" width="96" height="34" rx="17" fill="#233dff" stroke="#111111" stroke-width="1.4"/>
+  <rect x="636" y="61" width="100" height="34" rx="17" fill="#ff4d29" stroke="#111111" stroke-width="1.4"/>
+
+  <!-- Main 4-Strata Architectural Cross-Section -->
+  <rect x="56" y="120" width="688" height="532" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
+
+  <!-- STRATUM +1: Sky & Human-Scale Canopy -->
+  <rect x="56" y="120" width="688" height="156" fill="#e9defa"/>
+  <rect x="56" y="120" width="688" height="156" fill="url(#dots_vc06)"/>
+  <!-- Pavilion roof & geometric trees -->
+  <polygon points="296,174 400,136 504,174" fill="#ff4d29" stroke="#111111" stroke-width="2.2"/>
+  <rect x="316" y="174" width="168" height="102" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+  <rect x="346" y="204" width="44" height="72" fill="#ffca28" stroke="#111111" stroke-width="2"/>
+  <rect x="410" y="204" width="44" height="72" fill="#119da4" stroke="#111111" stroke-width="2"/>
+  <!-- Left & right trees -->
+  <line x1="154" y1="216" x2="154" y2="276" stroke="#111111" stroke-width="5"/>
+  <circle cx="154" cy="196" r="38" fill="#0a6c30" stroke="#111111" stroke-width="2.2"/>
+  <circle cx="222" cy="222" r="28" fill="#9be242" stroke="#111111" stroke-width="2.2"/>
+  <line x1="222" y1="244" x2="222" y2="276" stroke="#111111" stroke-width="4"/>
+  <line x1="594" y1="216" x2="594" y2="276" stroke="#111111" stroke-width="5"/>
+  <circle cx="594" cy="196" r="38" fill="#9be242" stroke="#111111" stroke-width="2.2"/>
+  <circle cx="660" cy="222" r="28" fill="#0a6c30" stroke="#111111" stroke-width="2.2"/>
+  <line x1="660" y1="244" x2="660" y2="276" stroke="#111111" stroke-width="4"/>
+  <text x="72" y="148" font-family="monospace" font-size="14" font-weight="800" fill="#111111">L+1 CANOPY</text>
+
+  <!-- STRATUM 0: Ground Plane Arcade -->
+  <rect x="56" y="276" width="688" height="114" fill="#ffca28" stroke="#111111" stroke-width="2.4"/>
+  <!-- Arcade arches -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="2.2">
+    <path d="M 96 390 V 326 A 36 36 0 0 1 168 326 V 390 Z"/>
+    <path d="M 206 390 V 326 A 36 36 0 0 1 278 326 V 390 Z"/>
+    <path d="M 316 390 V 326 A 36 36 0 0 1 388 326 V 390 Z"/>
+    <path d="M 426 390 V 326 A 36 36 0 0 1 498 326 V 390 Z"/>
+    <path d="M 536 390 V 326 A 36 36 0 0 1 608 326 V 390 Z"/>
+    <path d="M 646 390 V 326 A 36 36 0 0 1 718 326 V 390 Z"/>
+  </g>
+  <text x="72" y="300" font-family="monospace" font-size="14" font-weight="800" fill="#111111">L0 SILENT GROUND ARCADE</text>
+
+  <!-- STRATUM -1: Buried Logistics Conduit -->
+  <rect x="56" y="390" width="688" height="132" fill="#233dff" stroke="#111111" stroke-width="2.4"/>
+  <rect x="82" y="424" width="636" height="66" rx="33" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+  <!-- Automated freight capsules -->
+  <rect x="102" y="434" width="150" height="46" rx="23" fill="#ff4d29" stroke="#111111" stroke-width="2"/>
+  <rect x="276" y="434" width="194" height="46" rx="23" fill="#ffca28" stroke="#111111" stroke-width="2"/>
+  <rect x="494" y="434" width="124" height="46" rx="23" fill="#ff70c8" stroke="#111111" stroke-width="2"/>
+  <circle cx="670" cy="457" r="20" fill="#111111"/>
+  <text x="72" y="414" font-family="monospace" font-size="14" font-weight="800" fill="#ffffff">L-1 BURIED LOGISTICS CONDUIT</text>
+
+  <!-- STRATUM -2: Deep Utility & Water Core -->
+  <rect x="56" y="522" width="688" height="130" fill="#111111" stroke="#111111" stroke-width="2.4"/>
+  <rect x="56" y="522" width="688" height="24" fill="url(#checker_vc06)"/>
+  <line x1="88" y1="584" x2="712" y2="584" stroke="#119da4" stroke-width="10" stroke-linecap="round"/>
+  <line x1="88" y1="616" x2="712" y2="616" stroke="#9be242" stroke-width="7" stroke-dasharray="20 12" stroke-linecap="round"/>
+  <text x="72" y="566" font-family="monospace" font-size="14" font-weight="800" fill="#ffca28">L-2 DEEP UTILITY &amp; HYDRO CORE</text>
+
+  <!-- Bottom-left Title Block -->
+  <rect x="56" y="676" width="428" height="264" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
+  <text x="78" y="720" font-family="monospace" font-size="16" font-weight="800" fill="#0a6c30">SYNTHETIC ARCHITECTURE // SECTION</text>
+  <text x="78" y="788" font-family="sans-serif" font-size="40" font-weight="900" fill="#111111">STRATIFIED</text>
+  <text x="78" y="834" font-family="sans-serif" font-size="36" font-weight="900" fill="#233dff">INFRASTRUCTURE</text>
+  <text x="78" y="886" font-family="monospace" font-size="14" font-weight="700" fill="#111111">BURIED LOGISTICS -> SILENT TREES</text>
+  <text x="78" y="914" font-family="monospace" font-size="14" font-weight="700" fill="#111111">VIRTUAL CITY · SECTION A-A</text>
+
+  <!-- Bottom-right Emerald Strata Seal -->
+  <rect x="504" y="676" width="240" height="264" fill="#0a6c30" stroke="#111111" stroke-width="2.4"/>
+  <rect x="504" y="676" width="240" height="132" fill="url(#speckle_vc06)"/>
+  <text x="624" y="766" text-anchor="middle" font-family="sans-serif" font-size="48" font-weight="900" fill="#ffffff">VC-06</text>
+  <polygon points="624,798 630,832 658,814 640,842 674,848 640,854 658,882 630,864 624,898 618,864 590,882 608,854 574,848 608,842 590,814 618,832" fill="#ffca28" stroke="#111111" stroke-width="1.6"/>
+  <text x="624" y="924" text-anchor="middle" font-family="monospace" font-size="15" font-weight="800" fill="#9be242">4 STRATA</text>
+</svg>

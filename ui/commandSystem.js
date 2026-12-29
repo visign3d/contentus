@@ -1,4 +1,5 @@
 import { getDomainTheme, renderDomainIconSvg } from './domainTheme.js?v=20261217-dt1';
+import { getLanguage, normalizeLanguage, setLanguage, t as i18nT } from './i18n.js?v=20261224-lang1';
 
 const HISTORY_KEY = 'contentus_cmd_history_v1';
 const MAX_HISTORY = 40;
@@ -123,9 +124,10 @@ export function createCommandSystem(ctx) {
     const singular = q.length > 2 && q.endsWith('s') ? q.slice(0, -1) : q;
     const exact = domains.find((d) => {
       const n = norm(d.name);
+      const rawN = norm(d._rawName);
       const id = norm(d.id);
       const shortId = id.replace(/^dom_/, '');
-      return n === q || n === singular || id === q || shortId === q || shortId === singular;
+      return n === q || n === singular || (rawN && (rawN === q || rawN === singular)) || id === q || shortId === q || shortId === singular;
     });
     if (exact) return exact;
     return (
@@ -135,6 +137,8 @@ export function createCommandSystem(ctx) {
           score: Math.max(
             fuzzyScore(q, d.name),
             fuzzyScore(singular, d.name),
+            d._rawName ? fuzzyScore(q, d._rawName) : 0,
+            d._rawName ? fuzzyScore(singular, d._rawName) : 0,
             fuzzyScore(q, d.id),
             fuzzyScore(singular, d.id)
           ),
@@ -158,14 +162,28 @@ export function createCommandSystem(ctx) {
         detail: `${prefix === 'show' ? 'Show' : 'Hide'} domain icons on cards & thumbnails`,
         executeOnClick: true,
       },
-      ...domains.map((d) => ({
-        value: `domain ${d.name}`,
-        label: d.name,
-        displayPrefix: `${prefix} domain `,
-        detail: `${counts.get(d.id) || 0} items · ${d.id}`,
-        domainTheme: getDomainTheme(d),
-        executeOnClick: true,
-      })),
+      ...domains.flatMap((d) => {
+        const base = {
+          value: `domain ${d.name}`,
+          label: d.name,
+          displayPrefix: `${prefix} domain `,
+          detail: `${counts.get(d.id) || 0} items · ${d.id}`,
+          domainTheme: getDomainTheme(d),
+          executeOnClick: true,
+        };
+        if (prefix !== 'show') return [base];
+        return [
+          base,
+          {
+            value: `domain ${d.name} add`,
+            label: `${d.name} add`,
+            displayPrefix: `${prefix} domain `,
+            detail: `Add ${d.name} to active domain filters (${counts.get(d.id) || 0} items)`,
+            domainTheme: getDomainTheme(d),
+            executeOnClick: true,
+          },
+        ];
+      }),
     ];
     const q = norm(domainQuery);
     const singular = q.length > 2 && q.endsWith('s') ? q.slice(0, -1) : q;
@@ -279,12 +297,21 @@ export function createCommandSystem(ctx) {
           ctx.setDomainFilter(null);
           return { ok: true, message: 'Showing all domains', close: true };
         }
+        const addMatch = domArg.match(/^(.+?)\s+add$/i);
+        if (addMatch) {
+          const targetArg = addMatch[1].trim();
+          const best = resolveDomain(targetArg);
+          if (!best) return { ok: false, message: `Unknown domain "${targetArg}"` };
+          if (typeof ctx.addDomainFilter === 'function') ctx.addDomainFilter(best.id);
+          else ctx.setDomainFilter(best.id);
+          return { ok: true, message: `Added domain to filters → ${best.name}`, close: true };
+        }
         const best = resolveDomain(domArg);
         if (!best) return { ok: false, message: `Unknown domain "${domArg}"` };
         ctx.setDomainFilter(best.id);
         return { ok: true, message: `Showing domain → ${best.name}`, close: true };
       }
-      return { ok: false, message: 'Usage: show all | show none | show <n> | show domain <name>' };
+      return { ok: false, message: 'Usage: show all | show none | show <n> | show domain <name> [add]' };
     },
   });
 
@@ -856,6 +883,43 @@ export function createCommandSystem(ctx) {
     run() {
       ctx.openLogin();
       return { ok: true, message: 'Opened Sign In modal', close: true };
+    },
+  });
+
+  register({
+    name: 'language',
+    aliases: ['lang'],
+    syntax: 'language <ru|eng>',
+    category: 'System',
+    description: 'Switch UI language (ru: Russian, eng: English, default: eng)',
+    completeArgs(partial) {
+      return rankOptions(partial, [
+        { value: 'ru', label: 'ru', detail: 'Russian (Русский)', executeOnClick: true },
+        { value: 'eng', label: 'eng', detail: 'English (default)', executeOnClick: true },
+        { value: 'default', label: 'default', detail: 'Reset to default language (English)', executeOnClick: true },
+      ]);
+    },
+    run(arg) {
+      const q = norm(arg);
+      if (!q) {
+        const cur = ctx.getLanguage ? ctx.getLanguage() : getLanguage();
+        return {
+          ok: true,
+          message: i18nT('lang.current', { lang: i18nT(`lang.name.${cur}`, null, cur) }, cur),
+          close: false,
+        };
+      }
+      const next = normalizeLanguage(q);
+      if (!next) {
+        return { ok: false, message: i18nT('lang.usage') };
+      }
+      const applied = ctx.setLanguage ? ctx.setLanguage(next) : setLanguage(next);
+      const finalLang = applied || next;
+      return {
+        ok: true,
+        message: i18nT(`lang.switched.${finalLang}`, null, finalLang),
+        close: true,
+      };
     },
   });
 

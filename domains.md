@@ -25,3 +25,5 @@ place
 video
 virtual-id
 architecton
+cognitive-test
+robotics

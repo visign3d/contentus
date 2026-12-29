@@ -135,8 +135,15 @@ export function createGamepadController(ctx) {
     return Boolean(el && !el.classList.contains('hidden'));
   }
 
+  function is3dViewerModalOpen() {
+    if (!isModalVisible('infographicModal')) return false;
+    const frame = document.getElementById('infographicModalFrame');
+    return Boolean(frame && /\/3d-viewer\.html(?:$|\?)/i.test(frame.getAttribute('src') || frame.src || ''));
+  }
+
   function handleDirection(dir, source = 'dpad') {
     if (ctx.playerDirection?.(dir, source)) return;
+    if (is3dViewerModalOpen()) return;
     // 1. If Command Line dropdown is open, navigate suggestions
     if (ctx.isCommandOpen?.()) {
       const input = document.getElementById('cmdInput');
@@ -171,6 +178,7 @@ export function createGamepadController(ctx) {
 
   function handleButtonPress(btnIdx) {
     if (ctx.playerButton?.(btnIdx)) return;
+    if (is3dViewerModalOpen() && btnIdx !== 1 && btnIdx !== 8) return;
     switch (btnIdx) {
       case 0: {
         // A — Confirm / Open / Launch
@@ -183,7 +191,12 @@ export function createGamepadController(ctx) {
           return;
         }
         if (isModalVisible('thumbInfoDrawer')) {
-          // Primary interactive action inside Details Panel: launch Infographic or Map if present
+          // Primary interactive action inside Details Panel: launch 3D Viewer, Infographic, or Map if present
+          const open3dBtn = document.querySelector('#tidBody [data-open-3d]');
+          if (open3dBtn) {
+            open3dBtn.click();
+            return;
+          }
           const infoBtn = document.querySelector('#tidBody [data-open-infographic]');
           if (infoBtn) {
             infoBtn.click();
@@ -360,6 +373,8 @@ export function createGamepadController(ctx) {
       const delta = Math.sign(ry) * Math.pow((Math.abs(ry) - DEADZONE) / (1 - DEADZONE), 1.4) * SCROLL_SPEED_PX;
       if (ctx.playerScroll?.(delta)) {
         // The player owns scrolling while either of its dialogs is open.
+      } else if (is3dViewerModalOpen()) {
+        // The 3D viewer owns Right Stick panning while open.
       } else if (isModalVisible('thumbInfoDrawer') && !isModalVisible('infographicModal')) {
         document.getElementById('tidBody')?.scrollBy(0, delta);
       } else {
